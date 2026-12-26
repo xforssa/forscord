@@ -2,6 +2,6 @@
 
 Sunucular hakkındaki bilgileri görüntülemenizi ve arkadaşları ile engellenen kullanıcıları görmenizi sağlar
 
-![](https://github.com/Vendicated/Vencord/assets/45497981/a49783b5-e8fc-41d8-968f-58600e9f6580)
-![](https://github.com/Vendicated/Vencord/assets/45497981/5efc158a-e671-4196-a15a-77edf79a2630)
-![Available as "Server Profile" option in the server context menu](https://github.com/Vendicated/Vencord/assets/45497981/f43be943-6dc4-4232-9709-fbeb382d8e54)
+![](../../../docs/plugin-media/serverInfo-1.png)
+![](../../../docs/plugin-media/serverInfo-2.png)
+![Available as "Server Profile" option in the server context menu](../../../docs/plugin-media/serverInfo-3.png)

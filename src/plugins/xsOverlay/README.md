@@ -4,9 +4,9 @@ VR kullanırken daha kolay görüntülemek için Discord mesajlarını [XSOverla
 
 ## Önizleme
 
-![Resulting notification inside XSOverlay](https://github.com/Vendicated/Vencord/assets/24845294/205d2055-bb4a-44e4-b7e3-265391bccd40)
+![Resulting notification inside XSOverlay](../../../docs/plugin-media/xsOverlay-1.png)
 
-![Test notification inside XSOverlay](https://github.com/user-attachments/assets/d3b0c387-1d67-4697-a470-d4a927e228f4)
+![Test notification inside XSOverlay](../../../docs/plugin-media/xsOverlay-2.png)
 
 ## Kullanım
 - Bu eklentiyi etkinleştirin

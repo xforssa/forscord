@@ -2,7 +2,7 @@
 
 Bu eklenti, süper tepkilere yapılandırılabilir çeşitli ince ayarlar uygular.
 
-![Screenshot](https://user-images.githubusercontent.com/22851444/281598795-58f07116-9f95-4f64-940b-23a5499f2302.png)
+![Screenshot](../../../docs/plugin-media/superReactionTweaks-1.png)
 
 ## Özellikler:
 

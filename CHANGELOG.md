@@ -36,6 +36,9 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/) düzenine benzer. Tari
 - 2026-12-26 — **Eski kurulumdan geçiş** (`installer/Core/Legacy.cs`): projenin önceki
   adıyla yapılmış kurulumları algılar; ayarları ve temaları taşır, yedekleri devralır ve
   artık kullanılmayan dosyaları temizler.
+- 2026-12-26 — Eklenti README dosyalarındaki ekran görüntüleri ve videolar (79 dosya, yaklaşık
+  13 MB), Vencord'un barındırdığı adreslere bağımlı kalmamak için `docs/plugin-media/` klasörüne
+  kopyalandı ve README bağlantıları göreli yola çevrildi (içerikleri değiştirilmedi).
 - 2026-12-26 — `NOTICE.txt` ve `CHANGELOG.md` eklendi; kurulum sihirbazı kaynaklarına SPDX
   lisans başlıkları eklendi; forscord'a özgü yeni dosyalara
   "Copyright (c) 2026 forscord contributors" başlığı eklendi.

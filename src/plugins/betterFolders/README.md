@@ -8,4 +8,4 @@ Aynı anda yalnızca bir klasör açık olsun
 
 Klasörleri bir kenar çubuğunda aç:
 
-![A folder open in a separate sidebar](https://github.com/user-attachments/assets/432d3146-8091-4bae-9c1e-c19046c72947)
+![A folder open in a separate sidebar](../../../docs/plugin-media/betterFolders-1.png)

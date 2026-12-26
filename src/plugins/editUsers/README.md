@@ -14,10 +14,10 @@ Bir kullanıcıya sağ tıklayın veya profilindeki üç nokta menüsünü açı
 
 ## Ekran Görüntüleri
 
-![Display Name tab](https://github.com/user-attachments/assets/a046cf8d-0a19-4e71-8def-e392e3f29fcd)
+![Display Name tab](../../../docs/plugin-media/editUsers-1.png)
 
-![Avatar tab](https://github.com/user-attachments/assets/a7709180-a881-49f0-9d14-024bb31e75ce)
+![Avatar tab](../../../docs/plugin-media/editUsers-2.png)
 
-![Banner tab](https://github.com/user-attachments/assets/4ba8ec42-811e-4c0f-9ea3-ed51dbd6d1c7)
+![Banner tab](../../../docs/plugin-media/editUsers-3.png)
 
-![Profile tab](https://github.com/user-attachments/assets/db6af272-5dcd-4cbc-b3b8-95616d9cdabb)
+![Profile tab](../../../docs/plugin-media/editUsers-4.png)

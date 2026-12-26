@@ -129,8 +129,13 @@ forscord'un bir sürümünü bu kaynak kodu sunmadan dağıtmak GPL'e aykırıd�
 sürüm paketleri bu bildirimle birlikte dağıtılmalıdır.
 
 ================================================================================
-6. Logo
+6. Logo ve medya dosyaları
 ================================================================================
+
+docs/plugin-media/ klasöründeki ekran görüntüleri, GIF'ler ve videolar,
+Vencord'un eklenti belgelerinden (src/plugins/*/README.md) alınmıştır ve
+2026-12-26 tarihinde bu depoya kopyalanmıştır; telif hakları ilgili Vencord
+katkıda bulunanlarına aittir ve değiştirilmemiştir.
 
 forscord logosu proje sahibi tarafından sağlanmıştır ve yalnızca yeniden
 boyutlandırılmıştır. Logo dosyaları (installer/Assets/ ve browser/icon.png),

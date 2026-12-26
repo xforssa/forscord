@@ -5,14 +5,14 @@
 ## Özellikler
 
 - Sohbette üye zaman aşımı simgelerini gösterir
-![](https://github.com/Vendicated/Vencord/assets/47677887/75e1f6ba-8921-4188-9c2d-c9c3f9d07101)
+![](../../../docs/plugin-media/showHiddenThings-1.png)
 
 - Sunucu listesinde davetlerin duraklatıldığını belirten ipucunu gösterir
-![](https://github.com/Vendicated/Vencord/assets/47677887/b6a923d2-ac55-40d9-b4f8-fa6fc117148b)
+![](../../../docs/plugin-media/showHiddenThings-2.png)
 
 - Üye moderasyon görünümü bağlam menüsü öğesini tüm sunucularda gösterir
 
-![](https://github.com/Vendicated/Vencord/assets/47677887/3dac95dd-841c-4c15-ad87-2db7bd1e4dab)
+![](../../../docs/plugin-media/showHiddenThings-3.png)
 
 - Sunucu Keşfi aramasında, keşif ölçütlerini karşılamayan sunucuları gizleyen filtreleri devre dışı bırakır
 

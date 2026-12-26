@@ -2,7 +2,7 @@
 
 Sohbetteki kullanıcı adı renklerini IRC istemcilerindeki gibi benzersiz yapar
 
-![Chat with IrcColors and Compact++ enabled](https://github.com/Vendicated/Vencord/assets/33988779/88e05c0b-a60a-4d10-949e-8b46e1d7226c)
+![Chat with IrcColors and Compact++ enabled](../../../docs/plugin-media/ircColors-1.png)
 
 Her kullanıcıya benzersiz bir takma ad rengi atayarak sohbet okunabilirliğini artırır
 ve farklı kullanıcıları ayırt etmeyi kolaylaştırır. HexChat veya WeeChat gibi birçok

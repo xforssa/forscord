@@ -2,7 +2,7 @@
 
 Özel avatar süsleri!
 
-![Custom decorations in chat](https://github.com/Vendicated/Vencord/assets/30497388/b0c4c4c8-8723-42a8-b50f-195ad4e26136)
+![Custom decorations in chat](../../../docs/plugin-media/decor-1.png)
 
 Kendi özel avatar süslerinizi oluşturun ve kullanın ya da hazır ayarlar arasından favorinizi seçin.
 
@@ -10,7 +10,7 @@ Bu eklentiyi kullanan diğer kullanıcıların özel avatar süslerini görebili
 
 Özel avatar süslerinizi ayarlardaki "Profiller" sayfasından veya eklenti ayarlarından seçip yönetebilirsiniz.
 
-![Custom decorations management](https://github.com/Vendicated/Vencord/assets/30497388/74fe8a9e-a2a2-4b29-bc10-9eaa58208ad4)
+![Custom decorations management](../../../docs/plugin-media/decor-2.png)
 
 Kendi özel avatar süsünüzü oluşturmadan önce [yönergelere](https://github.com/decor-discord/.github/blob/main/GUIDELINES.md) göz atın.
 

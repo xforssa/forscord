@@ -2,6 +2,6 @@
 
 Mesaj giriş kutusuna bir karakter sayacı ekler
 
-![](https://github.com/user-attachments/assets/57f8c01e-a122-46d2-afda-679edb7a996b)
+![](../../../docs/plugin-media/characterCounter-1.png)
 
-![](https://github.com/user-attachments/assets/640bcca4-77a3-4407-8aa0-15c490dd9256)
+![](../../../docs/plugin-media/characterCounter-2.png)
