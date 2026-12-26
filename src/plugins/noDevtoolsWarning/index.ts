@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "NoDevtoolsWarning",
-    description: "Disables the 'HOLD UP' banner in the console. As a side effect, also prevents Discord from hiding your token, which prevents random logouts.",
+    description: "Konsoldaki 'HOLD UP' başlığını devre dışı bırakır. Yan etki olarak, Discord'un belirtecinizi gizlemesini de engeller; bu da rastgele oturum kapanmalarını önler.",
     authors: [Devs.Ven],
     tags: ["Developers", "Console"],
     patches: [{

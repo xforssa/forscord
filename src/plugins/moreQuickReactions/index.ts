@@ -10,8 +10,9 @@ import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     reactionCount: {
-        description: "Number of reactions (0-42)",
+        description: "Tepki sayısı (0-42)",
         type: OptionType.NUMBER,
+        displayName: "Tepki Sayısı",
         default: 5,
         min: 0,
         max: 42
@@ -20,7 +21,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "MoreQuickReactions",
-    description: "Increases the number of reactions available in the Quick React hover menu",
+    description: "Hızlı Tepki menüsündeki tepki sayısını artırır",
     authors: [Devs.iamme],
     tags: ["Emotes", "Reactions", "Customisation", "Shortcuts"],
     settings,

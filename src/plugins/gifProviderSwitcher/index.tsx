@@ -21,7 +21,8 @@ let cachedCategories: TrendingCategoriesData | null = null;
 const settings = definePluginSettings({
     provider: {
         type: OptionType.SELECT,
-        description: "The provider to use. You can also change this directly in the GIF picker",
+        displayName: "Sağlayıcı",
+        description: "Kullanılacak sağlayıcı. Bunu doğrudan GIF seçicide de değiştirebilirsiniz",
         options: [
             { label: "Tenor", value: "tenor", default: true },
             { label: "Giphy", value: "giphy" },
@@ -82,7 +83,7 @@ async function fetchCategories() {
 migratePluginSettings("GifProviderSwitcher", "TenorGifSearch");
 export default definePlugin({
     name: "GifProviderSwitcher",
-    description: "Allows you to use Tenor or Giphy GIF search instead of Klipy",
+    description: "Klipy yerine Tenor veya Giphy GIF aramasını kullanmanızı sağlar",
     authors: [Devs.Lunascape, Devs.Ven],
     tags: ["Media", "Chat", "Emotes"],
     searchTerms: ["TenorGifSearch"],
@@ -206,7 +207,7 @@ export default definePlugin({
             <div className="vc-tenorGifSearch-wrapper">
                 <Component {...props} placeholder={placeholder} aria-label={ariaLabel} />
                 <Select
-                    placeholder="Provider"
+                    placeholder="Sağlayıcı"
                     options={settings.def.provider.options}
                     isSelected={v => v === provider}
                     select={v => {

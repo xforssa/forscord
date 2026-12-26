@@ -38,19 +38,22 @@ export const ThreadMemberListStore = findStoreLazy("ThreadMemberListStore") as F
 export const settings = definePluginSettings({
     toolTip: {
         type: OptionType.BOOLEAN,
-        description: "Show member count on the server tooltip",
+        displayName: "Sunucu İpucunda Göster",
+        description: "Üye sayısını sunucu ipucunda göster",
         default: true,
         restartNeeded: true
     },
     memberList: {
         type: OptionType.BOOLEAN,
-        description: "Show member count in the member list",
+        displayName: "Üye Listesinde Göster",
+        description: "Üye sayısını üye listesinde göster",
         default: true,
         restartNeeded: true
     },
     voiceActivity: {
         type: OptionType.BOOLEAN,
-        description: "Show voice activity with member count in the member list",
+        displayName: "Ses Etkinliğini Göster",
+        description: "Ses etkinliğini üye sayısıyla birlikte üye listesinde göster",
         default: true
     }
 });
@@ -61,7 +64,7 @@ export const cl = classNameFactory("vc-membercount-");
 
 export default definePlugin({
     name: "MemberCount",
-    description: "Shows the number of online members, total members, and users in voice channels on the server — in the member list and tooltip.",
+    description: "Sunucudaki çevrimiçi üye sayısını, toplam üye sayısını ve sesli kanallardaki kullanıcı sayısını üye listesinde ve ipucunda gösterir.",
     tags: ["Servers", "Utility"],
     authors: [Devs.Ven, Devs.Commandtechno, Devs.Apexo],
     settings,

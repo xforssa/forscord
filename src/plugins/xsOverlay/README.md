@@ -1,14 +1,14 @@
-# XSOverlay Notifier
+# XSOverlay Bildirimleri
 
-Sends Discord messages to [XSOverlay](https://store.steampowered.com/app/1173510/XSOverlay/) for easier viewing while using VR.
+VR kullanırken daha kolay görüntülemek için Discord mesajlarını [XSOverlay](https://store.steampowered.com/app/1173510/XSOverlay/) uygulamasına gönderir.
 
-## Preview
+## Önizleme
 
 ![Resulting notification inside XSOverlay](https://github.com/Vendicated/Vencord/assets/24845294/205d2055-bb4a-44e4-b7e3-265391bccd40)
 
 ![Test notification inside XSOverlay](https://github.com/user-attachments/assets/d3b0c387-1d67-4697-a470-d4a927e228f4)
 
-## Usage
-- Enable this plugin
-- Set port and plugin settings as desired (defaults should work fine)
-- Open SteamVR and XSOverlay
+## Kullanım
+- Bu eklentiyi etkinleştirin
+- Bağlantı noktasını ve eklenti ayarlarını istediğiniz gibi ayarlayın (varsayılanlar iyi çalışmalıdır)
+- SteamVR'ı ve XSOverlay'i açın

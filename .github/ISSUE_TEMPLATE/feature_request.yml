@@ -1,47 +1,39 @@
-name: Feature Request
-description: Have an idea for a new feature? Request it here! No plugin requests, go to our Discord server for that
+name: Özellik İsteği
+description: Yeni bir özellik için fikriniz mi var? Buradan isteyin.
 labels: [enhancement]
-title: "[Feature] <title>"
+title: "[Özellik] <başlık>"
 
 body:
-    - type: markdown
-      attributes:
-          value: |
-              This form is not for any of the following:
-              - Plugin requests — Go to our [Discord server](https://discord.gg/D9uwnFnqmd) for that
-              - Feature requests for plugins — Go to our [Discord server](https://discord.gg/D9uwnFnqmd) for that
-
     - type: textarea
       id: feature-description
       attributes:
-          label: A clear and concise description of the feature you'd like to see
+          label: Görmek istediğiniz özelliğin açık ve kısa bir açıklaması
       validations:
           required: true
 
     - type: textarea
       id: implementation-notes
       attributes:
-          label: Implementation Notes
-          description: If you have ideas about how this could be implemented technically, share them here
+          label: Uygulama notları
+          description: Bunun teknik olarak nasıl yapılabileceğine dair fikirleriniz varsa buraya yazın.
       validations:
           required: false
 
     - type: textarea
       id: additional-context
       attributes:
-          label: Additional context
-          description: Screenshots, mockups, examples from other apps, etc.
+          label: Ek bilgi
+          description: Ekran görüntüleri, taslaklar, başka uygulamalardan örnekler vb.
       validations:
           required: false
 
     - type: checkboxes
       id: agreement-check
       attributes:
-          label: Request Agreement
+          label: Onay
           options:
-              - label: I've searched existing issues and this hasn't been suggested before
-              - label: This is a **core modification feature**, not a plugin request (those go in Discord)
-              - label: This feature would benefit most users, not just a specific use case
-              - label: I understand that if any of the above conditions are not met, this issue will be deleted and I will be banned from creating future issues without further warning
+              - label: Mevcut sorunları aradım ve bu özellik daha önce önerilmemiş
                 required: true
-              - label: I am willing to work on this myself
+              - label: Bu özelliğin çoğu kullanıcıya yararı olur, yalnızca belirli bir kullanım durumuna değil
+                required: true
+              - label: Bunun üzerinde kendim çalışmaya gönüllüyüm

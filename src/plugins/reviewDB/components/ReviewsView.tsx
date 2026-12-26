@@ -117,7 +117,7 @@ function ReviewList({ refetch, reviews, hideOwnReview, profileId, type }: { refe
 
             {reviews?.length === 0 && (
                 <Paragraph className={cl("placeholder")}>
-                    Looks like nobody reviewed this {type === ReviewType.User ? "user" : "server"} yet. You could be the first!
+                    Görünüşe göre bu {type === ReviewType.User ? "kullanıcı" : "sunucu"} hakkında henüz kimse yorum yapmamış. İlk siz olabilirsiniz!
                 </Paragraph>
             )}
         </div>
@@ -139,7 +139,7 @@ export function ReviewsInputComponent(
         <>
             <div onClick={() => {
                 if (!token) {
-                    showToast({ text: "Opening authorization window..." });
+                    showToast({ text: "Yetkilendirme penceresi açılıyor..." });
                     authorize();
                 }
             }}>
@@ -148,10 +148,10 @@ export function ReviewsInputComponent(
                     channel={channel}
                     placeholder={
                         !token
-                            ? "You need to authorize to review users!"
+                            ? "Kullanıcılara yorum yapmak için yetkilendirmeniz gerekiyor!"
                             : isAuthor
-                                ? `Update review for @${name}`
-                                : `Review @${name}`
+                                ? `@${name} için yorumu güncelle`
+                                : `@${name} hakkında yorum yap`
                     }
                     type={inputType}
                     disableThemedBackground={true}

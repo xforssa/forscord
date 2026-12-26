@@ -1,11 +1,11 @@
-# Better Folders
+# Daha İyi Klasörler
 
-Better Folders offers a variety of options to improve your folder experience
+Daha İyi Klasörler, klasör deneyiminizi iyileştirmek için çeşitli seçenekler sunar
 
-Always show the folder icon, regardless of if the folder is open or not
+Klasör açık olsun veya olmasın klasör simgesini her zaman göster
 
-Only have one folder open at a time
+Aynı anda yalnızca bir klasör açık olsun
 
-Open folders in a sidebar:
+Klasörleri bir kenar çubuğunda aç:
 
 ![A folder open in a separate sidebar](https://github.com/user-attachments/assets/432d3146-8091-4bae-9c1e-c19046c72947)

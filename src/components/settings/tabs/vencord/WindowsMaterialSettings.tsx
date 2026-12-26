@@ -19,29 +19,29 @@ export function WindowsMaterialSettings() {
 
     return (
         <ErrorBoundary noop>
-            <Heading className={Margins.bottom8}>Background Material</Heading>
+            <Heading className={Margins.bottom8}>Arka Plan Malzemesi</Heading>
             <Paragraph className={Margins.bottom8}>
-                Windows transparent background effects. You need a theme that supports transparency or this will do nothing. A restart is required after changing this setting.
+                Windows şeffaf arka plan efektleri. Şeffaflığı destekleyen bir tema gerekir, aksi halde bu ayar hiçbir şey yapmaz. Bu ayarı değiştirdikten sonra yeniden başlatma gerekir.
             </Paragraph>
 
             <Select
-                placeholder="None"
+                placeholder="Yok"
                 options={[
                     {
-                        label: "None",
+                        label: "Yok",
                         value: "none",
                         default: true
                     },
                     {
-                        label: "Mica (incorporates system theme + desktop wallpaper to paint the background)",
+                        label: "Mica (arka planı boyamak için sistem temasını ve masaüstü duvar kâğıdını birleştirir)",
                         value: "mica"
                     },
                     {
-                        label: "Tabbed (variant of Mica with stronger background tinting)",
+                        label: "Sekmeli (daha güçlü arka plan renklendirmeli Mica varyantı)",
                         value: "tabbed"
                     },
                     {
-                        label: "Acrylic (blurs the window behind Vesktop for a translucent background)",
+                        label: "Akrilik (yarı saydam bir arka plan için Vesktop'un arkasındaki pencereyi bulanıklaştırır)",
                         value: "acrylic"
                     }
                 ]}

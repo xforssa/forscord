@@ -33,14 +33,16 @@ interface MessageDeleteProps {
 migratePluginSetting("NoBlockedMessages", "ignoreBlockedMessages", "ignoreMessages");
 const settings = definePluginSettings({
     ignoreMessages: {
-        description: "Completely ignores incoming messages from blocked and ignored (if enabled) users",
+        description: "Engellenen ve (etkinse) yok sayılan kullanıcılardan gelen mesajları tamamen yok sayar",
         type: OptionType.BOOLEAN,
+        displayName: "Mesajları Yok Say",
         default: false,
         restartNeeded: true
     },
     applyToIgnoredUsers: {
-        description: "Additionally apply to 'ignored' users",
+        description: "Ayrıca 'yok sayılan' kullanıcılara da uygula",
         type: OptionType.BOOLEAN,
+        displayName: "Yok Sayılan Kullanıcılara Uygula",
         default: true,
         restartNeeded: false
     }
@@ -48,7 +50,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "NoBlockedMessages",
-    description: "Hides all blocked/ignored messages from chat completely",
+    description: "Tüm engellenen/yok sayılan mesajları sohbetten tamamen gizler",
     authors: [Devs.rushii, Devs.Samu, Devs.jamesbt365],
     tags: ["Accessibility", "Chat"],
     settings,

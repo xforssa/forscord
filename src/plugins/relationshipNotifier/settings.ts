@@ -22,32 +22,38 @@ import { OptionType } from "@utils/types";
 export default definePluginSettings({
     notices: {
         type: OptionType.BOOLEAN,
-        description: "Also show a notice at the top of your screen when removed (use this if you don't want to miss any notifications).",
+        displayName: "Ekran Üstü Bildirimler",
+        description: "Çıkarıldığınızda ekranınızın üst kısmında da bir bildirim göster (hiçbir bildirimi kaçırmak istemiyorsanız bunu kullanın).",
         default: false
     },
     offlineRemovals: {
         type: OptionType.BOOLEAN,
-        description: "Notify you when starting discord if you were removed while offline.",
+        displayName: "Çevrimdışıyken Çıkarılanlar",
+        description: "Çevrimdışıyken çıkarıldıysanız Discord başlatılırken sizi bilgilendir.",
         default: true
     },
     friends: {
         type: OptionType.BOOLEAN,
-        description: "Notify when a friend removes you",
+        displayName: "Arkadaşlar",
+        description: "Bir arkadaş sizi çıkardığında bildir",
         default: true
     },
     friendRequestCancels: {
         type: OptionType.BOOLEAN,
-        description: "Notify when a friend request is cancelled",
+        displayName: "Arkadaşlık İsteği İptalleri",
+        description: "Bir arkadaşlık isteği iptal edildiğinde bildir",
         default: true
     },
     servers: {
         type: OptionType.BOOLEAN,
-        description: "Notify when removed from a server",
+        displayName: "Sunucular",
+        description: "Bir sunucudan çıkarıldığınızda bildir",
         default: true
     },
     groups: {
         type: OptionType.BOOLEAN,
-        description: "Notify when removed from a group chat",
+        displayName: "Gruplar",
+        description: "Bir grup sohbetinden çıkarıldığınızda bildir",
         default: true
     }
 });

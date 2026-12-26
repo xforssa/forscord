@@ -80,26 +80,28 @@ interface SettingsLayoutBuilder {
 const settings = definePluginSettings({
     settingsLocation: {
         type: OptionType.SELECT,
-        description: "Where to put the Vencord settings section",
+        displayName: "Ayarların Konumu",
+        description: "forscord ayarları bölümünün nereye konulacağı",
         options: [
-            { label: "At the very top", value: "top" },
-            { label: "Above the Nitro section", value: "aboveNitro", default: true },
-            { label: "Below the Nitro section", value: "belowNitro" },
-            { label: "Above Activity Settings", value: "aboveActivity" },
-            { label: "Below Activity Settings", value: "belowActivity" },
-            { label: "At the very bottom", value: "bottom" },
+            { label: "En üstte", value: "top" },
+            { label: "Nitro bölümünün üstünde", value: "aboveNitro", default: true },
+            { label: "Nitro bölümünün altında", value: "belowNitro" },
+            { label: "Etkinlik Ayarlarının üstünde", value: "aboveActivity" },
+            { label: "Etkinlik Ayarlarının altında", value: "belowActivity" },
+            { label: "En altta", value: "bottom" },
         ] as { label: string; value: SettingsLocation; default?: boolean; }[]
     },
     includeVencordInfoWhenCopying: {
         type: OptionType.BOOLEAN,
-        description: "Also copy Vencord info (Vencord, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page",
+        displayName: "Kopyalarken Sürüm Bilgisini Ekle",
+        description: "Ayarlar sayfasının sol alt köşesindeki sürüm bilgisine tıklarken forscord bilgisini (forscord, Electron, Chromium) de kopyala",
         default: true
     }
 });
 
 export default definePlugin({
     name: "Settings",
-    description: "Adds Settings UI and debug info",
+    description: "Ayarlar arayüzünü ve hata ayıklama bilgisini ekler",
     authors: [Devs.Ven, Devs.Megu],
     required: true,
 
@@ -170,46 +172,46 @@ export default definePlugin({
         const vencordEntries: SettingsLayoutNode[] = [
             buildEntry({
                 key: "vencord_main",
-                title: "Vencord",
-                panelTitle: "Vencord Settings",
+                title: "forscord",
+                panelTitle: "forscord Ayarları",
                 Component: VencordTab,
                 Icon: MainSettingsIcon
             }),
             buildEntry({
                 key: "vencord_plugins",
-                title: "Plugins",
+                title: "Eklentiler",
                 Component: PluginsTab,
                 Icon: PluginsIcon
             }),
             buildEntry({
                 key: "vencord_themes",
-                title: "Themes",
+                title: "Temalar",
                 Component: ThemesTab,
                 Icon: PaintbrushIcon
             }),
             !IS_UPDATER_DISABLED && UpdaterTab && buildEntry({
                 key: "vencord_updater",
-                title: "Updater",
-                panelTitle: "Vencord Updater",
+                title: "Güncelleyici",
+                panelTitle: "forscord Güncelleyici",
                 Component: UpdaterTab,
                 Icon: UpdaterIcon
             }),
             buildEntry({
                 key: "vencord_cloud",
-                title: "Cloud",
-                panelTitle: "Vencord Cloud",
+                title: "Bulut",
+                panelTitle: "forscord Bulut",
                 Component: CloudTab,
                 Icon: CloudIcon
             }),
             buildEntry({
                 key: "vencord_backup_restore",
-                title: "Backup & Restore",
+                title: "Yedekle ve Geri Yükle",
                 Component: BackupAndRestoreTab,
                 Icon: BackupRestoreIcon
             }),
             !IS_STANDALONE && PatchHelperTab && buildEntry({
                 key: "vencord_patch_helper",
-                title: "Patch Helper",
+                title: "Yama Yardımcısı",
                 Component: PatchHelperTab,
                 Icon: PatchHelperIcon
             }),
@@ -219,7 +221,7 @@ export default definePlugin({
         const vencordSection: SettingsLayoutNode = {
             key: "vencord_section",
             type: LayoutTypes.SECTION,
-            useTitle: () => "Vencord Settings",
+            useTitle: () => "forscord Ayarları",
             buildLayout: () => vencordEntries
         };
 
@@ -268,17 +270,17 @@ export default definePlugin({
     },
 
     get additionalInfo() {
-        if (IS_DEV) return " (Dev)";
+        if (IS_DEV) return " (Geliştirici)";
         if (IS_WEB) return " (Web)";
         if (IS_VESKTOP) return ` (Vesktop v${VesktopNative.app.getVersion()})`;
-        if (IS_STANDALONE) return " (Standalone)";
+        if (IS_STANDALONE) return " (Bağımsız)";
         return "";
     },
 
     getInfoRows() {
         const { electronVersion, chromiumVersion, additionalInfo } = this;
 
-        const rows = [`Vencord ${gitHash}${additionalInfo}`];
+        const rows = [`forscord ${gitHash}${additionalInfo}`];
 
         if (electronVersion) rows.push(`Electron ${electronVersion}`);
         if (chromiumVersion) rows.push(`Chromium ${chromiumVersion}`);

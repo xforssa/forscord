@@ -11,16 +11,16 @@ import { openModal, Parser } from "@webpack/common";
 
 function getErrorMessage(e: any) {
     if (!e?.code || !e.cmd)
-        return "An unknown error occurred.\nPlease try again or see the console for more info.";
+        return "Bilinmeyen bir hata oluştu.\nLütfen tekrar deneyin veya daha fazla bilgi için konsola bakın.";
 
     const { code, path, cmd, stderr } = e;
 
     if (code === "ENOENT")
-        return `Command \`${path}\` not found.\nPlease install it and try again.`;
+        return `\`${path}\` komutu bulunamadı.\nLütfen kurup tekrar deneyin.`;
 
-    const extra = stderr || `Code \`${code}\`. See the console for more info.`;
+    const extra = stderr || `Kod \`${code}\`. Daha fazla bilgi için konsola bakın.`;
 
-    return `An error occurred while running \`${cmd}\`:\n${extra}`;
+    return `\`${cmd}\` çalıştırılırken bir hata oluştu:\n${extra}`;
 }
 
 export function runWithDispatch(dispatch: React.Dispatch<React.SetStateAction<boolean>>, action: () => any) {
@@ -37,7 +37,7 @@ export function runWithDispatch(dispatch: React.Dispatch<React.SetStateAction<bo
             openModal(props => (
                 <ConfirmModal
                     {...props}
-                    title="Oops!"
+                    title="Hay aksi!"
                     confirmText="OK"
                     variant="primary"
                 >

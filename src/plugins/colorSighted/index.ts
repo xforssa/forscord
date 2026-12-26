@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "ColorSighted",
-    description: "Removes the colorblind-friendly icons from statuses, just like 2015-2017 Discord",
+    description: "Durumlardan renk körlüğüne uygun simgeleri kaldırır, tıpkı 2015-2017 Discord'u gibi",
     authors: [Devs.lewisakura],
     tags: ["Appearance", "Accessibility"],
     patches: [

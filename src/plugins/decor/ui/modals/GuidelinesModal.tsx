@@ -18,8 +18,8 @@ function GuidelinesModal(props: RenderModalProps) {
     return (
         <ConfirmModal
             {...props}
-            title="Hold on"
-            confirmText="Continue"
+            title="Dur bir dakika"
+            confirmText="Devam Et"
             variant="primary"
             onConfirm={() => {
                 settings.store.agreedToGuidelines = true;
@@ -29,11 +29,11 @@ function GuidelinesModal(props: RenderModalProps) {
         >
             <div className={DecorationModalClasses.modal}>
                 <Paragraph>
-                    By submitting a decoration, you agree to <Link
+                    Bir dekorasyon göndererek <Link
                         href="https://github.com/decor-discord/.github/blob/main/GUIDELINES.md"
                     >
-                        the guidelines
-                    </Link>. Not reading these guidelines may get your account suspended from creating more decorations in the future.
+                        yönergeleri
+                    </Link> kabul etmiş olursunuz. Bu yönergeleri okumamak, ileride hesabınızın daha fazla dekorasyon oluşturmasının askıya alınmasına yol açabilir.
                 </Paragraph>
             </div>
         </ConfirmModal>

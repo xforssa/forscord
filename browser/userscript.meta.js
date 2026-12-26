@@ -1,12 +1,11 @@
 // ==UserScript==
-// @name            Vencord
-// @description     A Discord client mod - Web version
+// @name            forscord
+// @description     Discord istemci modu - Web sürümü
 // @version         %version%
-// @author          Vendicated (https://github.com/Vendicated)
-// @namespace       https://github.com/Vendicated/Vencord
-// @supportURL      https://github.com/Vendicated/Vencord
-// @icon            https://raw.githubusercontent.com/Vendicated/Vencord/refs/heads/main/browser/icon.png
-// @license         GPL-3.0
+// @author          forscord katkıda bulunanları (Vencord: Vendicated ve katkıda bulunanlar)
+// @namespace       forscord
+// %repo_lines%
+// @license         GPL-3.0-or-later
 // @match           *://*.discord.com/*
 // @grant           GM_xmlhttpRequest
 // @grant           unsafeWindow
@@ -23,4 +22,4 @@
 // to overwrite stuff on the window on sites that use CSP. Use Tampermonkey or use a chromium based browser
 // https://github.com/violentmonkey/violentmonkey/issues/997
 
-// this is a compiled and minified version of Vencord. For the source code, visit the GitHub repo
+// this is a compiled and minified version of forscord (based on Vencord). For the source code, visit the GitHub repo

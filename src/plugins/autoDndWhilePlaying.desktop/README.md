@@ -1,5 +1,5 @@
-# AutoDNDWhilePlaying
+# Oynarken Otomatik Rahatsız Etmeyin
 
-Automatically switch to Do Not Disturb (or another configured status) when you launch a game
+Bir oyun başlattığınızda otomatik olarak Rahatsız Etmeyin (veya ayarladığınız başka bir) durumuna geçer
 
-You can configure which games the plugin applies to in its settings
+Eklentinin hangi oyunlara uygulanacağını eklenti ayarlarından belirleyebilirsiniz

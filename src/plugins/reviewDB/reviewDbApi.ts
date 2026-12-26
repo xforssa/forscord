@@ -49,7 +49,7 @@ async function rdbRequest<T = unknown>(path: string, options: RequestInit = {}):
         ...options,
         headers,
     }).catch(err => {
-        showToast({ text: "Network error: Failed to connect to ReviewDB.", variant: "critical" });
+        showToast({ text: "Ağ hatası: ReviewDB'ye bağlanılamadı.", variant: "critical" });
         return null;
     });
 
@@ -81,7 +81,7 @@ export async function getReviews(id: string, { limit, offset = 0, fetchVotes = f
     const res = (req.ok)
         ? await req.json() as UserReviewsData
         : {
-            message: req.status === 429 ? "You are sending requests too fast. Wait a few seconds and try again." : "An Error occured while fetching reviews. Please try again later.",
+            message: req.status === 429 ? "Çok hızlı istek gönderiyorsunuz. Birkaç saniye bekleyip tekrar deneyin." : "Yorumlar alınırken bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
             reviews: [],
             updated: false,
             hasNextPage: false,
@@ -142,7 +142,7 @@ export async function addReview(review: { userid: string; comment: string; }): P
 
     const token = await getToken();
     if (!token) {
-        showToast({ text: "Please authorize to add a review.", variant: "critical" });
+        showToast({ text: "Yorum eklemek için lütfen yetkilendirin.", variant: "critical" });
         authorize();
         return null;
     }
@@ -179,7 +179,7 @@ export async function reportReview(id: number) {
 export async function voteReview(id: number, isUpvote: boolean) {
     const token = await getToken();
     if (!token) {
-        showToast({ text: "Please authorize to vote on reviews.", variant: "critical" });
+        showToast({ text: "Yorumlara oy vermek için lütfen yetkilendirin.", variant: "critical" });
         authorize();
         return false;
     }
@@ -197,7 +197,7 @@ export async function voteReview(id: number, isUpvote: boolean) {
 export async function deleteReviewVote(id: number) {
     const token = await getToken();
     if (!token) {
-        showToast({ text: "Please authorize to vote on reviews.", variant: "critical" });
+        showToast({ text: "Yorumlara oy vermek için lütfen yetkilendirin.", variant: "critical" });
         authorize();
         return false;
     }
@@ -222,7 +222,7 @@ async function patchBlock(action: "block" | "unblock", userId: string) {
 
     if (!data) return;
 
-    showToast({ text: `Successfully ${action}ed user`, variant: "success" });
+    showToast({ text: `Kullanıcı başarıyla ${action === "block" ? "engellendi" : "engeli kaldırıldı"}`, variant: "success" });
 
     if (Auth?.user?.blockedUsers) {
         const newBlockedUsers = action === "block"

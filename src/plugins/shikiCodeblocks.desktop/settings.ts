@@ -33,7 +33,8 @@ export type ShikiSettings = typeof settings.store;
 export const settings = definePluginSettings({
     theme: {
         type: OptionType.SELECT,
-        description: "Default themes",
+        displayName: "Tema",
+        description: "Varsayılan temalar",
         options: themeNames.map(themeName => ({
             label: wordsToTitle(wordsFromPascal(themeName)),
             value: themes[themeName],
@@ -43,7 +44,8 @@ export const settings = definePluginSettings({
     },
     customTheme: {
         type: OptionType.STRING,
-        description: "A link to a custom vscode theme",
+        displayName: "Özel Tema",
+        description: "Özel bir vscode temasına bağlantı",
         placeholder: themes.MaterialCandy,
         onChange: value => {
             shiki.setTheme(value || settings.store.theme);
@@ -51,43 +53,44 @@ export const settings = definePluginSettings({
     },
     tryDiscordHighlighter: {
         type: OptionType.SELECT,
-        displayName: "Try Discord's highlighter",
-        description: "Use the more lightweight default Discord highlighter and theme.",
+        displayName: "Discord Vurgulayıcısını Dene",
+        description: "Daha hafif olan varsayılan Discord vurgulayıcısını ve temasını kullan.",
         options: [
             {
-                label: "Never",
+                label: "Asla",
                 value: HighlighterSetting.Never,
             },
             {
-                label: "Prefer Shiki instead of Discord's highlighter",
+                label: "Discord'un vurgulayıcısı yerine Shiki'yi tercih et",
                 value: HighlighterSetting.Secondary,
                 default: true,
             },
             {
-                label: "Prefer Discord's highlighter instead of Shiki",
+                label: "Shiki yerine Discord'un vurgulayıcısını tercih et",
                 value: HighlighterSetting.Primary,
             },
             {
-                label: "Always",
+                label: "Her zaman",
                 value: HighlighterSetting.Always,
             },
         ],
     },
     useDevIcon: {
         type: OptionType.SELECT,
-        description: "How to show language icons on codeblocks",
+        displayName: "Dil Simgeleri",
+        description: "Kod bloklarında dil simgelerinin nasıl gösterileceği",
         options: [
             {
-                label: "Disabled",
+                label: "Devre dışı",
                 value: DeviconSetting.Disabled,
             },
             {
-                label: "Colorless",
+                label: "Renksiz",
                 value: DeviconSetting.Greyscale,
                 default: true,
             },
             {
-                label: "Colored",
+                label: "Renkli",
                 value: DeviconSetting.Color,
             },
         ],
@@ -98,7 +101,8 @@ export const settings = definePluginSettings({
     },
     bgOpacity: {
         type: OptionType.SLIDER,
-        description: "Background opacity",
+        displayName: "Arka Plan Saydamlığı",
+        description: "Arka plan saydamlığı",
         markers: [0, 20, 40, 60, 80, 100],
         default: 100,
         stickToMarkers: false,
@@ -114,9 +118,9 @@ export const settings = definePluginSettings({
         isValid(value) {
             if (!value) return true;
             const url = parseUrl(value);
-            if (!url) return "Must be a valid URL";
+            if (!url) return "Geçerli bir URL olmalıdır";
 
-            if (!url.pathname.endsWith(".json")) return "Must be a json file";
+            if (!url.pathname.endsWith(".json")) return "Bir JSON dosyası olmalıdır";
 
             return true;
         },

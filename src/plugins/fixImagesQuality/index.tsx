@@ -16,14 +16,15 @@ import definePlugin, { OptionType } from "@utils/types";
 const settings = definePluginSettings({
     originalImagesInChat: {
         type: OptionType.BOOLEAN,
-        description: "Also load the original image in Chat. WARNING: Read the caveats above",
+        displayName: "Sohbette Orijinal Görseller",
+        description: "Sohbette de orijinal görseli yükle. UYARI: Yukarıdaki notları okuyun",
         default: false,
     }
 });
 
 export default definePlugin({
     name: "FixImagesQuality",
-    description: "Improves quality of images by loading them at their original resolution",
+    description: "Görselleri orijinal çözünürlüğünde yükleyerek kalitesini artırır",
     tags: ["Media", "Appearance"],
     authors: [Devs.Nuckyz, Devs.Ven],
     settings,
@@ -42,18 +43,18 @@ export default definePlugin({
         return (
             <Card variant="normal">
                 <Flex flexDirection="column" gap="4px">
-                    <Paragraph size="md" weight="semibold">The default behaviour is the following:</Paragraph>
+                    <Paragraph size="md" weight="semibold">Varsayılan davranış şöyledir:</Paragraph>
                     <Paragraph>
                         <ul>
-                            <li>&mdash; In chat, optimised but full resolution images will be loaded.</li>
-                            <li>&mdash; In the image modal, the original image will be loaded.</li>
+                            <li>&mdash; Sohbette, optimize edilmiş ancak tam çözünürlüklü görseller yüklenir.</li>
+                            <li>&mdash; Görsel penceresinde orijinal görsel yüklenir.</li>
                         </ul>
                     </Paragraph>
-                    <Paragraph size="md" weight="semibold" className={Margins.top8}>You can also enable original image in chat, but beware of the following caveats:</Paragraph>
+                    <Paragraph size="md" weight="semibold" className={Margins.top8}>Sohbette orijinal görseli de etkinleştirebilirsiniz, ancak şu sakıncalara dikkat edin:</Paragraph>
                     <Paragraph>
                         <ul>
-                            <li>&mdash; Animated images (GIF, WebP, etc.) in chat will always animate, regardless of if the App is focused.</li>
-                            <li>&mdash; May cause lag.</li>
+                            <li>&mdash; Sohbetteki animasyonlu görseller (GIF, WebP vb.), uygulama odakta olsa da olmasa da her zaman oynatılır.</li>
+                            <li>&mdash; Takılmalara neden olabilir.</li>
                         </ul>
                     </Paragraph>
                 </Flex>

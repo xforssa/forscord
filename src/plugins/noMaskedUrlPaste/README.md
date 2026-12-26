@@ -1,3 +1,3 @@
-# NoMaskedUrlPaste
+# Maskeli URL Yapıştırma Yok
 
-Pasting a link while you have text selected will NOT paste your link as a masked link.
+Metin seçiliyken bir bağlantı yapıştırdığınızda bağlantı maskeli bağlantı olarak YAPIŞTIRILMAZ.

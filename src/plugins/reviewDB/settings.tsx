@@ -30,35 +30,39 @@ export const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         component: () => (
             <Button onClick={() => authorize()}>
-                Authorize with ReviewDB
+                ReviewDB ile Yetkilendir
             </Button>
         )
     },
     notifyReviews: {
         type: OptionType.BOOLEAN,
-        description: "Notify about new reviews on startup",
+        displayName: "Yorumları Bildir",
+        description: "Başlangıçta yeni yorumları bildir",
         default: true,
     },
     showWarning: {
         type: OptionType.BOOLEAN,
-        description: "Display warning to be respectful at the top of the reviews list",
+        displayName: "Uyarıyı Göster",
+        description: "Yorum listesinin üstünde saygılı olmaya dair uyarı göster",
         default: true,
     },
     hideTimestamps: {
         type: OptionType.BOOLEAN,
-        description: "Hide timestamps on reviews",
+        displayName: "Zaman Damgalarını Gizle",
+        description: "Yorumlardaki zaman damgalarını gizle",
         default: false,
     },
     hideBlockedUsers: {
         type: OptionType.BOOLEAN,
-        description: "Hide reviews from blocked users",
+        displayName: "Engellenen Kullanıcıları Gizle",
+        description: "Engellenen kullanıcıların yorumlarını gizle",
         default: true,
     },
     buttons: {
         type: OptionType.COMPONENT,
         component: () => (
             <div className={cl("button-grid")} >
-                <Button onClick={openBlockModal}>Manage Blocked Users</Button>
+                <Button onClick={openBlockModal}>Engellenen Kullanıcıları Yönet</Button>
 
                 <Button
                     variant="positive"
@@ -66,7 +70,7 @@ export const settings = definePluginSettings({
                         VencordNative.native.openExternal("https://github.com/sponsors/mantikafasi");
                     }}
                 >
-                    Support ReviewDB development
+                    ReviewDB geliştirmesini destekle
                 </Button>
 
                 <Button variant="link" onClick={async () => {
@@ -77,12 +81,12 @@ export const settings = definePluginSettings({
 
                     VencordNative.native.openExternal(url);
                 }}>
-                    ReviewDB website
+                    ReviewDB web sitesi
                 </Button>
 
 
                 <Button variant="link" onClick={() => openInviteModal("eWPBSbvznt")}>
-                    ReviewDB Support Server
+                    ReviewDB Destek Sunucusu
                 </Button>
             </div >
         )

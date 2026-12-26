@@ -73,9 +73,9 @@ export function NewCategoryModal({ categoryId, modalProps, initialChannelId }: P
     return (
         <Modal
             {...modalProps}
-            title={`${categoryId ? "Edit" : "New"} Category`}
+            title={categoryId ? "Kategoriyi Düzenle" : "Yeni Kategori"}
             actions={[{
-                text: categoryId ? "Save" : "Create",
+                text: categoryId ? "Kaydet" : "Oluştur",
                 variant: "primary",
                 onClick: onSave,
                 disabled: !name
@@ -89,14 +89,14 @@ export function NewCategoryModal({ categoryId, modalProps, initialChannelId }: P
                 }}
             >
                 <section>
-                    <Heading className={Margins.bottom8}>Name</Heading>
+                    <Heading className={Margins.bottom8}>Ad</Heading>
                     <TextInput
                         value={name}
                         onChange={e => setName(e)}
                     />
                 </section>
                 <section>
-                    <Heading className={Margins.bottom8}>Color</Heading>
+                    <Heading className={Margins.bottom8}>Renk</Heading>
                     <ColorPickerWithSwatches
                         className={cl("color-picker")}
                         key={category.id}

@@ -1,5 +1,5 @@
-# ConsoleJanitor
+# Konsol Temizleyici
 
-Disables annoying console messages/errors. This plugin mainly removes errors/warnings that happen all the time and Discord logger messages.
+Can sıkıcı konsol mesajlarını/hatalarını devre dışı bırakır. Bu eklenti çoğunlukla sürekli tekrarlanan hataları/uyarıları ve Discord günlükleyici mesajlarını kaldırır.
 
-One of the disabled messages is the "Window state not initialized" warning, for example.
+Devre dışı bırakılan mesajlardan biri, örneğin "Window state not initialized" uyarısıdır.

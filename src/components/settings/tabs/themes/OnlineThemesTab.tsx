@@ -32,24 +32,23 @@ export function OnlineThemesTab() {
         <Flex flexDirection="column" gap="1em">
             <Card variant="warning" defaultPadding>
                 <Paragraph>
-                    This section is for advanced users. If you are having difficulties using it, use the
-                    Local Themes tab instead.
+                    Bu bölüm ileri düzey kullanıcılar içindir. Kullanırken zorlanıyorsanız bunun yerine Yerel Temalar sekmesini kullanın.
                 </Paragraph>
             </Card>
             <Card>
-                <Heading className={Margins.bottom8}>Paste links to css files here</Heading>
-                <Paragraph>One link per line</Paragraph>
-                <Paragraph>You can prefix lines with @light or @dark to toggle them based on your Discord theme</Paragraph>
-                <Paragraph>Make sure to use direct links to files (raw or github.io)!</Paragraph>
+                <Heading className={Margins.bottom8}>CSS dosyalarının bağlantılarını buraya yapıştırın</Heading>
+                <Paragraph>Her satıra bir bağlantı</Paragraph>
+                <Paragraph>Satırların başına @light veya @dark ekleyerek Discord temanıza göre açılıp kapanmasını sağlayabilirsiniz</Paragraph>
+                <Paragraph>Dosyalara doğrudan bağlantılar kullandığınızdan emin olun (raw veya github.io)!</Paragraph>
             </Card>
 
             <section>
-                <Heading className={Margins.bottom8}>Online Themes</Heading>
+                <Heading className={Margins.bottom8}>Çevrimiçi Temalar</Heading>
                 <TextArea
                     value={themeText}
                     onChange={setThemeText}
                     className={"vc-settings-theme-links"}
-                    placeholder="Enter Theme Links..."
+                    placeholder="Tema bağlantılarını girin..."
                     spellCheck={false}
                     onBlur={onBlur}
                     rows={10}

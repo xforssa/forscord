@@ -36,18 +36,21 @@ const cl = classNameFactory("vc-typing-tweaks-");
 const settings = definePluginSettings({
     showAvatars: {
         type: OptionType.BOOLEAN,
+        displayName: "Avatarları Göster",
         default: true,
-        description: "Show avatars in the typing indicator"
+        description: "Yazıyor göstergesinde avatarları göster"
     },
     showRoleColors: {
         type: OptionType.BOOLEAN,
+        displayName: "Rol Renklerini Göster",
         default: true,
-        description: "Show role colors in the typing indicator"
+        description: "Yazıyor göstergesinde rol renklerini göster"
     },
     alternativeFormatting: {
         type: OptionType.BOOLEAN,
+        displayName: "Alternatif Biçimlendirme",
         default: true,
-        description: "Show a more useful message when several users are typing"
+        description: "Birkaç kullanıcı yazarken daha kullanışlı bir mesaj göster"
     }
 });
 
@@ -87,7 +90,7 @@ export const buildSeveralUsers = ErrorBoundary.wrap(function ({ users, count, gu
                     {", "}
                 </React.Fragment>
             ))}
-            and {count} others are typing...
+            ve {count} kişi daha yazıyor...
         </>
     );
 }, { noop: true });
@@ -169,7 +172,7 @@ const TypingUsers = ErrorBoundary.wrap(function TypingUsers({ channel, typingUse
 
 export default definePlugin({
     name: "TypingTweaks",
-    description: "Show avatars and role colours in the typing indicator",
+    description: "Yazıyor göstergesinde avatarları ve rol renklerini göster",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.zt, Devs.sadan],
     settings,

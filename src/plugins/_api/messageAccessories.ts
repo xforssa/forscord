@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "MessageAccessoriesAPI",
-    description: "API to add message accessories.",
+    description: "Mesajlara ek öğeler eklemek için API.",
     authors: [Devs.Cyn],
     patches: [
         {

@@ -25,13 +25,13 @@ const FriendInvites = findByPropsLazy("createFriendInvite");
 
 export default definePlugin({
     name: "FriendInvites",
-    description: "Create and manage friend invite links via slash commands (/create friend invite, /view friend invites, /revoke friend invites).",
+    description: "Eğik çizgi komutlarıyla arkadaş davet bağlantıları oluşturun ve yönetin (/create friend invite, /view friend invites, /revoke friend invites).",
     tags: ["Friends", "Commands"],
     authors: [Devs.afn, Devs.Dziurwa],
     commands: [
         {
             name: "create friend invite",
-            description: "Generates a friend invite link.",
+            description: "Bir arkadaş davet bağlantısı oluşturur.",
             inputType: ApplicationCommandInputType.BUILT_IN,
 
             execute: async (args, ctx) => {
@@ -48,7 +48,7 @@ export default definePlugin({
         },
         {
             name: "view friend invites",
-            description: "View a list of all generated friend invites.",
+            description: "Oluşturulan tüm arkadaş davetlerinin listesini görüntüleyin.",
             inputType: ApplicationCommandInputType.BUILT_IN,
             execute: async (_, ctx) => {
                 const invites = await FriendInvites.getAllFriendInvites();
@@ -61,19 +61,19 @@ export default definePlugin({
                 );
 
                 sendBotMessage(ctx.channel.id, {
-                    content: friendInviteList.join("\n") || "You have no active friend invites!"
+                    content: friendInviteList.join("\n") || "Etkin arkadaş davetiniz yok!"
                 });
             },
         },
         {
             name: "revoke friend invites",
-            description: "Revokes all generated friend invites.",
+            description: "Oluşturulan tüm arkadaş davetlerini iptal eder.",
             inputType: ApplicationCommandInputType.BUILT_IN,
             execute: async (_, ctx) => {
                 await FriendInvites.revokeFriendInvites();
 
                 sendBotMessage(ctx.channel.id, {
-                    content: "All friend invites have been revoked."
+                    content: "Tüm arkadaş davetleri iptal edildi."
                 });
             },
         },

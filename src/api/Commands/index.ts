@@ -65,14 +65,14 @@ export const _handleCommand = function (cmd: VencordCommand, args: CommandArgume
         return cmd.execute(args, ctx);
 
     const handleError = (err: any) => {
-        const msg = `An Error occurred while executing command "${cmd.name}"`;
+        const msg = `"${cmd.name}" komutu çalıştırılırken bir hata oluştu`;
         const reason = err instanceof Error ? err.stack || err.message : String(err);
 
         console.error(msg, err);
         sendBotMessage(ctx.channel.id, {
             content: `${msg}:\n${makeCodeblock(reason)}`,
             author: {
-                username: "Vencord"
+                username: "forscord"
             }
         });
 

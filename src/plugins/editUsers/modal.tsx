@@ -18,27 +18,27 @@ import { exportImages, getImages, ImageChanges, ImageKind, imageTypes, importIma
 const cl = classNameFactory("vc-editUsers-");
 
 const tabs = [
-    { id: "name", label: "Display Name" },
+    { id: "name", label: "Görünen Ad" },
     { id: "avatar", label: "Avatar" },
     { id: "banner", label: "Banner" },
-    { id: "profile", label: "Profile" },
+    { id: "profile", label: "Profil" },
 ] as const;
 
 type Tab = typeof tabs[number]["id"];
 
 const guildOptions = {
-    name: [OverrideFlags.DisableNicks, OverrideFlags.PreferServerNicks, "nicknames"],
-    avatar: [OverrideFlags.DisableServerAvatars, OverrideFlags.KeepServerAvatar, "avatars"],
-    banner: [OverrideFlags.DisableServerBanners, OverrideFlags.KeepServerBanner, "banners"],
+    name: [OverrideFlags.DisableNicks, OverrideFlags.PreferServerNicks, "takma adlarını"],
+    avatar: [OverrideFlags.DisableServerAvatars, OverrideFlags.KeepServerAvatar, "avatarlarını"],
+    banner: [OverrideFlags.DisableServerBanners, OverrideFlags.KeepServerBanner, "bannerlarını"],
 } as const;
 
 const tagOptions = [
-    { label: "Default", value: "" },
-    { label: "App", value: "BOT" },
-    { label: "Official", value: "OFFICIAL" },
-    { label: "Server", value: "SERVER" },
-    { label: "Original Poster", value: "ORIGINAL_POSTER" },
-    { label: "Hide tag", value: "NONE" },
+    { label: "Varsayılan", value: "" },
+    { label: "Uygulama", value: "BOT" },
+    { label: "Resmî", value: "OFFICIAL" },
+    { label: "Sunucu", value: "SERVER" },
+    { label: "Orijinal Gönderen", value: "ORIGINAL_POSTER" },
+    { label: "Etiketi gizle", value: "NONE" },
 ] satisfies { label: string; value: UserTag; }[];
 
 function errorMessage(error: unknown) {
@@ -101,10 +101,10 @@ function ColorField({ label, value, disabled, onChange }: {
                     </ErrorBoundary>
                 </div>
                 <Paragraph size="sm" className={cl("colourValue", !value && "description")}>
-                    {value ? `#${value.toUpperCase()}` : "Default"}
+                    {value ? `#${value.toUpperCase()}` : "Varsayılan"}
                 </Paragraph>
                 <Button variant="secondary" disabled={disabled || !value} onClick={() => onChange("")}>
-                    Reset Colour
+                    Rengi Sıfırla
                 </Button>
             </div>
         </section>
@@ -138,25 +138,25 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
         : url.trim() || placeholder;
     const buttons = (
         <Flex gap="8px">
-            <FileButton label="Choose Image" accept={imageTypes} disabled={disabled} onSelect={onFile} />
+            <FileButton label="Görsel Seç" accept={imageTypes} disabled={disabled} onSelect={onFile} />
             <Button variant="secondary" disabled={disabled || (!image && !url)} onClick={onReset}>
-                Reset Image
+                Görseli Sıfırla
             </Button>
         </Flex>
     );
 
     return (
         <section className={cl("section")}>
-            <Heading>{kind === "avatar" ? "Avatar Image" : "Banner Image"}</Heading>
+            <Heading>{kind === "avatar" ? "Avatar Görseli" : "Banner Görseli"}</Heading>
             {kind === "avatar" ? (
                 <div className={cl("avatarRow")}>
-                    {src && <img key={src} src={src} className={cl("preview", "avatar")} alt="avatar preview" />}
+                    {src && <img key={src} src={src} className={cl("preview", "avatar")} alt="avatar önizlemesi" />}
                     {buttons}
                 </div>
             ) : (
                 <>
                     {src ? (
-                        <img key={src} src={src} className={cl("preview", "banner")} alt="banner preview" />
+                        <img key={src} src={src} className={cl("preview", "banner")} alt="banner önizlemesi" />
                     ) : fallbackColor ? (
                         <div className={cl("preview", "banner")} style={{ backgroundColor: `#${fallbackColor}` }} />
                     ) : null}
@@ -164,8 +164,8 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
                 </>
             )}
             <TextInput
-                aria-label={`${kind} image URL`}
-                placeholder={`Optional ${kind} URL`}
+                aria-label={kind === "avatar" ? "Avatar görsel URL'si" : "Banner görsel URL'si"}
+                placeholder={kind === "avatar" ? "İsteğe bağlı avatar URL'si" : "İsteğe bağlı banner URL'si"}
                 value={url}
                 disabled={disabled || Boolean(image)}
                 onChange={onUrl}
@@ -240,7 +240,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
             const key = kind === "avatar" ? "avatarUrl" : "bannerUrl";
             const url = next[key];
             if (url && url !== original.current[key] && !/^https?:\/\//i.test(url)) {
-                setError({ tab: kind, message: "Image URLs must start with http:// or https://." });
+                setError({ tab: kind, message: "Görsel URL'leri http:// veya https:// ile başlamalıdır." });
                 setTab(kind);
                 return false;
             }
@@ -255,7 +255,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
 
             saveUserOverride(user.id, next);
             modalProps.onClose();
-            showToast({ text: "User edits saved.", variant: "success" });
+            showToast({ text: "Kullanıcı düzenlemeleri kaydedildi.", variant: "success" });
             return true;
         } catch (error) {
             logger.error("Could not save user edits", error);
@@ -272,23 +272,23 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                 return (
                     <>
                         <section className={cl("section")}>
-                            <Heading>Display Name</Heading>
+                            <Heading>Görünen Ad</Heading>
                             <TextInput
-                                aria-label="Display name"
+                                aria-label="Görünen ad"
                                 placeholder={user.globalName || user.username}
                                 value={override.username}
                                 onChange={value => setField("username", value)}
                             />
                         </section>
                         <ColorField
-                            label="Username Colour"
+                            label="Kullanıcı Adı Rengi"
                             value={override.usernameColor}
                             disabled={busy}
                             onChange={value => setField("usernameColor", value)}
                         />
                         <FormSwitch
-                            title="Override server role colours"
-                            description="Use the custom username colour even when the user has a coloured role."
+                            title="Sunucu rol renklerini geçersiz kıl"
+                            description="Kullanıcının renkli bir rolü olsa bile özel kullanıcı adı rengini kullan."
                             disabled={!override.usernameColor}
                             value={hasFlag(override.flags, OverrideFlags.OverrideRoleColor)}
                             onChange={value => toggleFlag(OverrideFlags.OverrideRoleColor, value)}
@@ -311,15 +311,15 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                     <>
                         {useDefault ? (
                             <section className={cl("section")}>
-                                <Heading>Avatar Image</Heading>
+                                <Heading>Avatar Görseli</Heading>
                                 <div className={cl("avatarRow")}>
                                     <img
                                         className={cl("preview", "avatar")}
                                         src={IconUtils.getDefaultAvatarURL(user.id, user.discriminator)}
-                                        alt="Default avatar preview"
+                                        alt="Varsayılan avatar önizlemesi"
                                     />
                                     <Paragraph size="sm" className={cl("description")}>
-                                        Using Discord's default avatar.
+                                        Discord'un varsayılan avatarı kullanılıyor.
                                     </Paragraph>
                                 </div>
                             </section>
@@ -343,8 +343,8 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         )}
                         {tab === "avatar" ? (
                             <FormSwitch
-                                title="Use Discord’s default avatar"
-                                description="Show the default Discord avatar for this user in every server and DM."
+                                title="Discord'un varsayılan avatarını kullan"
+                                description="Bu kullanıcı için her sunucuda ve DM'de varsayılan Discord avatarını göster."
                                 disabled={busy}
                                 value={useDefault}
                                 onChange={value => {
@@ -355,7 +355,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                             />
                         ) : (
                             <ColorField
-                                label="Banner Colour"
+                                label="Banner Rengi"
                                 value={override.bannerColor}
                                 disabled={busy}
                                 onChange={value => setField("bannerColor", value)}
@@ -368,10 +368,10 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                 return (
                     <>
                         <section className={cl("section")}>
-                            <Heading>Pronouns</Heading>
+                            <Heading>Zamirler</Heading>
                             <TextInput
-                                aria-label="Pronouns"
-                                placeholder="Enter pronouns"
+                                aria-label="Zamirler"
+                                placeholder="Zamirleri girin"
                                 value={override.pronouns}
                                 onChange={value => setField("pronouns", value)}
                             />
@@ -393,13 +393,13 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         </ErrorBoundary>
                         <Divider />
                         <section className={cl("section")}>
-                            <Heading>Message Tag</Heading>
+                            <Heading>Mesaj Etiketi</Heading>
                             <Select
                                 options={tagOptions}
                                 serialize={String}
                                 select={tag => setField("tag", tag)}
                                 isSelected={tag => tag === override.tag}
-                                placeholder="Message tag"
+                                placeholder="Mesaj etiketi"
                                 closeOnSelect
                             />
                         </section>
@@ -417,7 +417,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
     return (
         <Modal
             {...modalProps}
-            title={`Edit User ${user.username}`}
+            title={`Kullanıcıyı Düzenle: ${user.username}`}
             size="lg"
             notice={notice}
             input={
@@ -437,7 +437,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
             }
             actions={[
                 {
-                    text: "Reset All",
+                    text: "Tümünü Sıfırla",
                     variant: "critical-primary",
                     disabled: busy,
                     onClick: () => {
@@ -447,7 +447,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                     }
                 },
                 {
-                    text: "Save",
+                    text: "Kaydet",
                     variant: "primary",
                     disabled: busy,
                     onClick: save
@@ -461,13 +461,13 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         <Divider />
                         <div className={cl("switches")}>
                             <FormSwitch
-                                title={`Hide server ${guildOption[2]}`}
+                                title={`Sunucu ${guildOption[2]} gizle`}
                                 disabled={disableGuildOptions}
                                 value={hasFlag(override.flags, guildOption[0])}
                                 onChange={value => toggleFlag(guildOption[0], value)}
                             />
                             <FormSwitch
-                                title={`Prefer server ${guildOption[2]} over the override`}
+                                title={`Geçersiz kılma yerine sunucu ${guildOption[2]} tercih et`}
                                 disabled={disableGuildOptions || hasFlag(override.flags, guildOption[0])}
                                 value={hasFlag(override.flags, guildOption[1])}
                                 onChange={value => toggleFlag(guildOption[1], value)}
@@ -511,15 +511,15 @@ export function ImageBackup() {
 
     return (
         <div className={cl("backup")}>
-            <Paragraph>Back up local avatars and banners. Import replaces matching images by user ID.</Paragraph>
+            <Paragraph>Yerel avatarları ve bannerları yedekleyin. İçe aktarma, eşleşen görselleri kullanıcı kimliğine göre değiştirir.</Paragraph>
             <Flex>
                 <FileButton
-                    label="Import Images"
+                    label="Görselleri İçe Aktar"
                     accept=".json,application/json"
                     disabled={busy}
                     onSelect={file => run(async () => {
                         const count = await importImages(file);
-                        showToast({ text: `Imported images for ${count} ${count === 1 ? "user" : "users"}.`, variant: "success" });
+                        showToast({ text: `${count} kullanıcı için görseller içe aktarıldı.`, variant: "success" });
                     })}
                 />
                 <Button
@@ -527,7 +527,7 @@ export function ImageBackup() {
                     disabled={busy}
                     onClick={() => run(async () => saveFile(await exportImages()))}
                 >
-                    Export Images
+                    Görselleri Dışa Aktar
                 </Button>
             </Flex>
         </div>

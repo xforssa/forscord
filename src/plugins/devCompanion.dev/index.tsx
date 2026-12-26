@@ -65,8 +65,9 @@ interface FindData {
 
 const settings = definePluginSettings({
     notifyOnAutoConnect: {
-        description: "Whether to notify when Dev Companion has automatically connected.",
+        description: "Dev Companion otomatik olarak bağlandığında bildirim gösterilip gösterilmeyeceği.",
         type: OptionType.BOOLEAN,
+        displayName: "Otomatik Bağlanınca Bildir",
         default: true
     }
 });
@@ -98,8 +99,8 @@ function initWs(isManual = false) {
         logger.info("Connected to WebSocket");
 
         (settings.store.notifyOnAutoConnect || isManual) && showNotification({
-            title: "Dev Companion Connected",
-            body: "Connected to WebSocket",
+            title: "Dev Companion Bağlandı",
+            body: "WebSocket'e bağlanıldı",
             noPersist: true
         });
     });
@@ -112,8 +113,8 @@ function initWs(isManual = false) {
         logger.error("Dev Companion Error:", e);
 
         showNotification({
-            title: "Dev Companion Error",
-            body: (e as ErrorEvent).message || "No Error Message",
+            title: "Dev Companion Hatası",
+            body: (e as ErrorEvent).message || "Hata mesajı yok",
             color: "var(--status-danger, red)",
             noPersist: true,
         });
@@ -125,8 +126,8 @@ function initWs(isManual = false) {
         logger.info("Dev Companion Disconnected:", e.code, e.reason);
 
         showNotification({
-            title: "Dev Companion Disconnected",
-            body: e.reason || "No Reason provided",
+            title: "Dev Companion Bağlantısı Kesildi",
+            body: e.reason || "Neden belirtilmedi",
             color: "var(--status-danger, red)",
             noPersist: true,
         });
@@ -221,7 +222,7 @@ function initWs(isManual = false) {
 
 export default definePlugin({
     name: "DevCompanion",
-    description: "Dev Companion Plugin",
+    description: "Dev Companion eklentisi",
     tags: ["Developers", "Utility"],
     authors: [Devs.Ven],
     reporterTestable: ReporterTestable.None,

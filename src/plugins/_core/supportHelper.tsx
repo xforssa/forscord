@@ -42,6 +42,7 @@ import { AuthenticationStore, ChannelStore, GuildMemberStore, openModal, Parser,
 import { JSX } from "react";
 
 import gitHash from "~git-hash";
+import gitRemote from "~git-remote";
 import plugins, { PluginMeta } from "~plugins";
 
 import SettingsPlugin from "./settings";
@@ -100,7 +101,7 @@ async function generateDebugInfoMessage() {
 
     const info = {
         Vencord:
-            `v${VERSION} • [${gitHash}](<https://github.com/Vendicated/Vencord/commit/${gitHash}>)` +
+            `v${VERSION} • ${gitRemote ? `[${gitHash}](<https://github.com/${gitRemote}/commit/${gitHash}>)` : gitHash}` +
             `${SettingsPlugin.additionalInfo} - ${Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }).format(BUILD_TIMESTAMP)}`,
         Client: `${RELEASE_CHANNEL} ~ ${client}`,
         Platform: navigator.platform
@@ -157,8 +158,8 @@ function DevBuildConfirmModal(props: RenderModalProps) {
     return (
         <ConfirmModal
             {...props}
-            title="Hold on!"
-            confirmText="Understood"
+            title="Dur bakalım!"
+            confirmText="Anladım"
             variant="primary"
             checkboxProps={{
                 checked: s.dismissedDevBuildWarning === true,
@@ -166,14 +167,13 @@ function DevBuildConfirmModal(props: RenderModalProps) {
             }}
         >
             <div>
-                <Paragraph>You are using a custom build of Vencord, which we do not provide support for!</Paragraph>
+                <Paragraph>Vencord'un özel bir derlemesini kullanıyorsunuz ve bunun için destek sağlamıyoruz!</Paragraph>
 
                 <Paragraph className={Margins.top8}>
-                    We only provide support for <Link href="https://vencord.dev/download">official builds</Link>.
-                    Either <Link href="https://vencord.dev/download">switch to an official build</Link> or figure your issue out yourself.
+                    Yalnızca <Link href="https://vencord.dev/download">resmi derlemeler</Link> için destek sağlıyoruz. Ya <Link href="https://vencord.dev/download">resmi bir derlemeye geçin</Link> ya da sorununuzu kendiniz çözün.
                 </Paragraph>
 
-                <Paragraph size="md" weight="bold" className={Margins.top8}>You will be banned from receiving support if you ignore this rule.</Paragraph>
+                <Paragraph size="md" weight="bold" className={Margins.top8}>Bu kuralı göz ardı ederseniz destek almanız engellenecektir.</Paragraph>
             </div>
         </ConfirmModal>
     );
@@ -183,15 +183,14 @@ function showUnsupportedBuildModal() {
     openModal(props => (
         <ConfirmModal
             {...props}
-            title="Hold on!"
+            title="Dur bakalım!"
             confirmText="OK"
             variant="primary"
         >
             <div>
-                <Paragraph>You are using an externally updated Vencord version, which we do not provide support for!</Paragraph>
+                <Paragraph>Harici olarak güncellenen bir Vencord sürümü kullanıyorsunuz ve bunun için destek sağlamıyoruz!</Paragraph>
                 <Paragraph className={Margins.top8}>
-                    Please either switch to an <Link href="https://vencord.dev/download">officially supported version of Vencord</Link>, or
-                    contact your package maintainer for support instead.
+                    Lütfen <Link href="https://vencord.dev/download">Vencord'un resmen desteklenen bir sürümüne</Link> geçin veya bunun yerine destek için paket bakımcınızla iletişime geçin.
                 </Paragraph>
             </div>
         </ConfirmModal>
@@ -207,17 +206,17 @@ export function showUnsupportedVesktopVersionModal(force = false) {
             <ConfirmModal
                 {...modalProps}
 
-                title="Outdated Vesktop"
+                title="Eski Vesktop"
                 subtitle={
                     <Flex flexDirection="column">
-                        <Paragraph>Your Vesktop is severely outdated. You will run into many issues like broken functionality & crashes. It is vital to keep your Vesktop up to date.</Paragraph>
-                        <Paragraph>If you are on <strong>NixOS</strong>: NixOS ships an ancient, broken Vesktop version. Switch to nixos-unstable or use the Flatpak or AppImage.</Paragraph>
+                        <Paragraph>Vesktop sürümünüz ciddi şekilde eski. Bozuk işlevler ve çökmeler gibi birçok sorunla karşılaşacaksınız. Vesktop'unuzu güncel tutmak çok önemlidir.</Paragraph>
+                        <Paragraph>Eğer <strong>NixOS</strong> kullanıyorsanız: NixOS, çok eski ve bozuk bir Vesktop sürümüyle gelir. nixos-unstable'a geçin veya Flatpak ya da AppImage kullanın.</Paragraph>
                     </Flex>
                 }
-                confirmText="Update now"
+                confirmText="Şimdi güncelle"
                 variant="primary"
                 checkboxProps={force ? undefined : {
-                    label: "Don't show this again",
+                    label: "Bunu bir daha gösterme",
                     checked: dismissedOutdatedVesktopWarning ?? false,
                     onChange: checked => settings.store.dismissedOutdatedVesktopWarning = checked,
                 }}
@@ -233,7 +232,7 @@ export function showUnsupportedVesktopVersionModal(force = false) {
 export default definePlugin({
     name: "SupportHelper",
     required: true,
-    description: "Helps us provide support to you",
+    description: "Size destek sağlamamıza yardımcı olur",
     authors: [Devs.Ven],
     dependencies: ["UserSettingsAPI"],
 
@@ -250,13 +249,13 @@ export default definePlugin({
     commands: [
         {
             name: "vencord-debug",
-            description: "Send Vencord debug info",
+            description: "forscord hata ayıklama bilgisini gönder",
             predicate: ctx => isPluginDev(UserStore.getCurrentUser()?.id) || isSupportAllowedChannel(ctx.channel),
             execute: async () => ({ content: await generateDebugInfoMessage() })
         },
         {
             name: "vencord-plugins",
-            description: "Send Vencord plugin list",
+            description: "forscord eklenti listesini gönder",
             predicate: ctx => isPluginDev(UserStore.getCurrentUser()?.id) || isSupportAllowedChannel(ctx.channel),
             execute: () => ({ content: generatePluginList() })
         }
@@ -296,19 +295,19 @@ export default definePlugin({
                         <ConfirmModal
                             {...props}
                             variant="primary"
-                            title="Hold on!"
-                            confirmText="Update & Restart Now"
-                            cancelText="View Updates"
+                            title="Dur bakalım!"
+                            confirmText="Güncelle ve Şimdi Yeniden Başlat"
+                            cancelText="Güncellemeleri Görüntüle"
                             onConfirm={forceUpdate}
                             onCancel={() => openSettingsTabModal(UpdaterTab!)}
                         >
                             <div>
-                                <Paragraph>You are using an outdated version of Vencord! Chances are, your issue is already fixed.</Paragraph>
+                                <Paragraph>Vencord'un eski bir sürümünü kullanıyorsunuz! Büyük olasılıkla sorununuz zaten düzeltilmiştir.</Paragraph>
                                 <Paragraph className={Margins.top8}>
-                                    Please first update before asking for support!
+                                    Lütfen destek istemeden önce güncelleyin!
                                 </Paragraph>
                                 <Paragraph className={Margins.top8}>
-                                    If you know what you're doing or cannot update, you can dismiss this prompt.
+                                    Ne yaptığınızı biliyorsanız veya güncelleyemiyorsanız bu isteği kapatabilirsiniz.
                                 </Paragraph>
                             </div>
                         </ConfirmModal>
@@ -357,16 +356,16 @@ export default definePlugin({
                     onClick={async () => {
                         try {
                             if (await forceUpdate())
-                                showToast({ text: "Success! Restarting...", variant: "success" });
+                                showToast({ text: "Başarılı! Yeniden başlatılıyor...", variant: "success" });
                             else
-                                showToast({ text: "Already up to date!" });
+                                showToast({ text: "Zaten güncel!" });
                         } catch (e) {
                             new Logger(this.name).error("Error while updating:", e);
-                            showToast({ text: "Failed to update :(", variant: "critical" });
+                            showToast({ text: "Güncellenemedi :(", variant: "critical" });
                         }
                     }}
                 >
-                    Update Now
+                    Şimdi Güncelle
                 </Button>
             );
         }
@@ -379,14 +378,14 @@ export default definePlugin({
                         variant="secondary"
                         onClick={async () => sendMessage(props.channel.id, { content: await generateDebugInfoMessage() })}
                     >
-                        Run /vencord-debug
+                        /vencord-debug komutunu çalıştır
                     </Button>,
                     <Button
                         key="vc-plg-list"
                         variant="secondary"
                         onClick={async () => sendMessage(props.channel.id, { content: generatePluginList() })}
                     >
-                        Run /vencord-plugins
+                        /vencord-plugins komutunu çalıştır
                     </Button>
                 );
             }
@@ -404,10 +403,10 @@ export default definePlugin({
 
         return (
             <Card variant="warning" className={Margins.top8} defaultPadding>
-                Please do not private message Vencord plugin developers for support!
+                Lütfen destek için Vencord eklenti geliştiricilerine özel mesaj atmayın!
                 <br />
-                Instead, use the Vencord support channel: {Parser.parse("https://discord.com/channels/1015060230222131221/1026515880080842772")}
-                {!ChannelStore.getChannel(SUPPORT_CHANNEL_ID) && " (Click the link to join)"}
+                Bunun yerine Vencord destek kanalını kullanın: {Parser.parse("https://discord.com/channels/1015060230222131221/1026515880080842772")}
+                {!ChannelStore.getChannel(SUPPORT_CHANNEL_ID) && " (Katılmak için bağlantıya tıklayın)"}
             </Card>
         );
     }, { noop: true }),

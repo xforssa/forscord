@@ -13,18 +13,21 @@ import { UserStore } from "@webpack/common";
 export const settings = definePluginSettings({
     superReactByDefault: {
         type: OptionType.BOOLEAN,
-        description: "Reaction picker will default to Super Reactions",
+        displayName: "Varsayılan Olarak Süper Tepki",
+        description: "Tepki seçici varsayılan olarak Süper Tepkileri kullanır",
         default: true,
     },
     unlimitedSuperReactionPlaying: {
         type: OptionType.BOOLEAN,
-        description: "Remove the limit on Super Reactions playing at once",
+        displayName: "Sınırsız Süper Tepki Oynatma",
+        description: "Aynı anda oynatılan Süper Tepkiler üzerindeki sınırı kaldır",
         default: false,
     },
 
     superReactionPlayingLimit: {
-        description: "Max Super Reactions to play at once. 0 to disable playing Super Reactions",
+        description: "Aynı anda oynatılacak en fazla Süper Tepki sayısı. Süper Tepkilerin oynatılmasını kapatmak için 0 girin",
         type: OptionType.SLIDER,
+        displayName: "Süper Tepki Oynatma Sınırı",
         default: 20,
         markers: [0, 5, 10, 20, 40, 60, 80, 100],
         stickToMarkers: true,
@@ -37,7 +40,7 @@ export const settings = definePluginSettings({
 
 export default definePlugin({
     name: "SuperReactionTweaks",
-    description: "Customize the limit of Super Reactions playing at once, and super react by default",
+    description: "Aynı anda oynatılan Süper Tepkilerin sınırını özelleştirin ve varsayılan olarak süper tepki verin",
     tags: ["Reactions", "Emotes"],
     authors: [Devs.FieryFlames, Devs.ant0n],
     patches: [

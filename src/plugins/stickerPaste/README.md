@@ -1,3 +1,3 @@
-# StickerPaste
+# Çıkartma Yapıştır
 
-Makes picking a sticker in the sticker picker insert it into the chatbox instead of instantly sending.
+Çıkartma seçicide bir çıkartma seçtiğinizde onu hemen göndermek yerine sohbet kutusuna ekler.

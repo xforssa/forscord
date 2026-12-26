@@ -1,37 +1,37 @@
-# Blank lines and lines starting with "#" are ignored
+# Boş satırlar ve "#" ile başlayan satırlar yok sayılır
 
-Explode
-Read if cute
-Have a nice day!
-Starting Lightcord...
-Loading 0BDFDB.plugin.js...
-Installing BetterDiscord...
+Patla
+Sevimliysen oku
+İyi günler!
+Lightcord başlatılıyor...
+0BDFDB.plugin.js yükleniyor...
+BetterDiscord kuruluyor...
 h
-shhhhh did you know that you're my favourite user? But don't tell the others!!
-Today's video is sponsored by Raid Shadow Legends, one of the biggest mobile role-playing games of 2019 and it's totally free!
-Never gonna give you up, Never gonna let you down
+şşşşş en sevdiğim kullanıcı olduğunu biliyor muydun? Ama diğerlerine söyleme!!
+Bugünkü video, 2019'un en büyük mobil rol yapma oyunlarından biri olan Raid Shadow Legends sponsorluğunda ve tamamen ücretsiz!
+Seni asla bırakmayacağım, seni asla yarı yolda bırakmayacağım
 ( ͡° ͜ʖ ͡°)
 (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
-You look so pretty today!
-Thinking of a funny quote...
+Bugün çok güzel görünüyorsun!
+Komik bir söz düşünülüyor...
 3.141592653589793
-meow
-Welcome, friend
-If you, or someone you love, has Ligma, please see the Ligma health line at https://bit.ly/ligma_hotline
-Trans Rights
-I’d just like to interject for a moment. What you’re refering to as Linux, is in fact, GNU/Linux, or as I’ve recently taken to calling it, GNU plus Linux.
-You're doing good today!
-Don't worry, it's nothing 9 cups of coffee couldn't solve!
-�(repeat like 30 times)
-a light amount of tomfoolery is okay
-do you love?
-horror
-so eepy
-So without further ado, let's just jump right into it!
-Dying is absolutely safe
-hey you! you're cute :))
-heya ~
+miyav
+Hoş geldin dostum
+Sen ya da sevdiğin biri Ligma'ya yakalandıysa, lütfen Ligma sağlık hattına bakın: https://bit.ly/ligma_hotline
+Trans Hakları
+Bir saniye araya girmek istiyorum. Sizin Linux dediğiniz şey aslında GNU/Linux, ya da son zamanlarda dediğim gibi, GNU artı Linux.
+Bugün harika gidiyorsun!
+Merak etme, 9 fincan kahvenin çözemeyeceği bir şey değil!
+�(30 kez tekrarla)
+Biraz çocukluk yapmakta sakınca yok
+sever misin?
+korku
+çok uykum var
+Lafı fazla uzatmadan hemen başlayalım!
+Ölmek kesinlikle güvenli
+hey sen! çok tatlısın :))
+selaaam ~
 <:trolley:997086295010594867>
-Time is gone, space is insane. Here it comes, here again.
-sometimes it's okay to just guhhhhhhhhhhhhhh
-Welcome to nginx!
+Zaman bitti, uzay çıldırmış. İşte geliyor, yine geliyor.
+bazen sadece guhhhhhhhhhhhhhh demek de sorun değil
+nginx'e hoş geldiniz!

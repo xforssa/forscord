@@ -47,18 +47,20 @@ const getSpacingPx = (spacing: Spacing | undefined) => (spacing ?? Spacing.COMPA
 const settings = definePluginSettings({
     iconSize: {
         type: OptionType.NUMBER,
-        description: "Icon size (px)",
+        displayName: "Simge Boyutu",
+        description: "Simge boyutu (px)",
         default: 32,
         min: 1
     },
     iconSpacing: {
         type: OptionType.SELECT,
-        description: "Icon margin",
+        displayName: "Simge Boşluğu",
+        description: "Simge boşluğu",
         default: Spacing.COZY,
         options: [
-            { label: "Compact", value: Spacing.COMPACT },
-            { label: "Cozy", value: Spacing.COZY }, // US Spelling :/
-            { label: "Roomy", value: Spacing.ROOMY }
+            { label: "Sıkışık", value: Spacing.COMPACT },
+            { label: "Rahat", value: Spacing.COZY }, // US Spelling :/
+            { label: "Geniş", value: Spacing.ROOMY }
         ]
     }
 });
@@ -155,7 +157,7 @@ function CompactConnectionComponent({ connection, theme }: { connection: Connect
 
 export default definePlugin({
     name: "ShowConnections",
-    description: "Show connected accounts in user popouts and the DM sidebar",
+    description: "Bağlı hesapları kullanıcı açılır pencerelerinde ve DM kenar çubuğunda göster",
     tags: ["Friends", "Appearance"],
     authors: [Devs.TheKodeToad],
     settings,

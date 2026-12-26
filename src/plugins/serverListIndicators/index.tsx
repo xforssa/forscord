@@ -34,12 +34,13 @@ const UserGuildJoinRequestStore = findStoreLazy("UserGuildJoinRequestStore");
 
 const settings = definePluginSettings({
     mode: {
-        description: "Mode",
+        description: "Mod",
         type: OptionType.SELECT,
+        displayName: "Mod",
         options: [
-            { label: "Only online friend count", value: IndicatorType.FRIEND, default: true },
-            { label: "Only server count", value: IndicatorType.SERVER },
-            { label: "Both server and online friend counts", value: IndicatorType.BOTH },
+            { label: "Yalnızca çevrimiçi arkadaş sayısı", value: IndicatorType.FRIEND, default: true },
+            { label: "Yalnızca sunucu sayısı", value: IndicatorType.SERVER },
+            { label: "Hem sunucu hem de çevrimiçi arkadaş sayısı", value: IndicatorType.BOTH },
         ]
     }
 });
@@ -71,7 +72,7 @@ function FriendsIndicator() {
             textTransform: "uppercase",
             textAlign: "center",
         }}>
-            {onlineFriendsCount} online
+            {onlineFriendsCount} ÇEVRİMİÇİ
         </span>
     );
 }
@@ -95,14 +96,14 @@ function ServersIndicator() {
             textTransform: "uppercase",
             textAlign: "center",
         }}>
-            {guildCount} servers
+            {guildCount} SUNUCU
         </span>
     );
 }
 
 export default definePlugin({
     name: "ServerListIndicators",
-    description: "Add online friend count or server count in the server list",
+    description: "Sunucu listesine çevrimiçi arkadaş sayısı veya sunucu sayısı ekle",
     tags: ["Servers", "Appearance"],
     authors: [Devs.Rini],
     dependencies: ["ServerListAPI"],

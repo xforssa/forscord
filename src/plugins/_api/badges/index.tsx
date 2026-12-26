@@ -35,7 +35,7 @@ import { ContextMenuApi, Menu, Modal, openModal, showToast, UserStore } from "@w
 
 const ContributorBadge: ProfileBadge = {
     id: "vencord_contributor_badge",
-    description: "Vencord Contributor",
+    description: "Vencord Katkıda Bulunan",
     infoLabel: "Vencord",
     rarity: BadgeRarity.MYTHIC,
     iconSrc: "https://cdn.discordapp.com/emojis/1562267648857997356.webp?size=128",
@@ -91,12 +91,12 @@ function BadgeContextMenu({ badge }: { badge: Omit<ProfileBadge, "id"> & BadgeUs
         <Menu.Menu
             navId="vc-badge-context"
             onClose={ContextMenuApi.closeContextMenu}
-            aria-label="Badge Options"
+            aria-label="Rozet Seçenekleri"
         >
             {badge.description && (
                 <Menu.MenuItem
                     id="vc-badge-copy-name"
-                    label="Copy Badge Name"
+                    label="Rozet Adını Kopyala"
                     action={() => copyWithToast(badge.description!)}
                     leadingAccessory={{ type: "icon", icon: CopyIcon }}
                 />
@@ -104,7 +104,7 @@ function BadgeContextMenu({ badge }: { badge: Omit<ProfileBadge, "id"> & BadgeUs
             {badge.iconSrc && (
                 <Menu.MenuItem
                     id="vc-badge-copy-link"
-                    label="Copy Badge Image Link"
+                    label="Rozet Görseli Bağlantısını Kopyala"
                     action={() => copyWithToast(badge.iconSrc!)}
                     leadingAccessory={{ type: "icon", icon: LinkIcon }}
                 />
@@ -115,7 +115,7 @@ function BadgeContextMenu({ badge }: { badge: Omit<ProfileBadge, "id"> & BadgeUs
 
 export default definePlugin({
     name: "BadgeAPI",
-    description: "API to add badges to users",
+    description: "Kullanıcılara rozet eklemek için API",
     authors: [Devs.Megu, Devs.Ven, Devs.TheSun, Devs.kaxtusik],
     required: true,
     patches: [
@@ -170,9 +170,9 @@ export default definePlugin({
     },
 
     toolboxActions: {
-        async "Refetch Badges"() {
+        async "Rozetleri Yeniden Getir"() {
             await loadBadges(true);
-            showToast({ text: "Successfully refetched badges!", variant: "success" });
+            showToast({ text: "Rozetler başarıyla yeniden getirildi!", variant: "success" });
         }
     },
 
@@ -254,7 +254,7 @@ export default definePlugin({
                 largeIconSrc,
                 description: badge.tooltip,
                 name: badge.tooltip,
-                infoLabel: "Vencord Donor",
+                infoLabel: "Vencord Bağışçısı",
                 rarity: BadgeRarity.MYTHIC,
                 position: BadgePosition.START,
                 props: {
@@ -285,7 +285,7 @@ export default definePlugin({
                                     >
                                         <Flex justifyContent="center" alignItems="center" gap="0.5em">
                                             <Heart />
-                                            Vencord Donor
+                                            Vencord Bağışçısı
                                         </Flex>
                                     </Text>
                                 }
@@ -307,10 +307,10 @@ export default definePlugin({
                                     </Flex>
                                     <div style={{ padding: "1em" }}>
                                         <Paragraph>
-                                            This badge is a special perk for Vencord Donors
+                                            Bu rozet, Vencord bağışçılarına özel bir ayrıcalıktır
                                         </Paragraph>
                                         <Paragraph className={Margins.top16}>
-                                            Please consider supporting the development of Vencord by becoming a donor. It would mean a lot!!
+                                            Lütfen bağışçı olarak Vencord'un geliştirilmesine destek olmayı düşünün. Bizim için çok şey ifade eder!!
                                         </Paragraph>
                                     </div>
                                 </div>

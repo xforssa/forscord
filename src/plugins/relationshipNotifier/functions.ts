@@ -75,7 +75,7 @@ export function onGuildDelete({ guild: { id, unavailable } }: GuildDelete) {
     const guild = getGuild(id);
     if (guild) {
         deleteGuild(id);
-        notify(`You were removed from the server ${guild.name}.`, guild.iconURL);
+        notify(`${guild.name} sunucusundan çıkarıldınız.`, guild.iconURL);
     }
 }
 
@@ -92,6 +92,6 @@ export function onChannelDelete({ channel: { id, type } }: ChannelDelete) {
     const group = getGroup(id);
     if (group) {
         deleteGroup(id);
-        notify(`You were removed from the group ${group.name}.`, group.iconURL);
+        notify(`${group.name} grubundan çıkarıldınız.`, group.iconURL);
     }
 }

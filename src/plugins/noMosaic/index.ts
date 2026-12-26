@@ -10,8 +10,9 @@ import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     inlineVideo: {
-        description: "Play videos without carousel modal",
+        description: "Videoları döngü penceresi olmadan oynat",
         type: OptionType.BOOLEAN,
+        displayName: "Satır İçi Video",
         default: true,
         restartNeeded: true
     }
@@ -20,7 +21,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "NoMosaic",
     authors: [Devs.AutumnVN],
-    description: "Removes Discord image mosaic",
+    description: "Discord görsel mozaiğini kaldırır",
     tags: ["Media", "Appearance", "Chat"],
     searchTerms: ["image", "mosaic", "media"],
 

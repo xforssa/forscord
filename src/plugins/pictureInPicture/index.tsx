@@ -14,8 +14,9 @@ import { Tooltip } from "@webpack/common";
 
 const settings = definePluginSettings({
     loop: {
-        description: "Whether to make the PiP video loop or not",
+        description: "Pencere içinde pencere (PiP) videosunun döngüye alınıp alınmayacağı",
         type: OptionType.BOOLEAN,
+        displayName: "Döngü",
         default: true,
         restartNeeded: false
     }
@@ -23,7 +24,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "PictureInPicture",
-    description: "Adds picture in picture to videos (next to the Download button)",
+    description: "Videolara pencere içinde pencere özelliği ekler (İndir düğmesinin yanında)",
     tags: ["Media", "Utility"],
     authors: [Devs.Lumap],
     settings,
@@ -39,7 +40,7 @@ export default definePlugin({
 
     PictureInPictureButton: ErrorBoundary.wrap(() => {
         return (
-            <Tooltip text="Toggle Picture in Picture">
+            <Tooltip text="Pencere İçinde Pencereyi Aç/Kapat">
                 {tooltipProps => (
                     <div
                         {...tooltipProps}

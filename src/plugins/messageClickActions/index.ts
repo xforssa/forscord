@@ -36,29 +36,33 @@ const focusChanged = () => !WindowStore.isFocused() && (isDeletePressed = false)
 const settings = definePluginSettings({
     enableDeleteOnClick: {
         type: OptionType.BOOLEAN,
-        description: "Enable delete on click while holding backspace",
+        displayName: "Tıklayarak Silmeyi Etkinleştir",
+        description: "Geri tuşunu basılı tutarken tıklayınca silmeyi etkinleştir",
         default: true
     },
     enableDoubleClickToEdit: {
         type: OptionType.BOOLEAN,
-        description: "Enable double click to edit",
+        displayName: "Çift Tıklayarak Düzenlemeyi Etkinleştir",
+        description: "Düzenlemek için çift tıklamayı etkinleştir",
         default: true
     },
     enableDoubleClickToReply: {
         type: OptionType.BOOLEAN,
-        description: "Enable double click to reply",
+        displayName: "Çift Tıklayarak Yanıtlamayı Etkinleştir",
+        description: "Yanıtlamak için çift tıklamayı etkinleştir",
         default: true
     },
     requireModifier: {
         type: OptionType.BOOLEAN,
-        description: "Only do double click actions when shift/ctrl is held",
+        displayName: "Değiştirici Tuş Gerektir",
+        description: "Çift tıklama eylemlerini yalnızca Shift/Ctrl basılıyken yap",
         default: false
     }
 });
 
 export default definePlugin({
     name: "MessageClickActions",
-    description: "Hold Backspace and click to delete, double click to edit/reply",
+    description: "Silmek için Backspace tuşunu basılı tutup tıklayın, düzenlemek/yanıtlamak için çift tıklayın",
     tags: ["Chat", "Shortcuts"],
     authors: [Devs.Ven],
 

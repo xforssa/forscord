@@ -34,15 +34,14 @@ async function showPhoenixNotice() {
     if (!await window.DiscordNative?.app.canInstallPhoenix?.()) return;
 
     const openSettings = await confirmAction({
-        title: "Vencord disabled Discord Phoenix",
+        title: "forscord, Discord Phoenix'i devre dışı bıraktı",
         subtitle: (
             <>
-                Discord was going to switch you to their new client, but Vencord doesn't work there.
-                If you want to use Phoenix, uninstall Vencord or turn off <strong>Block Discord Phoenix</strong> in Vencord settings.
+                Discord sizi yeni istemcisine geçirecekti ancak forscord orada çalışmıyor. Phoenix'i kullanmak istiyorsanız forscord'u kaldırın veya forscord ayarlarında <strong>Discord Phoenix'i Engelle</strong> seçeneğini kapatın.
             </>
         ),
-        cancelText: "Got it",
-        confirmText: "Open Vencord Settings",
+        cancelText: "Anladım",
+        confirmText: "forscord Ayarlarını Aç",
         variant: "primary"
     });
 
@@ -54,7 +53,7 @@ async function showPhoenixNotice() {
 
 export default definePlugin({
     name: "BlockPhoenix",
-    description: "Stop Discord from switching to Phoenix, which isn't supported by Vencord",
+    description: "Discord'un, forscord tarafından desteklenmeyen Phoenix'e geçmesini engelle",
     authors: [Devs.Ven],
     required: true,
     startAt: StartAt.DOMContentLoaded,

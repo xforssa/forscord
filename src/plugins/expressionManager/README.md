@@ -1,10 +1,10 @@
-# ExpressionManager
+# İfade Yöneticisi
 
-Adds many management options for expressions (emojis and stickers)
+İfadeler (emojiler ve çıkartmalar) için birçok yönetim seçeneği ekler
 
-- **Cloning:** Copy expressions to your own Server
-- **Quick Management:** Quickly edit or delete expressions via the expression picker context menu
-- **Remove from Frequently used:** Reaction bombed a message and now your frequently used list is cluttered? Just remove undesired entries
+- **Klonlama:** İfadeleri kendi sunucunuza kopyalayın
+- **Hızlı Yönetim:** İfade seçicinin bağlam menüsünden ifadeleri hızla düzenleyin veya silin
+- **Sık Kullanılanlardan Kaldır:** Bir mesaja tepki yağdırdınız ve sık kullandıklarınız listesi karıştı mı? İstenmeyen girdileri kaldırmanız yeter
 
 ![](https://github.com/user-attachments/assets/5e2dd7a2-ec2c-46c5-8de0-919595bf32fa)
 

@@ -22,12 +22,14 @@ import { OptionType } from "@utils/types";
 export const settings = definePluginSettings({
     noiseSuppression: {
         type: OptionType.BOOLEAN,
-        description: "Noise Suppression",
+        displayName: "Gürültü Bastırma",
+        description: "Gürültü Bastırma",
         default: true,
     },
     echoCancellation: {
         type: OptionType.BOOLEAN,
-        description: "Echo Cancellation",
+        displayName: "Yankı Engelleme",
+        description: "Yankı Engelleme",
         default: true,
     },
 });

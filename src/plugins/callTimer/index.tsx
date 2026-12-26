@@ -36,7 +36,8 @@ const cl = classNameFactory("vc-callTimer-");
 const settings = definePluginSettings({
     format: {
         type: OptionType.SELECT,
-        description: "The timer format. This can be any valid moment.js format",
+        displayName: "Zamanlayıcı Biçimi",
+        description: "Zamanlayıcı biçimi. Bu, geçerli herhangi bir moment.js biçimi olabilir",
         options: [
             {
                 label: "30d 23:00:42",
@@ -51,7 +52,8 @@ const settings = definePluginSettings({
     },
     showInHoverCard: {
         type: OptionType.BOOLEAN,
-        description: "Show how long a user has been connected when hovering over them in a voice channel",
+        displayName: "Üzerine Gelince Göster",
+        description: "Sesli kanalda bir kullanıcının üzerine gelindiğinde ne kadar süredir bağlı olduğunu göster",
         default: true,
         restartNeeded: true
     }
@@ -74,7 +76,7 @@ function ElapsedTime({ channelId, connectedAt }: { channelId: string; connectedA
 
 export default definePlugin({
     name: "CallTimer",
-    description: "Adds a timer to vcs",
+    description: "Sesli kanallara bir zamanlayıcı ekler",
     tags: ["Voice", "Utility"],
     authors: [Devs.Ven],
     managedStyle: alignedChatInputFix,
@@ -119,7 +121,7 @@ export default definePlugin({
 
         return (
             <Paragraph className={cl("timer")}>
-                In voice for <ElapsedTime channelId={channel.id} connectedAt={connectedAt} />
+                Seste geçen süre <ElapsedTime channelId={channel.id} connectedAt={connectedAt} />
             </Paragraph>
         );
     }, { noop: true }),

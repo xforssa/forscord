@@ -53,13 +53,13 @@ function ThemesTab() {
                     className="vc-settings-tab-bar-item"
                     id={ThemeTab.LOCAL}
                 >
-                    Local Themes
+                    Yerel Temalar
                 </TabBar.Item>
                 <TabBar.Item
                     className="vc-settings-tab-bar-item"
                     id={ThemeTab.ONLINE}
                 >
-                    Online Themes
+                    Çevrimiçi Temalar
                 </TabBar.Item>
             </TabBar>
 
@@ -67,10 +67,9 @@ function ThemesTab() {
                 <CspErrorCard />
 
                 <Card variant="warning">
-                    <Heading className={Margins.bottom8}>Theme Performance</Heading>
+                    <Heading className={Margins.bottom8}>Tema Performansı</Heading>
                     <Paragraph>
-                        Themes and custom CSS have the potential to cause major lag! If you experience performance issues, try
-                        disabling your themes and CSS to see if they're the cause. The most common cause of lag is the <code>:has()</code> operator.
+                        Temalar ve özel CSS ciddi takılmalara yol açabilir! Performans sorunu yaşıyorsanız, nedenin bunlar olup olmadığını görmek için temalarınızı ve CSS'inizi devre dışı bırakmayı deneyin. Takılmanın en yaygın nedeni <code>:has()</code> operatörüdür.
                     </Paragraph>
                 </Card>
 
@@ -85,10 +84,10 @@ function UserscriptThemesTab() {
     return (
         <SettingsTab>
             <Card variant="danger">
-                <Heading className={Margins.bottom8}>Themes are not supported on the Userscript!</Heading>
+                <Heading className={Margins.bottom8}>Temalar Userscript sürümünde desteklenmiyor!</Heading>
 
                 <Paragraph>
-                    You can instead install themes with the <Link href={getStylusWebStoreUrl()}>Stylus extension</Link>!
+                    Bunun yerine temaları <Link href={getStylusWebStoreUrl()}>Stylus eklentisiyle</Link> kurabilirsiniz!
                 </Paragraph>
             </Card>
         </SettingsTab>

@@ -57,9 +57,9 @@ const findCandidates = debounce(function ({ find, setTarget, setError }) {
     if (result.ok) {
         setTarget(result.target);
     } else if (result.matchCount === 0) {
-        setError("No match. Perhaps that module is lazy loaded?");
+        setError("Eşleşme yok. Belki o modül tembel yükleniyordur?");
     } else {
-        setError("Multiple matches. Please refine your filter");
+        setError("Birden çok eşleşme var. Lütfen filtrenizi daraltın");
     }
 });
 
@@ -150,15 +150,15 @@ function PatchHelper() {
         <SettingsTab>
             <Flex flexDirection="column" gap={24}>
                 <Flex flexDirection="column" gap={8}>
-                    <Heading tag="h4">Full patch</Heading>
+                    <Heading tag="h4">Tam yama</Heading>
                     <FullPatchInput onPatch={onFullPatch} />
                 </Flex>
 
                 <Flex flexDirection="column" gap={8}>
-                    <Heading>Find</Heading>
+                    <Heading>Bul</Heading>
                     <TextInput
                         type="text"
-                        aria-label="Find"
+                        aria-label="Bul"
                         value={find}
                         onChange={v => onFindChange(v)}
                         error={findError}
@@ -168,10 +168,10 @@ function PatchHelper() {
                 {!replacementArray && (
                     <>
                         <Flex flexDirection="column" gap={8}>
-                            <Heading>Match</Heading>
+                            <Heading>Eşleşme</Heading>
                             <TextInput
                                 type="text"
-                                aria-label="Match"
+                                aria-label="Eşleşme"
                                 value={match}
                                 onChange={v => onMatchChange(v)}
                                 error={matchError}
@@ -187,14 +187,14 @@ function PatchHelper() {
 
                 {code && (
                     <Flex flexDirection="column" gap={12}>
-                        <Heading tag="h4">Code</Heading>
+                        <Heading tag="h4">Kod</Heading>
                         <CodeBlock lang="js" content={code} />
                         <Flex flexWrap="wrap" gap={8}>
                             <Button onClick={() => copyWithToast(code)}>
-                                Copy to Clipboard
+                                Panoya Kopyala
                             </Button>
                             <Button onClick={() => copyWithToast("```ts\n" + code + "\n```")}>
-                                Copy as Codeblock
+                                Kod Bloğu Olarak Kopyala
                             </Button>
                         </Flex>
                     </Flex>

@@ -40,13 +40,13 @@ function getFilename() {
         case "linux":
             return "VencordInstallerCli-linux";
         default:
-            throw new Error("Unsupported platform: " + process.platform);
+            throw new Error("Desteklenmeyen platform: " + process.platform);
     }
 }
 
 async function ensureBinary() {
     const filename = getFilename();
-    console.log("Downloading " + filename);
+    console.log("İndiriliyor: " + filename);
 
     mkdirSync(FILE_DIR, { recursive: true });
 
@@ -58,17 +58,17 @@ async function ensureBinary() {
 
     const res = await fetch(BASE_URL + filename, {
         headers: {
-            "User-Agent": "Vencord (https://github.com/Vendicated/Vencord)",
+            "User-Agent": "forscord-build-script (Vencord-based)",
             "If-None-Match": etag
         }
     });
 
     if (res.status === 304) {
-        console.log("Up to date, not redownloading!");
+        console.log("Güncel, yeniden indirilmiyor!");
         return outputFile;
     }
     if (!res.ok)
-        throw new Error(`Failed to download installer: ${res.status} ${res.statusText}`);
+        throw new Error(`Kurulum aracı indirilemedi: ${res.status} ${res.statusText}`);
 
     writeFileSync(ETAG_FILE, res.headers.get("etag"));
 
@@ -78,7 +78,7 @@ async function ensureBinary() {
         autoClose: true
     })));
 
-    console.log("Finished downloading!");
+    console.log("İndirme tamamlandı!");
 
     return outputFile;
 }
@@ -87,7 +87,8 @@ async function ensureBinary() {
 
 const installerBin = await ensureBinary();
 
-console.log("Now running Installer...");
+console.log("Not: Bu komut orijinal Vencord kurulum aracını indirir. forscord için kurulum sihirbazını (forscord-Setup.exe) kullanın.");
+console.log("Kurulum aracı çalıştırılıyor...");
 
 const argStart = process.argv.indexOf("--");
 const args = argStart === -1 ? [] : process.argv.slice(argStart + 1);
@@ -102,5 +103,5 @@ try {
         }
     });
 } catch {
-    console.error("Something went wrong. Please check the logs above.");
+    console.error("Bir şeyler ters gitti. Lütfen yukarıdaki kayıtları inceleyin.");
 }

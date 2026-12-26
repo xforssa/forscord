@@ -44,7 +44,8 @@ function getSince(user: User) {
 const settings = definePluginSettings({
     showDates: {
         type: OptionType.BOOLEAN,
-        description: "Show dates on friend requests",
+        displayName: "Tarihleri Göster",
+        description: "Arkadaşlık isteklerinde tarihleri göster",
         default: false,
         restartNeeded: true
     }
@@ -53,7 +54,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "SortFriendRequests",
     authors: [Devs.Megu],
-    description: "Sorts friend requests by date of receipt",
+    description: "Arkadaşlık isteklerini alınma tarihine göre sıralar",
     tags: ["Friends", "Organisation"],
     settings,
 

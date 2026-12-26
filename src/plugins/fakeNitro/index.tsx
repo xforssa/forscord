@@ -87,14 +87,16 @@ const MAX_UPLOADS = 10;
 
 const settings = definePluginSettings({
     enableEmojiBypass: {
-        description: "Allows sending fake emojis (also bypasses missing permission to use custom emojis)",
+        description: "Sahte emoji göndermeye izin verir (özel emoji kullanma izni eksikliğini de atlatır)",
         type: OptionType.BOOLEAN,
+        displayName: "Emoji Sınırını Aşmayı Etkinleştir",
         default: true,
         restartNeeded: true
     },
     emojiSize: {
-        description: "Size of the emojis when sending",
+        description: "Emojilerin gönderilirken boyutu",
         type: OptionType.SELECT,
+        displayName: "Emoji Boyutu",
         default: DEFAULT_EMOJI_SIZE,
         options: mediaSizes.map(size => ({
             label: `${size}px`,
@@ -102,20 +104,23 @@ const settings = definePluginSettings({
         }))
     },
     transformEmojis: {
-        description: "Whether to transform fake emojis into real ones",
+        description: "Sahte emojilerin gerçek olanlara dönüştürülüp dönüştürülmeyeceği",
         type: OptionType.BOOLEAN,
+        displayName: "Emojileri Dönüştür",
         default: true,
         restartNeeded: true
     },
     enableStickerBypass: {
-        description: "Allows sending fake stickers (also bypasses missing permission to use stickers)",
+        description: "Sahte çıkartma göndermeye izin verir (çıkartma kullanma izni eksikliğini de atlatır)",
         type: OptionType.BOOLEAN,
+        displayName: "Çıkartma Sınırını Aşmayı Etkinleştir",
         default: true,
         restartNeeded: true
     },
     stickerSize: {
-        description: "Size of the stickers when sending",
+        description: "Çıkartmaların gönderilirken boyutu",
         type: OptionType.SELECT,
+        displayName: "Çıkartma Boyutu",
         default: DEFAULT_STICKER_SIZE,
         options: mediaSizes.map(size => ({
             label: `${size}px`,
@@ -123,35 +128,41 @@ const settings = definePluginSettings({
         }))
     },
     transformStickers: {
-        description: "Whether to transform fake stickers into real ones",
+        description: "Sahte çıkartmaların gerçek olanlara dönüştürülüp dönüştürülmeyeceği",
         type: OptionType.BOOLEAN,
+        displayName: "Çıkartmaları Dönüştür",
         default: true,
         restartNeeded: true
     },
     transformCompoundSentence: {
-        description: "Whether to transform fake stickers and emojis in compound sentences (sentences with more content than just the fake emoji or sticker link)",
+        description: "Sahte çıkartmaların ve emojilerin bileşik cümlelerde (yalnızca sahte emoji veya çıkartma bağlantısından fazlasını içeren cümleler) dönüştürülüp dönüştürülmeyeceği",
         type: OptionType.BOOLEAN,
+        displayName: "Bileşik Cümleleri Dönüştür",
         default: false
     },
     enableStreamQualityBypass: {
-        description: "Allow streaming in nitro quality",
+        description: "Nitro kalitesinde yayına izin ver",
         type: OptionType.BOOLEAN,
+        displayName: "Yayın Kalitesi Sınırını Aşmayı Etkinleştir",
         default: true,
         restartNeeded: true
     },
     useHyperLinks: {
-        description: "Whether to use hyperlinks when sending fake emojis and stickers",
+        description: "Sahte emoji ve çıkartma gönderirken köprü kullanılıp kullanılmayacağı",
         type: OptionType.BOOLEAN,
+        displayName: "Köprü Kullan",
         default: true
     },
     hyperLinkText: {
-        description: "What text the hyperlink should use. {{NAME}} will be replaced with the emoji/sticker name.",
+        description: "Köprünün kullanacağı metin. {{NAME}}, emoji/çıkartma adıyla değiştirilecektir.",
         type: OptionType.STRING,
+        displayName: "Köprü Metni",
         default: "{{NAME}}"
     },
     disableEmbedPermissionCheck: {
-        description: "Whether to disable the embed permission check when sending fake emojis and stickers",
+        description: "Sahte emoji ve çıkartma gönderirken gömme izni denetiminin devre dışı bırakılıp bırakılmayacağı",
         type: OptionType.BOOLEAN,
+        displayName: "Gömme İzni Denetimini Kapat",
         default: false
     }
 });
@@ -278,10 +289,10 @@ function CannotEmbedNoticeModal({ modalProps, resolve }: { modalProps: RenderMod
     return (
         <ConfirmModal
             {...modalProps}
-            title="Hold on!"
-            subtitle="You are trying to send/edit a message that contains a FakeNitro emoji or sticker, however you do not have permissions to embed links in the current channel. Are you sure you want to send this message? Your FakeNitro items will appear as a link only."
-            confirmText="Send Anyway"
-            cancelText="Cancel"
+            title="Dur bir dakika!"
+            subtitle="Bir Sahte Nitro emojisi veya çıkartması içeren bir mesajı göndermeye/düzenlemeye çalışıyorsunuz, ancak geçerli kanalda bağlantı gömme izniniz yok. Bu mesajı göndermek istediğinizden emin misiniz? Sahte Nitro öğeleriniz yalnızca bağlantı olarak görünecek."
+            confirmText="Yine de Gönder"
+            cancelText="İptal"
             onConfirm={() => resolve(true)}
             onCloseCallback={() => setImmediate(() => resolve(false))}
             checkboxProps={{
@@ -301,7 +312,7 @@ function showCannotEmbedNotice() {
 export default definePlugin({
     name: "FakeNitro",
     authors: [Devs.Arjix, Devs.D3SOX, Devs.Ven, Devs.fawn, Devs.captain, Devs.Nuckyz, Devs.AutumnVN, Devs.sadan],
-    description: "Allows you to send fake emojis/stickers, use nitro themes, and stream in nitro quality",
+    description: "Sahte emoji/çıkartma göndermenizi, Nitro temalarını kullanmanızı ve Nitro kalitesinde yayın yapmanızı sağlar",
     tags: ["Emotes", "Appearance", "Customisation", "Chat"],
     dependencies: ["MessageEventsAPI"],
 
@@ -723,12 +734,12 @@ export default definePlugin({
 
         switch (type) {
             case FakeNoticeType.Sticker: {
-                node.push(" This is a FakeNitro sticker and renders like a real sticker only for you. Appears as a link to non-plugin users.");
+                node.push(" Bu bir Sahte Nitro çıkartmasıdır ve gerçek bir çıkartma gibi yalnızca sizde görünür. Eklentiyi kullanmayanlara bağlantı olarak görünür.");
 
                 return node;
             }
             case FakeNoticeType.Emoji: {
-                node.push(" This is a FakeNitro emoji and renders like a real emoji only for you. Appears as a link to non-plugin users.");
+                node.push(" Bu bir Sahte Nitro emojisidir ve gerçek bir emoji gibi yalnızca sizde görünür. Eklentiyi kullanmayanlara bağlantı olarak görünür.");
 
                 return node;
             }
@@ -848,14 +859,13 @@ export default definePlugin({
                         openModal(props => (
                             <ConfirmModal
                                 {...props}
-                                title="Hold on!"
+                                title="Dur bir dakika!"
                                 confirmText="OK"
                                 variant="primary"
                             >
                                 <div>
                                     <Paragraph>
-                                        You cannot send this message because it contains an animated FakeNitro sticker,
-                                        and you do not have permissions to attach files in the current channel. Please remove the sticker to proceed.
+                                        Bu mesajı gönderemezsiniz; çünkü animasyonlu bir Sahte Nitro çıkartması içeriyor ve geçerli kanalda dosya ekleme izniniz yok. Devam etmek için lütfen çıkartmayı kaldırın.
                                     </Paragraph>
                                 </div>
                             </ConfirmModal>

@@ -1,7 +1,7 @@
-# ShowTimeoutDuration
+# Zaman Aşımı Süresini Göster
 
-Displays how much longer a user's timeout will last.
-Either in the timeout icon tooltip, or next to it, configurable via settings!
+Bir kullanıcının zaman aşımının ne kadar süreceğini gösterir.
+Ya zaman aşımı simgesinin ipucunda ya da yanında; ayarlardan yapılandırılabilir!
 
 ![indicator in tooltip](https://github.com/Vendicated/Vencord/assets/45497981/606588a3-2646-40d9-8800-b6307f650136)
 

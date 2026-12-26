@@ -32,22 +32,24 @@ const enum ReplacementEngineValue {
 
 const settings = definePluginSettings({
     customEngineName: {
-        description: "Name of the custom search engine",
+        description: "Özel arama motorunun adı",
         type: OptionType.STRING,
+        displayName: "Özel Arama Motoru Adı",
         placeholder: "Google"
     },
     customEngineURL: {
-        displayName: "Custom Engine URL",
-        description: "The URL of your Engine",
+        displayName: "Özel Arama Motoru URL'si",
+        description: "Arama motorunuzun URL'si",
         type: OptionType.STRING,
         placeholder: "https://google.com/search?q="
     },
     replacementEngine: {
-        description: "Replace with a specific search engine instead of adding a menu",
+        description: "Menü eklemek yerine belirli bir arama motoruyla değiştir",
         type: OptionType.SELECT,
+        displayName: "Yerine Kullanılacak Arama Motoru",
         options: [
-            { label: "Off", value: ReplacementEngineValue.OFF, default: true },
-            { label: "Custom Engine", value: ReplacementEngineValue.CUSTOM },
+            { label: "Kapalı", value: ReplacementEngineValue.OFF, default: true },
+            { label: "Özel Arama Motoru", value: ReplacementEngineValue.CUSTOM },
             ...Object.keys(DefaultEngines).map(engine => ({ label: engine, value: engine }))
         ]
     }
@@ -76,7 +78,7 @@ function makeSearchItem(src: string) {
 
         return (
             <Menu.MenuItem
-                label={`Search with ${name}`}
+                label={`${name} ile ara`}
                 key="search-custom-engine"
                 id="vc-search-custom-engine"
                 action={() => search(src, Engines[name!])}
@@ -86,7 +88,7 @@ function makeSearchItem(src: string) {
 
     return (
         <Menu.MenuItem
-            label="Search Text"
+            label="Arama Metni"
             key="search-text"
             id="vc-search-text"
             leadingAccessory={{ type: "icon", icon: SearchIcon }}
@@ -120,7 +122,7 @@ const messageContextMenuPatch: NavContextMenuPatchCallback = (children, _props) 
 
 export default definePlugin({
     name: "ReplaceGoogleSearch",
-    description: "Replaces the Google search with different Engine(s)",
+    description: "Google aramasını farklı arama motorlarıyla değiştirir",
     tags: ["Utility", "Customisation"],
     authors: [Devs.Moxxie, Devs.Ethan],
 

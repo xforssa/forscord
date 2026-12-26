@@ -88,7 +88,8 @@ export interface RpcProfile extends ActivityConfig {
 export const settings = definePluginSettings({
     enablePresence: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the presence",
+        displayName: "Durumu Etkinleştir",
+        description: "Durumun gösterilip gösterilmeyeceği",
         default: true,
         onChange: enabled => {
             if (isPluginEnabled("CustomRPC")) {
@@ -128,7 +129,7 @@ function migrateProfiles() {
     }
 
     if (Object.keys(config).length) {
-        legacy.profiles = [{ ...config, id: "default", label: config.appName || "Default" }];
+        legacy.profiles = [{ ...config, id: "default", label: config.appName || "Varsayılan" }];
         SettingsStore.markAsChanged();
     }
 }
@@ -309,7 +310,7 @@ export function ActivityPreview({ profile }: { profile: RpcProfile; }) {
 
 export default definePlugin({
     name: "CustomRPC",
-    description: "Add a fully customisable Rich Presence (Game status) to your Discord profile",
+    description: "Discord profilinize tamamen özelleştirilebilir bir Rich Presence (Oyun durumu) ekleyin",
     tags: ["Activity", "Customisation"],
     authors: [Devs.captain, Devs.AutumnVN, Devs.nin0dev, Devs.c0nnorgg],
     dependencies: ["UserSettingsAPI"],
@@ -324,7 +325,7 @@ export default definePlugin({
             <Menu.MenuGroup>
                 <Menu.MenuCheckboxItem
                     id="custom-rpc-toggle-toolbox"
-                    label="Show Custom RPC"
+                    label="Özel RPC'yi Göster"
                     checked={enablePresence}
                     action={() => {
                         settings.store.enablePresence = !enablePresence;
@@ -332,13 +333,13 @@ export default definePlugin({
                     }}
                 />
                 {profiles.length > 0 && (
-                    <Menu.MenuItem id="custom-rpc-profiles" label="RPC profile">
+                    <Menu.MenuItem id="custom-rpc-profiles" label="RPC profili">
                         {profiles.map(profile => (
                             <Menu.MenuRadioItem
                                 group="custom-rpc-profiles"
                                 key={profile.id}
                                 id={`custom-rpc-profile-${profile.id}`}
-                                label={profile.label || "Unnamed profile"}
+                                label={profile.label || "Adsız profil"}
                                 checked={profile.id === selected?.id}
                                 action={() => selectProfile(profile.id)}
                             />
@@ -378,13 +379,13 @@ export default definePlugin({
                 {!enablePresence && (
                     <Card variant="warning">
                         <Flex flexDirection="column" gap=".5em" alignItems="flex-start">
-                            <Heading tag="h4" weight="bold">Custom RPC disabled</Heading>
-                            <Paragraph>The "Enable Presence" setting is disabled, so your presence won't show. If this was unintentional, enable it below.</Paragraph>
+                            <Heading tag="h4" weight="bold">Özel RPC devre dışı</Heading>
+                            <Paragraph>"Durumu Etkinleştir" ayarı kapalı olduğundan durumunuz görünmeyecek. Bu istemeden olduysa aşağıdan etkinleştirin.</Paragraph>
                             <Button
                                 variant="overlayPrimary"
                                 onClick={() => settings.store.enablePresence = true}
                             >
-                                Enable Presence
+                                Durumu Etkinleştir
                             </Button>
                         </Flex>
                     </Card>
@@ -392,14 +393,14 @@ export default definePlugin({
                 {!gameActivityEnabled && (
                     <Card variant="danger">
                         <Flex flexDirection="column" gap=".5em" alignItems="flex-start">
-                            <Heading tag="h4" weight="bold">Activity Sharing disabled</Heading>
-                            <Paragraph>Activity Sharing isn't enabled, so people won't be able to see your custom rich presence!</Paragraph>
+                            <Heading tag="h4" weight="bold">Etkinlik Paylaşımı devre dışı</Heading>
+                            <Paragraph>Etkinlik Paylaşımı etkin olmadığından insanlar özel rich presence'ınızı göremeyecek!</Paragraph>
 
                             <Button
                                 variant="overlayPrimary"
                                 onClick={() => ShowCurrentGame.updateSetting(true)}
                             >
-                                Enable Activity Sharing
+                                Etkinlik Paylaşımını Etkinleştir
                             </Button>
                         </Flex>
                     </Card>
@@ -407,28 +408,27 @@ export default definePlugin({
 
                 <Flex flexDirection="column" gap=".5em">
                     <Card>
-                        <Heading>Images</Heading>
-                        <Paragraph>To use an image link, you need to upload it to imgur first:</Paragraph>
+                        <Heading>Görseller</Heading>
+                        <Paragraph>Bir görsel bağlantısı kullanmak için önce görseli Imgur'a yüklemeniz gerekir:</Paragraph>
                         <OrderedList>
-                            <li>Go to <Link href="https://imgur.com/upload">Imgur</Link> and upload your image.</li>
-                            <li>Once uploaded, right-click the image and click "Copy image address".</li>
-                            <li>Use the copied link as your image link.</li>
+                            <li>Önce <Link href="https://imgur.com/upload">Imgur</Link> sayfasına gidin ve görselinizi yükleyin.</li>
+                            <li>Yüklendikten sonra görsele sağ tıklayıp "Görsel adresini kopyala" seçeneğine tıklayın.</li>
+                            <li>Kopyalanan bağlantıyı görsel bağlantınız olarak kullanın.</li>
                         </OrderedList>
-                        <Paragraph>To use application assets:</Paragraph>
+                        <Paragraph>Uygulama varlıklarını kullanmak için:</Paragraph>
                         <OrderedList>
-                            <li>Go to the <Link href="https://discord.com/developers/applications">Discord Developer Portal</Link> to create an application and
-                                get the application ID.
+                            <li>Bir uygulama oluşturup uygulama kimliğini almak için <Link href="https://discord.com/developers/applications">Discord Geliştirici Portalı</Link> sayfasına gidin.
                             </li>
-                            <li>Navigate to the "Rich Presence" tab and upload your images.</li>
+                            <li>"Rich Presence" sekmesine gidin ve görsellerinizi yükleyin.</li>
                         </OrderedList>
                     </Card>
                     <Card variant="warning">
-                        <Heading>Warning</Heading>
+                        <Heading>Uyarı</Heading>
                         <Paragraph>
-                            You can't see your own buttons on your profile, but everyone else can see them fine.
+                            Profilinizde kendi düğmelerinizi göremezsiniz ama diğer herkes bunları sorunsuz görebilir.
                         </Paragraph>
                         <Paragraph>
-                            Some weird unicode text ("fonts" 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) may cause the rich presence to not show up, try using normal letters instead.
+                            Bazı garip unicode metinler ("yazı tipleri" 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) rich presence'ın görünmemesine neden olabilir, bunun yerine normal harfler kullanmayı deneyin.
                         </Paragraph>
                     </Card>
                 </Flex>

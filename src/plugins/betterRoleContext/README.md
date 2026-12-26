@@ -1,6 +1,5 @@
-# BetterRoleContext
+# Daha İyi Rol Menüsü
 
-Adds options to copy role color, edit role and view role icon when right clicking roles in the user profile or in the member list
+Kullanıcı profilindeki veya üye listesindeki rollere sağ tıkladığınızda rol rengini kopyalama, rolü düzenleme ve rol simgesini görüntüleme seçenekleri ekler
 
 ![](https://github.com/Vendicated/Vencord/assets/45497981/354220a4-09f3-4c5f-a28e-4b19ca775190)
-

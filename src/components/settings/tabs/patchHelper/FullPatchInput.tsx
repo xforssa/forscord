@@ -71,10 +71,10 @@ export function FullPatchInput({ onPatch }: FullPatchInputProps) {
     return (
         <>
             <Paragraph>
-                Paste a full patch here. Edit replacement arrays in this field.
+                Tam bir yamayı buraya yapıştırın. Bu alanda değiştirme dizilerini düzenleyin.
             </Paragraph>
             <TextArea
-                aria-label="Full patch"
+                aria-label="Tam yama"
                 rows={4}
                 inputRef={textAreaRef}
                 value={patch}

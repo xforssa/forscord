@@ -38,20 +38,23 @@ const loadSettingsContextMenu = extractAndLoadChunksLazy(
 
 const settings = definePluginSettings({
     disableFade: {
-        description: "Disable the crossfade animation",
+        description: "Çapraz geçiş animasyonunu devre dışı bırak",
         type: OptionType.BOOLEAN,
+        displayName: "Geçiş Animasyonunu Kapat",
         default: true,
         restartNeeded: true
     },
     organizeMenu: {
-        description: "Organizes the settings cog context menu into categories",
+        description: "Ayarlar dişlisinin bağlam menüsünü kategorilere ayırır",
         type: OptionType.BOOLEAN,
+        displayName: "Menüyü Düzenle",
         default: true,
         restartNeeded: true
     },
     eagerLoad: {
-        description: "Removes the loading delay when opening the menu for the first time",
+        description: "Menü ilk kez açılırken yükleme gecikmesini kaldırır",
         type: OptionType.BOOLEAN,
+        displayName: "Önceden Yükle",
         default: true,
         restartNeeded: true
     }
@@ -92,7 +95,7 @@ function Layer({ mode, baseLayer = false, ...props }: LayerProps) {
 
 export default definePlugin({
     name: "BetterSettings",
-    description: "Enhances your settings-menu-opening experience",
+    description: "Ayarlar menüsünü açma deneyiminizi geliştirir",
     authors: [Devs.Kyuuhachi],
     tags: ["Appearance", "Customisation", "Organisation"],
     settings,

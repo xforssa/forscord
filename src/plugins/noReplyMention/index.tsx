@@ -25,43 +25,47 @@ import { ChannelStore, GuildMemberStore } from "@webpack/common";
 const settings = definePluginSettings({
     userList: {
         description:
-            "List of user ids to allow or exempt pings for (separated by commas or spaces)",
+            "Bildirimlere izin verilecek veya muaf tutulacak kullanıcı kimliklerinin listesi (virgül veya boşlukla ayrılmış)",
         type: OptionType.STRING,
+        displayName: "Kullanıcı Listesi",
         default: "1234567890123445,1234567890123445",
         multiline: true
     },
     roleList: {
         description:
-            "List of role ids to allow or exempt pings for (separated by commas or spaces)",
+            "Bildirimlere izin verilecek veya muaf tutulacak rol kimliklerinin listesi (virgül veya boşlukla ayrılmış)",
         type: OptionType.STRING,
+        displayName: "Rol Listesi",
         default: "1234567890123445,1234567890123445",
         multiline: true
     },
     shouldPingListed: {
-        description: "Behaviour",
+        description: "Davranış",
         type: OptionType.SELECT,
+        displayName: "Davranış",
         options: [
             {
-                label: "Do not ping the listed users / roles",
+                label: "Listelenen kullanıcıları / rolleri etiketleme",
                 value: false,
             },
             {
-                label: "Only ping the listed users / roles",
+                label: "Yalnızca listelenen kullanıcıları / rolleri etiketle",
                 value: true,
                 default: true,
             },
         ],
     },
     inverseShiftReply: {
-        description: "Invert Discord's shift replying behaviour (enable to make shift reply mention user)",
+        description: "Discord'un Shift ile yanıtlama davranışını tersine çevir (Shift ile yanıtın kullanıcıyı etiketlemesi için etkinleştirin)",
         type: OptionType.BOOLEAN,
+        displayName: "Shift ile Yanıtı Tersine Çevir",
         default: false,
     }
 });
 
 export default definePlugin({
     name: "NoReplyMention",
-    description: "Disables reply pings by default",
+    description: "Yanıt bildirimlerini varsayılan olarak devre dışı bırakır",
     tags: ["Chat", "Notifications"],
     authors: [Devs.DustyAngel47, Devs.rae, Devs.pylix, Devs.outfoxxed],
     settings,

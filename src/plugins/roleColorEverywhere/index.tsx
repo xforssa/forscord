@@ -54,43 +54,50 @@ function makeColorStyle(guildId: string, { colorString, colorStrings }: Pick<Gui
 const settings = definePluginSettings({
     chatMentions: {
         type: OptionType.BOOLEAN,
+        displayName: "Sohbet Bahsetmeleri",
         default: true,
-        description: "Show role colors in chat mentions (including in the message box)",
+        description: "Sohbet bahsetmelerinde rol renklerini göster (mesaj kutusu dahil)",
         restartNeeded: true
     },
     memberList: {
         type: OptionType.BOOLEAN,
+        displayName: "Üye Listesi",
         default: true,
-        description: "Show role colors in member list role headers",
+        description: "Üye listesi rol başlıklarında rol renklerini göster",
         restartNeeded: true
     },
     voiceUsers: {
         type: OptionType.BOOLEAN,
+        displayName: "Sesli Sohbet Kullanıcıları",
         default: true,
-        description: "Show role colors in the voice chat user list",
+        description: "Sesli sohbet kullanıcı listesinde rol renklerini göster",
         restartNeeded: true
     },
     reactorsList: {
         type: OptionType.BOOLEAN,
+        displayName: "Tepki Verenler Listesi",
         default: true,
-        description: "Show role colors in the reactors list",
+        description: "Tepki verenler listesinde rol renklerini göster",
         restartNeeded: true
     },
     pollResults: {
         type: OptionType.BOOLEAN,
+        displayName: "Anket Sonuçları",
         default: true,
-        description: "Show role colors in the poll results",
+        description: "Anket sonuçlarında rol renklerini göster",
         restartNeeded: true
     },
     colorChatMessages: {
         type: OptionType.BOOLEAN,
+        displayName: "Sohbet Mesajlarını Renklendir",
         default: false,
-        description: "Color chat messages based on the author's role color",
+        description: "Sohbet mesajlarını yazarın rol rengine göre renklendir",
         restartNeeded: true,
     },
     messageSaturation: {
         type: OptionType.SLIDER,
-        description: "Intensity of message coloring.",
+        displayName: "Mesaj Renk Yoğunluğu",
+        description: "Mesaj renklendirme yoğunluğu.",
         markers: makeRange(0, 100, 10),
         default: 30
     }
@@ -101,7 +108,7 @@ const logger = new Logger("RoleColorEverywhere");
 export default definePlugin({
     name: "RoleColorEverywhere",
     authors: [Devs.KingFish, Devs.lewisakura, Devs.AutumnVN, Devs.Kyuuhachi, Devs.jamesbt365],
-    description: "Adds the top role color anywhere possible",
+    description: "En üst rolün rengini mümkün olan her yere ekler",
     tags: ["Roles", "Appearance"],
     settings,
 

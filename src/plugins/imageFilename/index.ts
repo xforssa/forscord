@@ -13,8 +13,9 @@ const GifHostRegex = /^(.+?\.)?(tenor|giphy|imgur)\.com$/i;
 
 const settings = definePluginSettings({
     showFullUrl: {
-        description: "Show the full URL of the image instead of just the file name. Always enabled for GIFs because they usually have no meaningful file name",
+        description: "Yalnızca dosya adı yerine görselin tam URL'sini gösterir. GIF'lerde genellikle anlamlı bir dosya adı olmadığından her zaman etkindir",
         type: OptionType.BOOLEAN,
+        displayName: "Tam URL'yi Göster",
         default: false,
     },
 });
@@ -22,7 +23,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "ImageFilename",
     authors: [Devs.Ven],
-    description: "Display the file name of images & GIFs as a tooltip when hovering over them",
+    description: "Görsellerin ve GIF'lerin üzerine gelindiğinde dosya adını ipucu olarak gösterir",
     tags: ["Media", "Utility"],
     settings,
 

@@ -23,40 +23,45 @@ import definePlugin, { OptionType } from "@utils/types";
 import presetQuotesText from "file://quotes.txt";
 
 const presetQuotes = presetQuotesText.split("\n").map(quote => /^\s*[^#\s]/.test(quote) && quote.trim()).filter(Boolean) as string[];
-const noQuotesQuote = "Did you really disable all loading quotes? What a buffoon you are...";
+const noQuotesQuote = "Tüm yükleme sözlerini gerçekten devre dışı mı bıraktın? Ne kadar da soytarısın...";
 
 const settings = definePluginSettings({
     replaceEvents: {
-        description: "Should this plugin also apply during events with special event themed quotes? (e.g. Halloween)",
+        description: "Bu eklenti, özel etkinlik temalı sözlerin bulunduğu etkinlikler sırasında da uygulansın mı? (örn. Cadılar Bayramı)",
         type: OptionType.BOOLEAN,
+        displayName: "Etkinlik Sözlerini Değiştir",
         default: true
     },
     enablePluginPresetQuotes: {
-        description: "Enable the quotes preset by this plugin",
+        description: "Bu eklentinin sunduğu hazır sözleri etkinleştir",
         type: OptionType.BOOLEAN,
+        displayName: "Eklentinin Hazır Sözleri",
         default: true
     },
     enableDiscordPresetQuotes: {
-        description: "Enable Discord's preset quotes (including event quotes, during events)",
+        description: "Discord'un hazır sözlerini etkinleştir (etkinlikler sırasında etkinlik sözleri dahil)",
         type: OptionType.BOOLEAN,
+        displayName: "Discord'un Hazır Sözleri",
         default: false
     },
     additionalQuotes: {
-        description: "Additional custom quotes to possibly appear, separated by the below delimiter",
+        description: "Görünebilecek ek özel sözler; aşağıdaki ayırıcıyla ayrılır",
         type: OptionType.STRING,
+        displayName: "Ek Sözler",
         default: "",
         multiline: true
     },
     additionalQuotesDelimiter: {
-        description: "Delimiter for additional quotes",
+        description: "Ek sözler için ayırıcı",
         type: OptionType.STRING,
+        displayName: "Ek Söz Ayırıcısı",
         default: "|",
     },
 });
 
 export default definePlugin({
     name: "LoadingQuotes",
-    description: "Replace Discords loading quotes",
+    description: "Discord'un yükleme sözlerini değiştirir",
     tags: ["Appearance", "Fun", "Customisation"],
     authors: [Devs.Ven, Devs.KraXen72, Devs.UlyssesZhan],
 

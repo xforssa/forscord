@@ -81,8 +81,9 @@ function setActivity(activity: Activity | null) {
 
 export const settings = definePluginSettings({
     scrobblerBackend: {
-        description: "The scrobbler backend to use.",
+        description: "Kullanılacak scrobbler arka ucu.",
         type: OptionType.SELECT,
+        displayName: "Scrobbler Arka Ucu",
         options: [
             {
                 "label": "Last.FM",
@@ -94,140 +95,153 @@ export const settings = definePluginSettings({
                 "value": "listenbrainz"
             },
             {
-                "label": "ListenBrainz Compatible (self-hosted)",
+                "label": "ListenBrainz uyumlu (kendi sunucunuzda barındırılan)",
                 "value": "listenbrainz-compatible"
             }
         ] as const
     },
     instanceBaseURL: {
-        description: "The base url of your ListenBrainz instance.",
+        description: "ListenBrainz örneğinizin temel URL'si.",
         type: OptionType.STRING,
+        displayName: "Örnek Temel URL'si",
         placeholder: "https://example.org",
         onChange: invalidateListenBrainzCache
     },
     instanceAPIBaseUrl: {
-        description: "The base url of your ListenBrainz API.",
+        description: "ListenBrainz API'nizin temel URL'si.",
         type: OptionType.STRING,
+        displayName: "API Temel URL'si",
         placeholder: "https://api.example.org",
         onChange: invalidateListenBrainzCache
     },
     apiKey: {
-        displayName: "API Key",
-        description: "Last.fm API key. A Last.fm Pro account is required",
+        displayName: "API Anahtarı",
+        description: "Last.fm API anahtarı. Last.fm Pro hesabı gereklidir",
         type: OptionType.STRING,
     },
     username: {
-        description: "Username",
+        description: "Kullanıcı adı",
         type: OptionType.STRING,
+        displayName: "Kullanıcı Adı",
     },
     shareUsername: {
-        description: "Show link to scrobbler profile",
+        description: "Scrobbler profiline bağlantı göster",
         type: OptionType.BOOLEAN,
+        displayName: "Kullanıcı Adını Paylaş",
         default: false,
     },
     clickableLinks: {
-        description: "Make track, artist and album names clickable links",
+        description: "Parça, sanatçı ve albüm adlarını tıklanabilir bağlantılara dönüştür",
         type: OptionType.BOOLEAN,
+        displayName: "Tıklanabilir Bağlantılar",
         default: true,
     },
     hideWithSpotify: {
-        description: "Hide presence if Spotify is running",
+        description: "Spotify çalışıyorsa durumu gizle",
         type: OptionType.BOOLEAN,
+        displayName: "Spotify ile Gizle",
         default: true,
     },
     hideWithActivity: {
-        description: "Hide presence if you have any other presence",
+        description: "Başka bir durumunuz varsa durumu gizle",
         type: OptionType.BOOLEAN,
+        displayName: "Etkinlikle Gizle",
         default: false,
     },
     statusName: {
-        description: "Custom status text. You can use the following variables: {artist} | {album} | {title}",
+        description: "Özel durum metni. Şu değişkenleri kullanabilirsiniz: {artist} | {album} | {title}",
         type: OptionType.STRING,
+        displayName: "Durum Adı",
         default: "some music",
     },
     statusDisplayType: {
-        description: "Show the track / artist name in the member list",
+        description: "Parça / sanatçı adını üye listesinde göster",
         type: OptionType.SELECT,
+        displayName: "Durum Gösterim Türü",
         options: [
             {
-                label: "Don't show (shows generic listening message)",
+                label: "Gösterme (genel dinleme mesajını gösterir)",
                 value: "off"
             },
             {
-                label: "Show artist name",
+                label: "Sanatçı adını göster",
                 value: "artist",
                 default: true
             },
             {
-                label: "Show track name",
+                label: "Parça adını göster",
                 value: "track"
             }
         ]
     },
     nameFormat: {
-        description: "Show name of song and artist in status name",
+        description: "Durum adında şarkı ve sanatçı adını göster",
         type: OptionType.SELECT,
+        displayName: "Ad Biçimi",
         options: [
             {
-                label: "Use custom status name",
+                label: "Özel durum adını kullan",
                 value: NameFormat.StatusName,
                 default: true
             },
             {
-                label: "Use music service name (falls back to custom status text)",
+                label: "Müzik servisi adını kullan (özel durum metnine geri döner)",
                 value: NameFormat.ServiceName
             },
             {
-                label: "Use format 'artist - song'",
+                label: "'sanatçı - şarkı' biçimini kullan",
                 value: NameFormat.ArtistFirst
             },
             {
-                label: "Use format 'song - artist'",
+                label: "'şarkı - sanatçı' biçimini kullan",
                 value: NameFormat.SongFirst
             },
             {
-                label: "Use artist name only",
+                label: "Yalnızca sanatçı adını kullan",
                 value: NameFormat.ArtistOnly
             },
             {
-                label: "Use song name only",
+                label: "Yalnızca şarkı adını kullan",
                 value: NameFormat.SongOnly
             },
             {
-                label: "Use album name (falls back to custom status text if song has no album)",
+                label: "Albüm adını kullan (şarkının albümü yoksa özel durum metnine geri döner)",
                 value: NameFormat.AlbumName
             }
         ],
     },
     useListeningStatus: {
-        description: 'Show "Listening to" status instead of "Playing"',
+        description: '"Oynuyor" yerine "Dinliyor" durumunu göster',
         type: OptionType.BOOLEAN,
+        displayName: "Dinliyor Durumunu Kullan",
         default: false,
     },
     missingArt: {
-        description: "When album or album art is missing",
+        description: "Albüm veya albüm kapağı eksik olduğunda",
         type: OptionType.SELECT,
+        displayName: "Eksik Kapak",
         options: [
             {
-                label: "Use large scrobbler logo",
+                label: "Büyük scrobbler logosunu kullan",
                 value: "logo",
                 default: true
             },
             {
-                label: "Use generic placeholder",
+                label: "Genel yer tutucuyu kullan",
                 value: "placeholder"
             }
         ],
     },
     showLogo: {
-        displayName: "Show Scrobbler Logo",
-        description: "Show the scrobbler service logo by the album cover",
+        displayName: "Scrobbler Logosunu Göster",
+        description: "Scrobbler servisinin logosunu albüm kapağının yanında göster",
         type: OptionType.BOOLEAN,
         default: true,
     },
     showAlbumCover: {
-        description: "Show album cover. Disabling this will display a placeholder. Useful if your music has inappropriate art",
+        description: "Albüm kapağını göster. Bunu devre dışı bırakmak bir yer tutucu gösterir. Müziğinizin uygunsuz kapakları varsa kullanışlıdır",
         type: OptionType.BOOLEAN,
+        displayName: "Albüm Kapağını Göster",
         default: true,
     }
 }, {
@@ -251,16 +265,16 @@ function CustomInstanceAboutComponent() {
     if (!instanceAPIBaseUrl || !instanceBaseURL)
         return (
             <Card variant="danger">
-                <Heading className={Margins.bottom8}>Invalid ListenBrainz compatible instance</Heading>
-                <Paragraph>Provide both the <b>API Base URL</b> and the <b>Instance Base URL</b> for your custom ListenBrainz instance or switch back to ListenBrainz/Last.FM</Paragraph>
+                <Heading className={Margins.bottom8}>Geçersiz ListenBrainz uyumlu örnek</Heading>
+                <Paragraph>Özel ListenBrainz örneğiniz için hem <b>API Temel URL'sini</b> hem de <b>Örnek Temel URL'sini</b> girin veya ListenBrainz/Last.FM'e geri dönün</Paragraph>
             </Card>
         );
 
     if (!cspAllowed)
         return (
             <Card variant="warning">
-                <Heading className={Margins.bottom8}>Allow Vencord to connect to ListenBrainz instance</Heading>
-                <Paragraph>To use your custom ListenBrainz instance, you must first allow Vencord to connect to it.</Paragraph>
+                <Heading className={Margins.bottom8}>forscord'un ListenBrainz örneğine bağlanmasına izin ver</Heading>
+                <Paragraph>Özel ListenBrainz örneğinizi kullanmak için önce forscord'un ona bağlanmasına izin vermelisiniz.</Paragraph>
                 <Button
                     size="small"
                     className={Margins.top8}
@@ -274,7 +288,7 @@ function CustomInstanceAboutComponent() {
                         promptToRestart("relaunch");
                     }}
                 >
-                    Allow Instance
+                    Örneğe İzin Ver
                 </Button>
             </Card>
         );
@@ -286,7 +300,7 @@ migratePluginSettings("MusicRichPresence", "LastFMRichPresence");
 migratePluginSetting("MusicRichPresence", "showLastFmLogo", "showLogo");
 export default definePlugin({
     name: "MusicRichPresence",
-    description: "Rich Presence for Last.FM/Listenbrainz",
+    description: "Last.FM/ListenBrainz için Zengin Durum",
     tags: ["Activity", "Media"],
     searchTerms: ["lastfm", "LastFMRichPresence"],
     authors: [Devs.Rini, Devs.Ven, Devs.angelcube, Devs.RuiNtD, Devs.blahajZip, Devs.archeruwu],
@@ -298,26 +312,26 @@ export default definePlugin({
             return (
                 <Card>
                     <Flex flexDirection="column" gap="0.5em">
-                        <Heading tag="h4">About Last.fm API keys</Heading>
-                        <Paragraph>To get an API key, you need a Last.fm Pro subscription ($5/month). If you have Pro, make an API key and enter it into the settings.</Paragraph>
-                        <Paragraph>For people without Pro, Vencord tries to scrape the data from Last.fm. This may be less reliable than using your own API key.</Paragraph>
+                        <Heading tag="h4">Last.fm API anahtarları hakkında</Heading>
+                        <Paragraph>API anahtarı almak için Last.fm Pro aboneliğine ($5/ay) ihtiyacınız var. Pro'nuz varsa bir API anahtarı oluşturup ayarlara girin.</Paragraph>
+                        <Paragraph>Pro aboneliği olmayanlar için forscord, verileri Last.fm'den çekmeye çalışır. Bu, kendi API anahtarınızı kullanmaktan daha az güvenilir olabilir.</Paragraph>
                     </Flex>
 
                     <Flex flexDirection="column" gap="0.5em" className={Margins.top20}>
-                        <Heading>How to get an API key for free</Heading>
+                        <Heading>Ücretsiz API anahtarı nasıl alınır</Heading>
                         <Paragraph>
-                            You can use the API key of other Last.fm apps, like Web Scrobbler, OpenScrobbler, fmbot, etc.
+                            Web Scrobbler, OpenScrobbler, fmbot gibi diğer Last.fm uygulamalarının API anahtarını kullanabilirsiniz.
                             <br />
-                            Start logging into them, then look at the URL they open. And copy the value after <InlineCode>api_key=</InlineCode>
+                            Bunlardan birinde oturum açmaya başlayın, ardından açılan URL'ye bakın ve şu ifadeden sonraki değeri kopyalayın: <InlineCode>api_key=</InlineCode>
                         </Paragraph>
-                        <Paragraph>The API key looks something like this: <InlineCode>03552f830bf9482684402edae8553301</InlineCode> (this one isn't real)</Paragraph>
-                        <Paragraph>These apps get special treatment by Last.fm, so you don't have to worry.</Paragraph>
+                        <Paragraph>API anahtarı şuna benzer: <InlineCode>03552f830bf9482684402edae8553301</InlineCode> (bu gerçek değil)</Paragraph>
+                        <Paragraph>Bu uygulamalara Last.fm tarafından özel muamele yapılır, bu yüzden endişelenmenize gerek yok.</Paragraph>
                     </Flex>
 
                     <Flex flexDirection="column" gap="0.5em" className={Margins.top20}>
-                        <Heading>How to create an API key</Heading>
-                        <Paragraph>Set <strong>Application name</strong> and <strong>Application description</strong> to anything and leave the rest blank.</Paragraph>
-                        <LinkButton size="small" href="https://www.last.fm/api/account/create">Create API Key</LinkButton>
+                        <Heading>API anahtarı nasıl oluşturulur</Heading>
+                        <Paragraph><strong>Application name</strong> (Uygulama adı) ve <strong>Application description</strong> (Uygulama açıklaması) alanlarına herhangi bir şey yazın, gerisini boş bırakın.</Paragraph>
+                        <LinkButton size="small" href="https://www.last.fm/api/account/create">API Anahtarı Oluştur</LinkButton>
                     </Flex>
                 </Card>
             );
@@ -391,7 +405,7 @@ export default definePlugin({
 
         if (settings.store.shareUsername) {
             buttons.push({
-                label: `${scrobbler.name} Profile`,
+                label: `${scrobbler.name} Profili`,
                 url: scrobbler.getUserURL(settings.store.username!)
             });
         }

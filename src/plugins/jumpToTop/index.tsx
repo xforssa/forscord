@@ -26,7 +26,7 @@ function jumpToTop(channelId: string) {
 
 export default definePlugin({
     name: "JumpToTop",
-    description: "Adds a button to jump to the first message in a channel",
+    description: "Bir kanaldaki ilk mesaja atlamak için bir düğme ekler",
     authors: [Devs.Kaerion],
     tags: ["Chat", "Utility"],
 

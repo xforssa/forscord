@@ -79,7 +79,7 @@ export function parseAPNG(buffer: ArrayBuffer): Promise<Animation> {
 
         for (let i = 0; i < PNG_SIGNATURE_BYTES.length; i++) {
             if (PNG_SIGNATURE_BYTES[i] != bytes[i]) {
-                reject("Not a PNG file (invalid file signature)");
+                reject("PNG dosyası değil (geçersiz dosya imzası)");
                 return;
             }
         }
@@ -94,7 +94,7 @@ export function parseAPNG(buffer: ArrayBuffer): Promise<Animation> {
             return true;
         });
         if (!isAnimated) {
-            reject("Not an animated PNG");
+            reject("Animasyonlu PNG değil");
             return;
         }
 
@@ -149,7 +149,7 @@ export function parseAPNG(buffer: ArrayBuffer): Promise<Animation> {
         if (frame) anim.frames.push(frame);
 
         if (anim.frames.length == 0) {
-            reject("Not an animated PNG");
+            reject("Animasyonlu PNG değil");
             return;
         }
 
@@ -187,7 +187,7 @@ export function parseAPNG(buffer: ArrayBuffer): Promise<Animation> {
                 }
             };
             img.onerror = function () {
-                reject("Image creation error");
+                reject("Görsel oluşturma hatası");
             };
             img.src = url;
         }

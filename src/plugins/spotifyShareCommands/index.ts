@@ -23,24 +23,26 @@ import definePlugin from "@utils/types";
 import { Command, SpotifyTrack } from "@vencord/discord-types";
 import { FluxDispatcher, MessageActions, PendingReplyStore, SpotifyStore } from "@webpack/common";
 
+const trNames: Record<string, string> = { track: "parçanızı", album: "albümünüzü", artist: "sanatçınızı" };
+
 function makeCommand(name: string, formatUrl: (track: SpotifyTrack) => string): Command {
     return {
         name,
-        description: `Share your current Spotify ${name} in chat`,
+        description: `Şu anki Spotify ${trNames[name] ?? name} sohbette paylaşın`,
         inputType: ApplicationCommandInputType.BUILT_IN,
         options: [OptionalMessageOption],
         execute(options, { channel }) {
             const track = SpotifyStore.getTrack();
             if (!track) {
                 return sendBotMessage(channel.id, {
-                    content: "You're not listening to any music."
+                    content: "Şu anda hiç müzik dinlemiyorsunuz."
                 });
             }
 
             // local tracks have an id of null
             if (track.id == null) {
                 return sendBotMessage(channel.id, {
-                    content: "Failed to find the track on spotify."
+                    content: "Parça Spotify'da bulunamadı."
                 });
             }
 
@@ -64,7 +66,7 @@ function makeCommand(name: string, formatUrl: (track: SpotifyTrack) => string): 
 
 export default definePlugin({
     name: "SpotifyShareCommands",
-    description: "Share your current Spotify track, album or artist via slash command (/track, /album, /artist)",
+    description: "Geçerli Spotify parçanızı, albümünüzü veya sanatçınızı eğik çizgi komutuyla paylaşın (/track, /album, /artist)",
     tags: ["Media", "Commands"],
     authors: [Devs.katlyn],
     commands: [

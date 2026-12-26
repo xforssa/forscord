@@ -1,6 +1,6 @@
-# User Voice Show
+# Kullanıcı Ses Durumu
 
-Shows an indicator when a user is in a Voice Channel
+Bir kullanıcı bir Ses Kanalındayken bir gösterge gösterir
 
 ![a preview of the indicator in the user profile](https://github.com/user-attachments/assets/48f825e4-fad5-40d7-bb4f-41d5e595aae0)
 

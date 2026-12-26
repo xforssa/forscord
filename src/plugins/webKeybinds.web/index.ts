@@ -25,13 +25,15 @@ import { SettingsRouter } from "@webpack/common";
 const settings = definePluginSettings({
     showNavigationButtons: {
         type: OptionType.BOOLEAN,
-        description: "Show the back/forward navigation buttons in the title bar.",
+        displayName: "Gezinme Düğmelerini Göster",
+        description: "Başlık çubuğunda geri/ileri gezinme düğmelerini göster.",
         default: true,
         restartNeeded: true
     },
     overrideCommonKeybinds: {
         type: OptionType.BOOLEAN,
-        description: "Allows discord to override the most common tab navigation keybinds (ctrl+t, ctrl+shift+t, ctrl+tab, ctrl+shift+tab, ctrl+n). Only works in a few select browsers that allow website keybinds to take priority over native ones.",
+        displayName: "Yaygın Kısayolları Geçersiz Kıl",
+        description: "Discord'un en yaygın sekme gezinme kısayollarını (Ctrl+T, Ctrl+Shift+T, Ctrl+Tab, Ctrl+Shift+Tab, Ctrl+N) geçersiz kılmasına izin verir. Yalnızca web sitesi kısayollarının yerel kısayollara göre öncelik almasına izin veren birkaç seçili tarayıcıda çalışır.",
         default: IS_VESKTOP,
         restartNeeded: true,
     }
@@ -39,7 +41,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "WebKeybinds",
-    description: "Re-adds keybinds missing in the web version of Discord. Only works fully on Vesktop/Legcord, not inside your browser",
+    description: "Discord'un web sürümünde eksik olan kısayolları yeniden ekler. Yalnızca Vesktop/Legcord'da tam çalışır, tarayıcınızın içinde çalışmaz",
     tags: ["Shortcuts"],
     authors: [Devs.Ven, Devs.Davri],
     enabledByDefault: true,

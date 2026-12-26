@@ -1,3 +1,3 @@
-# Always Expand Roles
+# Rolleri Her Zaman Genişlet
 
-Always expands the role list in profile popouts
+Profil açılır pencerelerindeki rol listesini her zaman genişletir

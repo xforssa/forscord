@@ -9,4 +9,5 @@ import gitRemote from "~git-remote";
 
 export { gitHash, gitRemote };
 
-export const VENCORD_USER_AGENT = `Vencord/${gitHash}${gitRemote ? ` (https://github.com/${gitRemote})` : ""}`;
+// forscord, kendini Vencord olarak tanıtmaz; sunuculara kendi adıyla (ve biliniyorsa kendi deposuyla) bağlanır.
+export const VENCORD_USER_AGENT = `forscord/${gitHash} (Vencord-based${gitRemote ? `; https://github.com/${gitRemote}` : ""})`;

@@ -24,13 +24,15 @@ import definePlugin, { OptionType } from "@utils/types";
 const settings = definePluginSettings({
     bothStyles: {
         type: OptionType.BOOLEAN,
-        description: "Show both role dot and coloured names",
+        displayName: "Her İki Stili Göster",
+        description: "Hem rol noktasını hem renkli adları göster",
         restartNeeded: true,
         default: false,
     },
     copyRoleColorInProfilePopout: {
         type: OptionType.BOOLEAN,
-        description: "Allow click on role dot in profile popout to copy role color",
+        displayName: "Profil Penceresinde Rol Rengini Kopyala",
+        description: "Profil açılır penceresindeki rol noktasına tıklayarak rol rengini kopyalamaya izin ver",
         restartNeeded: true,
         default: false
     }
@@ -40,7 +42,7 @@ export default definePlugin({
     name: "BetterRoleDot",
     authors: [Devs.Ven, Devs.AutumnVN],
     description:
-        "Copy role colour on RoleDot (accessibility setting) click. Also allows using both RoleDot and coloured names simultaneously",
+        "RoleDot'a (erişilebilirlik ayarı) tıklandığında rol rengini kopyala. Ayrıca RoleDot ve renkli adların aynı anda kullanılmasına izin verir",
     tags: ["Roles", "Appearance"],
     settings,
 

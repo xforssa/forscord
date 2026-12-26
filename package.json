@@ -1,18 +1,10 @@
 {
-    "name": "vencord",
+    "name": "forscord",
     "version": "1.15.23",
     "private": "true",
-    "description": "The cutest Discord client mod",
-    "homepage": "https://github.com/Vendicated/Vencord#readme",
-    "bugs": {
-        "url": "https://github.com/Vendicated/Vencord/issues"
-    },
+    "description": "forscord: Türkçe arayüzlü Discord istemci modu (Vencord tabanlıdır)",
     "license": "GPL-3.0-or-later",
-    "author": "Vendicated",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/Vendicated/Vencord.git"
-    },
+    "author": "forscord contributors (based on Vencord by Vendicated and contributors)",
     "scripts": {
         "build": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs",
         "buildStandalone": "pnpm build --standalone",

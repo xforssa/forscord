@@ -1,3 +1,3 @@
-# ImageLink
+# Görsel Bağlantısı
 
-If a message consists of only a link to an image, Discord hides the link and shows only the image embed. This plugin makes the link show regardless.
+Bir mesaj yalnızca bir görsel bağlantısından oluşuyorsa Discord bağlantıyı gizler ve yalnızca görsel gömmesini gösterir. Bu eklenti bağlantının yine de görünmesini sağlar.

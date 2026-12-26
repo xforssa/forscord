@@ -33,9 +33,9 @@ type GameRule = "set" | "block";
 type GameRules = Record<string, { name: string; rule: GameRule; }>;
 
 const ruleOptions = [
-    { label: "Default", value: "default" },
-    { label: "Set status", value: "set" },
-    { label: "Block changes", value: "block" }
+    { label: "Varsayılan", value: "default" },
+    { label: "Durumu ayarla", value: "set" },
+    { label: "Değişiklikleri engelle", value: "block" }
 ];
 
 function sameStatus(a: StatusSettings, b: StatusSettings) {
@@ -184,10 +184,10 @@ function GameList() {
     return (
         <Flex flexDirection="column" gap="12px">
             <div>
-                <Paragraph>By default, your status is changed for all games.</Paragraph>
+                <Paragraph>Varsayılan olarak durumunuz tüm oyunlar için değiştirilir.</Paragraph>
                 <UnorderedList>
-                    <li>If you set a game to "Set status", only games set to "Set status" will change your status.</li>
-                    <li>If you set a game to "Block changes", your status will not be changed while that game is running.</li>
+                    <li>Bir oyunu "Durumu ayarla" olarak belirlerseniz yalnızca "Durumu ayarla" olan oyunlar durumunuzu değiştirir.</li>
+                    <li>Bir oyunu "Değişiklikleri engelle" olarak belirlerseniz o oyun çalışırken durumunuz değiştirilmez.</li>
                 </UnorderedList>
             </div>
 
@@ -195,7 +195,7 @@ function GameList() {
                 <TextInput
                     value={search}
                     onChange={setSearch}
-                    placeholder="Search registered games..."
+                    placeholder="Kayıtlı oyunlarda ara..."
                     autoFocus={false}
                 />
                 <Button
@@ -203,13 +203,13 @@ function GameList() {
                     disabled={!Object.keys(gameRules).length}
                     onClick={() => settings.store.gameRules = {}}
                 >
-                    Reset all
+                    Tümünü sıfırla
                 </Button>
             </Flex>
 
             {!filteredGames.length ? (
                 <Paragraph>
-                    {query ? `No games match "${search}"` : "Launch a game or add one to Registered Games to see it here."}
+                    {query ? `"${search}" ile eşleşen oyun yok` : "Burada görmek için bir oyun başlatın veya Kayıtlı Oyunlar'a bir oyun ekleyin."}
                 </Paragraph>
             ) : (
                 <div className={cl("games")}>
@@ -228,7 +228,7 @@ function GameList() {
                                 <div>
                                     <Paragraph className={cl("game-name")} title={name}>{name}</Paragraph>
                                     {!registered && (
-                                        <Paragraph size="xs">Not registered. Choose "Default" to remove this rule.</Paragraph>
+                                        <Paragraph size="xs">Kayıtlı değil. Bu kuralı kaldırmak için "Varsayılan" seçeneğini seçin.</Paragraph>
                                     )}
                                 </div>
                             </div>
@@ -243,24 +243,25 @@ function GameList() {
 const settings = definePluginSettings({
     statusToSet: {
         type: OptionType.SELECT,
-        description: "Status to set while playing a game",
+        displayName: "Ayarlanacak Durum",
+        description: "Oyun oynarken ayarlanacak durum",
         onChange: recheckRunningGames,
         options: [
             {
-                label: "Online",
+                label: "Çevrimiçi",
                 value: "online",
             },
             {
-                label: "Idle",
+                label: "Boşta",
                 value: "idle",
             },
             {
-                label: "Do Not Disturb",
+                label: "Rahatsız Etmeyin",
                 value: "dnd",
                 default: true
             },
             {
-                label: "Invisible",
+                label: "Görünmez",
                 value: "invisible",
             }
         ] as const
@@ -270,7 +271,7 @@ const settings = definePluginSettings({
         default: {} as GameRules,
         component: () => (
             <ExpandableSection renderContent={GameList}>
-                <Paragraph weight="medium" size="md">Game rules</Paragraph>
+                <Paragraph weight="medium" size="md">Oyun kuralları</Paragraph>
             </ExpandableSection>
         ),
         onChange: recheckRunningGames
@@ -279,7 +280,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "AutoDNDWhilePlaying",
-    description: "Automatically updates your online status when launching games",
+    description: "Oyun başlatırken çevrimiçi durumunuzu otomatik olarak günceller",
     tags: ["Activity", "Utility"],
     authors: [Devs.thororen, Devs.Guliveer],
     settings,

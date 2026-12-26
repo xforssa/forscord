@@ -25,7 +25,7 @@ function SimplePicker({ voice, voices }: PickerProps) {
 
     return (
         <SearchableSelect
-            placeholder="Select a voice"
+            placeholder="Bir ses seçin"
             maxVisibleItems={5}
             options={options}
             value={options.find(o => o.value === voice)?.value}
@@ -75,16 +75,16 @@ function ComplexPicker({ voice, voices }: PickerProps) {
 
     return (
         <>
-            <Heading className={Margins.bottom8}>Language</Heading>
+            <Heading className={Margins.bottom8}>Dil</Heading>
             <SearchableSelect
-                placeholder="Select a language"
+                placeholder="Bir dil seçin"
                 options={languageOptions}
                 value={languageOptions.find(l => l.value === selectedLanguage)?.value}
                 onChange={v => setSelectedLanguage(v)}
                 maxVisibleItems={5}
                 closeOnSelect
             />
-            <Heading className={Margins.bottom8}>Voice</Heading>
+            <Heading className={Margins.bottom8}>Ses</Heading>
             <SimplePicker
                 voice={voice}
                 voices={voicesForLanguage}
@@ -99,7 +99,7 @@ function VoiceSetting() {
     const { voice } = settings.use(["voice"]);
 
     if (!voices.length)
-        return <Paragraph>No voices found.</Paragraph>;
+        return <Paragraph>Ses bulunamadı.</Paragraph>;
 
     // espeak on Linux has a ridiculous amount of voices (26k for me).
     // If there are more than 20 voices, we split it up into two pickers, one for language, then one with only the voices for that language.
@@ -111,7 +111,7 @@ function VoiceSetting() {
 export function VoiceSettingSection() {
     return (
         <section>
-            <Heading className={Margins.bottom8}>Voice</Heading>
+            <Heading className={Margins.bottom8}>Ses</Heading>
             <VoiceSetting />
         </section>
     );

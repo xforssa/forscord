@@ -12,13 +12,13 @@ import { ReplaceFn } from "@utils/types";
 import { Parser, TextInput } from "@webpack/common";
 
 const RegexGuide = {
-    "\\i": "Special regex escape sequence that matches identifiers (varnames, classnames, etc.)",
-    "$$": "Insert a $",
-    "$&": "Insert the entire match",
-    "$`\u200b": "Insert the substring before the match",
-    "$'": "Insert the substring after the match",
-    "$n": "Insert the nth capturing group ($1, $2...)",
-    "$self": "Insert the plugin instance",
+    "\\i": "Tanımlayıcıları (değişken adları, sınıf adları vb.) eşleştiren özel regex kaçış dizisi",
+    "$$": "Bir $ ekle",
+    "$&": "Eşleşmenin tamamını ekle",
+    "$`\u200b": "Eşleşmeden önceki alt dizgiyi ekle",
+    "$'": "Eşleşmeden sonraki alt dizgiyi ekle",
+    "$n": "n. yakalama grubunu ekle ($1, $2...)",
+    "$self": "Eklenti örneğini ekle",
 } as const;
 
 export const isReplacementMethod = (source: string) => /^replace\s*\(/.test(source);
@@ -61,9 +61,9 @@ export function ReplacementInput({ draft, onChange }: ReplacementInputProps) {
 
     return (
         <Flex flexDirection="column" gap={8}>
-            <Heading>Replacement</Heading>
+            <Heading>Değiştirme</Heading>
             <TextInput
-                aria-label="Replacement"
+                aria-label="Değiştirme"
                 value={value.toString()}
                 onChange={text => edit(text, isFunction)}
                 error={error}
@@ -71,13 +71,13 @@ export function ReplacementInput({ draft, onChange }: ReplacementInputProps) {
             <FormSwitch
                 value={isFunction}
                 onChange={enabled => edit(value.toString(), enabled)}
-                title={'Treat "Replacement" as a function'}
-                description='"Replacement" will be evaluated as a function if this is enabled'
+                title={'"Değiştirme" alanını işlev olarak ele al'}
+                description='Bu etkinse "Değiştirme" alanı işlev olarak değerlendirilir'
                 hideBorder
             />
             {!isFunction && (
                 <details className="vc-patch-helper-disclosure">
-                    <summary>Replacement syntax</summary>
+                    <summary>Değiştirme sözdizimi</summary>
                     <Flex flexDirection="column" gap={4}>
                         {Object.entries(RegexGuide).map(([placeholder, desc]) => (
                             <Paragraph key={placeholder}>

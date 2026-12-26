@@ -33,46 +33,53 @@ import managedStyle from "./styles.css?managed";
 export const settings = definePluginSettings({
     saveZoomValues: {
         type: OptionType.BOOLEAN,
-        description: "Whether to save zoom and lens size values",
+        displayName: "Yakınlaştırma Değerlerini Kaydet",
+        description: "Yakınlaştırma ve mercek boyutu değerlerinin kaydedilip kaydedilmeyeceği",
         default: true,
     },
 
     invertScroll: {
         type: OptionType.BOOLEAN,
-        description: "Invert scroll",
+        displayName: "Kaydırmayı Ters Çevir",
+        description: "Kaydırmayı ters çevir",
         default: true,
     },
 
     nearestNeighbour: {
         type: OptionType.BOOLEAN,
-        description: "Use Nearest Neighbour Interpolation when scaling images",
+        displayName: "En Yakın Komşu Ölçekleme",
+        description: "Görselleri ölçeklerken En Yakın Komşu Aradeğerlemesini kullan",
         default: false,
     },
 
     square: {
         type: OptionType.BOOLEAN,
-        description: "Make the lens square",
+        displayName: "Kare Mercek",
+        description: "Merceği kare yap",
         default: false,
     },
 
     zoom: {
-        description: "Zoom of the lens",
+        description: "Merceğin yakınlaştırması",
         type: OptionType.SLIDER,
+        displayName: "Yakınlaştırma",
         markers: [1, 5, 10, 20, 30, 40, 50],
         default: 2,
         stickToMarkers: false,
     },
     size: {
-        description: "Radius / Size of the lens",
+        description: "Merceğin yarıçapı / boyutu",
         type: OptionType.SLIDER,
+        displayName: "Mercek Boyutu",
         markers: [50, 100, 250, 500, 750, 1000],
         default: 100,
         stickToMarkers: false,
     },
 
     zoomSpeed: {
-        description: "How fast the zoom / lens size changes",
+        description: "Yakınlaştırmanın / mercek boyutunun ne kadar hızlı değiştiği",
         type: OptionType.SLIDER,
+        displayName: "Yakınlaştırma Hızı",
         markers: [0.1, 0.5, 1, 2, 3, 4, 5],
         default: 0.5,
         stickToMarkers: false,
@@ -92,7 +99,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
         <Menu.MenuGroup id="image-zoom">
             <Menu.MenuCheckboxItem
                 id="vc-square"
-                label="Square Lens"
+                label="Kare Mercek"
                 checked={square}
                 action={() => {
                     settings.store.square = !square;
@@ -100,7 +107,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
             />
             <Menu.MenuCheckboxItem
                 id="vc-nearest-neighbour"
-                label="Nearest Neighbour"
+                label="En Yakın Komşu"
                 checked={nearestNeighbour}
                 action={() => {
                     settings.store.nearestNeighbour = !nearestNeighbour;
@@ -108,7 +115,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
             />
             <Menu.MenuControlItem
                 id="vc-zoom"
-                label="Zoom"
+                label="Yakınlaştırma"
                 control={(props, ref) => (
                     <Menu.MenuSliderControl
                         ref={ref}
@@ -123,7 +130,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
             />
             <Menu.MenuControlItem
                 id="vc-size"
-                label="Lens Size"
+                label="Mercek Boyutu"
                 control={(props, ref) => (
                     <Menu.MenuSliderControl
                         ref={ref}
@@ -137,7 +144,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
             />
             <Menu.MenuControlItem
                 id="vc-zoom-speed"
-                label="Zoom Speed"
+                label="Yakınlaştırma Hızı"
                 control={(props, ref) => (
                     <Menu.MenuSliderControl
                         ref={ref}
@@ -156,7 +163,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
 
 export default definePlugin({
     name: "ImageZoom",
-    description: "Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel to increase lens radius / size",
+    description: "Görsellere ve GIF'lere yakınlaştırmanızı sağlar. Yakınlaştırmak için fare tekerleğini, mercek yarıçapını / boyutunu artırmak için Shift + fare tekerleğini kullanın",
     tags: ["Media", "Utility"],
     authors: [Devs.Aria],
     searchTerms: ["ImageUtilities"],

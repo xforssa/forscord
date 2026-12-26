@@ -48,7 +48,10 @@ const { useStatusFillColor } = mapMangledModuleLazy([".5625*", "translate"], {
 });
 
 const platformMap = {
-    embedded: "Embedded (Console or Game)",
+    desktop: "Masaüstü",
+    mobile: "Mobil",
+    web: "Web",
+    embedded: "Gömülü (Konsol veya Oyun)",
     vr: "VR"
 };
 
@@ -60,17 +63,17 @@ const badge: ProfileBadge = {
 
 const indicatorLocations = {
     list: {
-        description: "In the member list",
+        description: "Üye listesinde",
         onEnable: () => addMemberListDecorator("platform-indicator", ({ user }) => renderPlatformIndicators(user, true)),
         onDisable: () => removeMemberListDecorator("platform-indicator")
     },
     badges: {
-        description: "In user profiles, as badges",
+        description: "Kullanıcı profillerinde, rozet olarak",
         onEnable: () => addProfileBadge(badge),
         onDisable: () => removeProfileBadge(badge)
     },
     messages: {
-        description: "Inside messages",
+        description: "Mesajların içinde",
         onEnable: () => addMessageDecoration("platform-indicator", props => renderPlatformIndicators(props.message?.author, false)),
         onDisable: () => removeMessageDecoration("platform-indicator")
     }
@@ -89,7 +92,7 @@ const settings = definePluginSettings({
         Object.entries(indicatorLocations).map(([key, value]) => {
             return [key, {
                 type: OptionType.BOOLEAN,
-                description: `Show indicators ${value.description.toLowerCase()}`,
+                description: `Göstergeleri ${value.description.toLocaleLowerCase("tr")} göster`,
                 // onChange doesn't give any way to know which setting was changed, so restart required
                 restartNeeded: true,
                 default: true
@@ -98,7 +101,8 @@ const settings = definePluginSettings({
     ),
     colorMobileIndicator: {
         type: OptionType.BOOLEAN,
-        description: "Whether to make the mobile indicator match the color of the user status.",
+        displayName: "Mobil Göstergeyi Renklendir",
+        description: "Mobil göstergenin kullanıcı durumunun rengiyle eşleşip eşleşmeyeceği.",
         default: true,
         restartNeeded: true
     }
@@ -222,7 +226,7 @@ function OtherUserPlatformIndicators({ user, small = false }: { user: User; smal
 
 export default definePlugin({
     name: "PlatformIndicators",
-    description: "Adds platform indicators (Desktop, Mobile, Web...) to users",
+    description: "Kullanıcılara platform göstergeleri (Masaüstü, Mobil, Web...) ekler",
     tags: ["Appearance"],
     authors: [Devs.kemo, Devs.TheSun, Devs.Nuckyz, Devs.Ven],
     dependencies: ["MessageDecorationsAPI", "MemberListDecoratorsAPI"],

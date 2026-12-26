@@ -12,23 +12,25 @@ import { FluxDispatcher } from "@webpack/common";
 
 const settings = definePluginSettings({
     idleTimeout: {
-        description: "Minutes before Discord goes idle (0 to disable auto-idle)",
+        description: "Discord'un boşta durumuna geçmesinden önceki dakika (otomatik boşta durumunu kapatmak için 0)",
         type: OptionType.SLIDER,
+        displayName: "Boşta Kalma Süresi",
         markers: makeRange(0, 60, 5),
         default: 10,
         stickToMarkers: false,
         restartNeeded: true // Because of the setInterval patch
     },
     remainInIdle: {
-        description: "When you come back to Discord, remain idle until you confirm you want to go online",
+        description: "Discord'a geri döndüğünüzde, çevrimiçi olmak istediğinizi onaylayana kadar boşta kal",
         type: OptionType.BOOLEAN,
+        displayName: "Boşta Durumunda Kal",
         default: true
     }
 });
 
 export default definePlugin({
     name: "CustomIdle",
-    description: "Allows you to set the time before Discord goes idle (or disable auto-idle)",
+    description: "Discord'un boşta durumuna geçmeden önceki süreyi ayarlamanızı (veya otomatik boşta durumunu kapatmanızı) sağlar",
     tags: ["Activity", "Customisation"],
     authors: [Devs.newwares],
     settings,
@@ -61,7 +63,7 @@ export default definePlugin({
             return;
         }
 
-        const backOnlineMessage = "Welcome back! Click the button to go online. Click the X to stay idle until reload.";
+        const backOnlineMessage = "Tekrar hoş geldiniz! Çevrimiçi olmak için düğmeye tıklayın. Yeniden yüklenene kadar boşta kalmak için X'e tıklayın.";
         if (
             currentNotice?.message === backOnlineMessage ||
             noticesQueue.some(notice => notice.message === backOnlineMessage)
@@ -69,7 +71,7 @@ export default definePlugin({
 
         showNotice({
             message: backOnlineMessage,
-            buttonText: "Exit idle",
+            buttonText: "Boşta durumundan çık",
             color: NoticeColors.DEFAULT,
             callback({ dismiss }) {
                 dismiss();

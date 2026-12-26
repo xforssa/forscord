@@ -46,7 +46,9 @@ export const IS_REPORTER = process.argv.includes("--reporter");
 export const IS_ANTI_CRASH_TEST = process.argv.includes("--anti-crash-test");
 export const IS_STANDALONE = process.argv.includes("--standalone");
 
-export const IS_UPDATER_DISABLED = process.argv.includes("--disable-updater");
+// forscord'un kendi güncelleme sunucusu yoktur; yanlışlıkla orijinal Vencord sürümlerinin indirilmesini önlemek için
+// güncelleyici varsayılan olarak kapalıdır. Yalnızca "--enable-updater" ile açılır.
+export const IS_UPDATER_DISABLED = !process.argv.includes("--enable-updater");
 export const gitHash = process.env.VENCORD_HASH || execSync("git rev-parse --short HEAD", { encoding: "utf-8" }).trim();
 
 export const banner = {
@@ -230,6 +232,29 @@ export const gitHashPlugin = {
 };
 
 /**
+ * Kaynak kodu bağlantılarının işaret ettiği depoyu "sahip/depo" biçiminde döndürür. Sırayla:
+ *   1) forscord_repo ortam değişkeni, 2) VENCORD_REMOTE ortam değişkeni, 3) "origin" uzak deposu.
+ * Hiçbiri yoksa boş döner; bu durumda arayüz kaynak kodu bağlantılarını göstermez. Adres asla uydurulmaz.
+ */
+export async function getGitRemote() {
+    let remote = process.env.forscord_repo || process.env.VENCORD_REMOTE;
+    if (!remote) {
+        try {
+            const res = await promisify(exec)("git remote get-url origin", { encoding: "utf-8" });
+            remote = res.stdout.trim();
+        } catch {
+            remote = "";
+        }
+    }
+    remote = remote.trim()
+        .replace(/^https?:\/\/github\.com\//, "")
+        .replace(/^git@github\.com:/, "")
+        .replace(/\.git$/, "")
+        .replace(/\/+$/, "");
+    return /^[\w.-]+\/[\w.-]+$/.test(remote) ? remote : "";
+}
+
+/**
  * @type {import("esbuild").Plugin}
  */
 export const gitRemotePlugin = {
@@ -240,15 +265,7 @@ export const gitRemotePlugin = {
             namespace: "git-remote", path: args.path
         }));
         build.onLoad({ filter, namespace: "git-remote" }, async () => {
-            let remote = process.env.VENCORD_REMOTE;
-            if (!remote) {
-                const res = await promisify(exec)("git remote get-url origin", { encoding: "utf-8" });
-                remote = res.stdout.trim()
-                    .replace("https://github.com/", "")
-                    .replace("git@github.com:", "")
-                    .replace(/.git$/, "");
-            }
-
+            const remote = await getGitRemote();
             return { contents: `export default "${remote}"` };
         });
     }

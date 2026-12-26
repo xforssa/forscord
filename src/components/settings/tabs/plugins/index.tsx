@@ -34,6 +34,7 @@ import { classNameFactory } from "@utils/css";
 import { isTruthy } from "@utils/guards";
 import { Logger } from "@utils/Logger";
 import { classes } from "@utils/misc";
+import { getPluginDisplayName, getPluginSearchNames, getTagLabel } from "@utils/pluginNames";
 import { PluginTarget } from "@utils/pluginTargets";
 import { promptToRestart } from "@utils/promptToRestart";
 import { useAwaiter, useCleanupEffect } from "@utils/react";
@@ -55,20 +56,20 @@ function ReloadRequiredCard({ required }: { required: boolean; }) {
             {required
                 ? (
                     <>
-                        <Heading tag="h4">Restart required!</Heading>
+                        <Heading tag="h4">Yeniden başlatma gerekli!</Heading>
                         <Paragraph className={cl("dep-text")}>
-                            Restart now to apply new plugins and their settings
+                            Yeni eklentileri ve ayarlarını uygulamak için şimdi yeniden başlatın
                         </Paragraph>
                         <Button onClick={() => location.reload()} className={cl("restart-button")}>
-                            Restart
+                            Yeniden Başlat
                         </Button>
                     </>
                 )
                 : (
                     <>
-                        <Heading tag="h4">Plugin Management</Heading>
-                        <Paragraph>Press the cog wheel or info icon to get more info on a plugin</Paragraph>
-                        <Paragraph>Plugins with a cog wheel have settings you can modify!</Paragraph>
+                        <Heading tag="h4">Eklenti Yönetimi</Heading>
+                        <Paragraph>Bir eklenti hakkında daha fazla bilgi almak için dişli çark veya bilgi simgesine basın</Paragraph>
+                        <Paragraph>Dişli çarkı olan eklentilerin değiştirebileceğiniz ayarları vardır!</Paragraph>
                     </>
                 )}
         </Card>
@@ -88,32 +89,32 @@ const enum SearchStatus {
 function ExcludedPluginsList({ search }: { search: string; }) {
     const matchingExcludedPlugins = search
         ? Object.entries(ExcludedPlugins)
-            .filter(([name]) => name.toLowerCase().includes(search))
+            .filter(([name]) => getPluginSearchNames(name).some(n => n.includes(search)))
         : [];
 
     const ExcludedReasons: Record<PluginTarget, string> = {
-        desktop: "Discord Desktop app or Vesktop",
-        discordDesktop: "Discord Desktop app",
-        vesktop: "Vesktop app",
-        web: "Vesktop app and the Web version of Discord",
-        dev: "Developer version of Vencord",
-        browser: "Web Browser version of Vencord"
+        desktop: "Discord Masaüstü uygulaması veya Vesktop",
+        discordDesktop: "Discord Masaüstü uygulaması",
+        vesktop: "Vesktop uygulaması",
+        web: "Vesktop uygulaması ve Discord'un Web sürümü",
+        dev: "forscord'un geliştirici sürümü",
+        browser: "forscord'un web tarayıcı sürümü"
     };
 
     return (
         <Paragraph className={Margins.top16}>
             {matchingExcludedPlugins.length
                 ? <>
-                    <Paragraph>Are you looking for:</Paragraph>
+                    <Paragraph>Şunu mu arıyorsunuz:</Paragraph>
                     <ul>
                         {matchingExcludedPlugins.map(([name, reason]) => (
                             <li key={name}>
-                                <b>{name}</b>: Only available on the {ExcludedReasons[reason]}
+                                <b>{getPluginDisplayName(name)}</b>: Yalnızca şu ortamda kullanılabilir: {ExcludedReasons[reason]}
                             </li>
                         ))}
                     </ul>
                 </>
-                : "No plugins meet the search criteria."
+                : "Arama ölçütlerine uyan eklenti yok."
             }
         </Paragraph>
     );
@@ -128,8 +129,8 @@ function PluginSettings() {
         if (changes.hasChanges)
             promptToRestart("reload", {
                 children: <>
-                    <Heading className={Margins.bottom8}>The following plugins require a restart:</Heading>
-                    <Paragraph>{Array.from(changes, k => k.split(".")[0]).join(", ")}</Paragraph>
+                    <Heading className={Margins.bottom8}>Aşağıdaki eklentiler yeniden başlatma gerektiriyor:</Heading>
+                    <Paragraph>{Array.from(changes, k => getPluginDisplayName(k.split(".")[0])).join(", ")}</Paragraph>
                 </>
             });
     }, []);
@@ -149,7 +150,7 @@ function PluginSettings() {
     }, []);
 
     const sortedPlugins = useMemo(() =>
-        Object.values(Plugins).sort((a, b) => a.name.localeCompare(b.name)),
+        Object.values(Plugins).sort((a, b) => getPluginDisplayName(a.name).localeCompare(getPluginDisplayName(b.name), "tr")),
         []
     )
         .toSorted((a, b) => Number(settings.plugins[b.name]?.isFavorite ?? false) - Number(settings.plugins[a.name]?.isFavorite ?? false));
@@ -159,6 +160,7 @@ function PluginSettings() {
     const [searchValue, setSearchValue] = useState({ value: "", tags: [] as PluginTag[], status: SearchStatus.ALL });
 
     const search = searchValue.value.toLowerCase();
+    const searchTr = searchValue.value.toLocaleLowerCase("tr");
     const onSearch = (query: string) => setSearchValue(prev => ({ ...prev, value: query }));
 
     const pluginFilter = (plugin: typeof Plugins[keyof typeof Plugins]) => {
@@ -191,8 +193,10 @@ function PluginSettings() {
 
         return (
             plugin.name.toLowerCase().includes(search) ||
+            getPluginDisplayName(plugin.name).toLocaleLowerCase("tr").includes(searchTr) ||
             plugin.name.match(/[A-Z]/g)?.join("").toLowerCase().includes(search) || // acronyms like BF for BetterFolders
             plugin.description.toLowerCase().includes(search) ||
+            plugin.description.toLocaleLowerCase("tr").includes(searchTr) ||
             plugin.searchTerms?.some(t => t.toLowerCase().includes(search))
         );
     };
@@ -228,7 +232,7 @@ function PluginSettings() {
 
         if (isRequired) {
             const tooltipText = p.required || !depMap[p.name]
-                ? "This plugin is required for Vencord to function."
+                ? "Bu eklenti forscord'un çalışması için gereklidir."
                 : makeDependencyList(depMap[p.name]?.filter(d => settings.plugins[d].enabled));
 
             requiredPlugins.push(
@@ -265,13 +269,13 @@ function PluginSettings() {
             <UIElementsButton />
 
             <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Filters
+                Filtreler
             </Heading>
 
             <ErrorBoundary noop>
                 <TextInput
                     style={{ height: 40 }}
-                    placeholder="Search for a plugin..."
+                    placeholder="Eklenti ara..."
                     value={searchValue.value}
                     onChange={onSearch}
                     autoFocus
@@ -282,56 +286,56 @@ function PluginSettings() {
                 <div className={classes(Margins.bottom20, Margins.top8, cl("filter-controls"))}>
                     <Select
                         options={[
-                            { label: "Show All", value: SearchStatus.ALL, default: true },
-                            { label: "Show Favorites", value: SearchStatus.FAVORITES },
-                            { label: "Show Enabled", value: SearchStatus.ENABLED },
-                            { label: "Show Disabled", value: SearchStatus.DISABLED },
-                            { label: "Show New", value: SearchStatus.NEW },
-                            hasUserPlugins && { label: "Show UserPlugins", value: SearchStatus.USER_PLUGINS },
-                            { label: "Show API Plugins", value: SearchStatus.API_PLUGINS },
+                            { label: "Tümünü Göster", value: SearchStatus.ALL, default: true },
+                            { label: "Favorileri Göster", value: SearchStatus.FAVORITES },
+                            { label: "Etkin Olanları Göster", value: SearchStatus.ENABLED },
+                            { label: "Devre Dışı Olanları Göster", value: SearchStatus.DISABLED },
+                            { label: "Yenileri Göster", value: SearchStatus.NEW },
+                            hasUserPlugins && { label: "Kullanıcı Eklentilerini Göster", value: SearchStatus.USER_PLUGINS },
+                            { label: "API Eklentilerini Göster", value: SearchStatus.API_PLUGINS },
                         ].filter(isTruthy)}
                         serialize={String}
                         select={status => setSearchValue(prev => ({ ...prev, status }))}
                         isSelected={v => v === searchValue.status}
                         closeOnSelect={true}
-                        placeholder="Filter by Type"
+                        placeholder="Türe Göre Filtrele"
                     />
                     <SearchableSelect
-                        options={PluginTags.map(tag => ({ label: tag, value: tag }))}
+                        options={PluginTags.map(tag => ({ label: getTagLabel(tag), value: tag }))}
                         value={searchValue.tags}
                         onChange={tags => setSearchValue(prev => ({ ...prev, tags }))}
                         closeOnSelect={false}
-                        placeholder="Filter by Tags"
+                        placeholder="Etiketlere Göre Filtrele"
                         multi
                     />
                 </div>
             </ErrorBoundary>
 
-            <Heading tag="h4" className={Margins.top20}>Plugins</Heading>
+            <Heading tag="h4" className={Margins.top20}>Eklentiler</Heading>
 
             {plugins.length || requiredPlugins.length
                 ? (
                     <div className={cl("grid")}>
                         {plugins.length
                             ? plugins
-                            : <Paragraph>No plugins meet the search criteria.</Paragraph>
+                            : <Paragraph>Arama ölçütlerine uyan eklenti yok.</Paragraph>
                         }
                     </div>
                 )
-                : <ExcludedPluginsList search={search} />
+                : <ExcludedPluginsList search={searchTr} />
             }
 
 
             <Divider className={Margins.top20} />
 
             <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Required Plugins
+                Gerekli Eklentiler
             </Heading>
 
             <div className={cl("grid")}>
                 {requiredPlugins.length
                     ? requiredPlugins
-                    : <Paragraph>No plugins meet the search criteria.</Paragraph>
+                    : <Paragraph>Arama ölçütlerine uyan eklenti yok.</Paragraph>
                 }
             </div>
         </SettingsTab >
@@ -341,10 +345,10 @@ function PluginSettings() {
 function makeDependencyList(deps: string[]) {
     return (
         <>
-            <Paragraph>This plugin is required by:</Paragraph>
-            {deps.map((dep: string) => <Paragraph key={dep} className={cl("dep-text")}>{dep}</Paragraph>)}
+            <Paragraph>Bu eklenti şunlar için gereklidir:</Paragraph>
+            {deps.map((dep: string) => <Paragraph key={dep} className={cl("dep-text")}>{getPluginDisplayName(dep)}</Paragraph>)}
         </>
     );
 }
 
-export default wrapTab(PluginSettings, "Plugins");
+export default wrapTab(PluginSettings, "Eklentiler");

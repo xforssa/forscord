@@ -1,19 +1,19 @@
-# ShowHiddenThings
+# Gizli Şeyleri Göster
 
-Displays various hidden & moderator-only things regardless of permissions.
+İzinlerden bağımsız olarak çeşitli gizli ve yalnızca moderatörlere özel öğeleri görüntüler.
 
-## Features
+## Özellikler
 
-- Show member timeout icons in chat
+- Sohbette üye zaman aşımı simgelerini gösterir
 ![](https://github.com/Vendicated/Vencord/assets/47677887/75e1f6ba-8921-4188-9c2d-c9c3f9d07101)
 
-- Show the invites paused tooltip in the server list
+- Sunucu listesinde davetlerin duraklatıldığını belirten ipucunu gösterir
 ![](https://github.com/Vendicated/Vencord/assets/47677887/b6a923d2-ac55-40d9-b4f8-fa6fc117148b)
 
-- Show the member mod view context menu item in all servers
+- Üye moderasyon görünümü bağlam menüsü öğesini tüm sunucularda gösterir
 
 ![](https://github.com/Vendicated/Vencord/assets/47677887/3dac95dd-841c-4c15-ad87-2db7bd1e4dab)
 
-- Disable filters in Server Discovery search that hide servers that don't meet discovery criteria
+- Sunucu Keşfi aramasında, keşif ölçütlerini karşılamayan sunucuları gizleyen filtreleri devre dışı bırakır
 
-- Disable filters in Server Discovery search that hide NSFW & disallowed servers
+- Sunucu Keşfi aramasında, NSFW ve izin verilmeyen sunucuları gizleyen filtreleri devre dışı bırakır

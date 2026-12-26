@@ -1,6 +1,6 @@
-# AccountPanelServerProfile
+# Hesap Paneli Sunucu Profili
 
-Right click your account panel in the bottom left to view your profile in the current server
+Geçerli sunucudaki profilinizi görmek için sol alttaki hesap panelinize sağ tıklayın
 
 ![](https://github.com/user-attachments/assets/3228497d-488f-479c-93d2-a32ccdb08f0f)
 

@@ -52,17 +52,57 @@ export interface TranslationValue {
     text: string;
 }
 
+// Dil adları, tarayıcının (ICU) Türkçe dil adlarıyla gösterilir. Bilinmeyen bir kod için özgün ad kullanılır.
+const languageNames = (() => {
+    try {
+        return new Intl.DisplayNames(["tr"], { type: "language", fallback: "none" });
+    } catch {
+        return null;
+    }
+})();
+
+function localizeLanguageName(code: string, fallback: string) {
+    if (code.toLowerCase() === "auto") return "Dili algıla";
+
+    try {
+        return languageNames?.of(code.replace(/_/g, "-")) ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+const localizedLanguages = new WeakMap<object, Record<string, string>>();
+
+function localizeLanguages<T extends Record<string, string>>(languages: T): T {
+    let localized = localizedLanguages.get(languages);
+
+    if (!localized) {
+        localized = Object.fromEntries(
+            Object.entries(languages)
+                .map(([code, name]) => [code, localizeLanguageName(code, name)] as const)
+                .sort(([codeA, nameA], [codeB, nameB]) =>
+                    codeA.toLowerCase() === "auto" ? -1
+                        : codeB.toLowerCase() === "auto" ? 1
+                            : nameA.localeCompare(nameB, "tr")
+                )
+        );
+        localizedLanguages.set(languages, localized);
+    }
+
+    return localized as T;
+}
+
 export const getLanguages = () => {
     if (IS_WEB) {
-        return GoogleLanguages;
+        return localizeLanguages(GoogleLanguages);
     }
     switch (settings.store.service) {
         case "google":
-            return GoogleLanguages;
+            return localizeLanguages(GoogleLanguages);
         case "kagi":
-            return KagiLanguages;
+            return localizeLanguages(KagiLanguages);
         default:
-            return DeeplLanguages;
+            return localizeLanguages(DeeplLanguages);
     }
 };
 
@@ -87,7 +127,7 @@ export async function translate(kind: "received" | "sent", text: string): Promis
     } catch (e) {
         const userMessage = typeof e === "string"
             ? e
-            : "Something went wrong. If this issue persists, please check the console or ask for help in the support server.";
+            : "Bir şeyler ters gitti. Sorun devam ederse lütfen konsolu kontrol edin veya destek sunucusundan yardım isteyin.";
 
         showToast({ text: userMessage, variant: "critical" });
 
@@ -117,7 +157,7 @@ async function googleTranslate(text: string, sourceLang: string, targetLang: str
     const { sourceLanguage, translation }: GoogleData = await res.json();
 
     return {
-        sourceLanguage: GoogleLanguages[sourceLanguage] ?? sourceLanguage,
+        sourceLanguage: localizeLanguageName(sourceLanguage, GoogleLanguages[sourceLanguage] ?? sourceLanguage),
         text: translation
     };
 }
@@ -131,12 +171,12 @@ function fallbackToGoogle(text: string, sourceLang: string, targetLang: string):
 }
 
 const showDeeplApiQuotaToast = onlyOnce(
-    () => showToast({ text: "Deepl API quota exceeded. Falling back to Google Translate", variant: "critical" })
+    () => showToast({ text: "DeepL API kotası aşıldı. Google Çeviri'ye geri dönülüyor", variant: "critical" })
 );
 
 async function deeplTranslate(text: string, sourceLang: string, targetLang: string): Promise<TranslationValue> {
     if (!settings.store.deeplApiKey) {
-        showToast({ text: "DeepL API key is not set. Resetting to Google", variant: "critical" });
+        showToast({ text: "DeepL API anahtarı ayarlanmamış. Google'a sıfırlanıyor", variant: "critical" });
 
         settings.store.service = "google";
         resetLanguageDefaults();
@@ -159,9 +199,9 @@ async function deeplTranslate(text: string, sourceLang: string, targetLang: stri
         case 200:
             break;
         case -1:
-            throw "Failed to connect to DeepL API: " + data;
+            throw "DeepL API'ye bağlanılamadı: " + data;
         case 403:
-            throw "Invalid DeepL API key or version";
+            throw "Geçersiz DeepL API anahtarı veya sürümü";
         case 456:
             showDeeplApiQuotaToast();
             return fallbackToGoogle(text, sourceLang, targetLang);
@@ -173,7 +213,7 @@ async function deeplTranslate(text: string, sourceLang: string, targetLang: stri
     const src = translations[0].detected_source_language;
 
     return {
-        sourceLanguage: DeeplLanguages[src] ?? src,
+        sourceLanguage: localizeLanguageName(src, DeeplLanguages[src] ?? src),
         text: translations[0].text
     };
 }
@@ -187,7 +227,7 @@ async function kagiTranslate(text: string, sourceLang: string, targetLang: strin
         case 200:
             break;
         case 401:
-            throw "Invalid or expired Kagi session token";
+            throw "Geçersiz veya süresi dolmuş Kagi oturum belirteci";
         default:
             throw new Error(`Failed to translate "${text}" (${sourceLang} -> ${targetLang})\n${status} ${data}`);
     }

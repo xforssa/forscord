@@ -103,7 +103,7 @@ function VoiceChannelTooltip({ channel, isLocked }: VoiceChannelTooltipProps) {
 
     const isHidden = channel.guild_id != null && !PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel);
 
-    let heading = "In Voice Chat";
+    let heading = "Sesli Sohbette";
     if (isHidden) {
         const typeName = channel.isGuildStageVoice() ? "stage" : "voice";
         heading = `In a hidden ${typeName} channel`;
@@ -170,7 +170,7 @@ export const VoiceChannelIndicator = ErrorBoundary.wrap(({ userId, isProfile, is
 
         if (e.detail > 1) {
             if (!isDM && !PermissionStore.can(PermissionsBits.CONNECT, channel)) {
-                showToast({ text: "You cannot join the user's Voice Channel", variant: "critical" });
+                showToast({ text: "Kullanıcının sesli kanalına katılamazsınız", variant: "critical" });
                 return;
             }
 

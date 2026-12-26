@@ -11,7 +11,8 @@ import definePlugin, { OptionType } from "@utils/types";
 const settings = definePluginSettings({
     notificationVolume: {
         type: OptionType.SLIDER,
-        description: "Notification volume",
+        displayName: "Bildirim Ses Düzeyi",
+        description: "Bildirim ses düzeyi",
         markers: [0, 25, 50, 75, 100],
         default: 100,
         stickToMarkers: false
@@ -20,7 +21,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "NotificationVolume",
-    description: "Save your ears and set a separate volume for notifications and in-app sounds",
+    description: "Kulaklarınızı koruyun ve bildirimler ile uygulama içi sesler için ayrı bir ses düzeyi ayarlayın",
     tags: ["Notifications", "Voice"],
     authors: [Devs.philipbry],
     settings,

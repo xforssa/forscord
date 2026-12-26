@@ -64,7 +64,7 @@ async function listThemes(): Promise<UserThemeHeader[]> {
 function getThemeData(fileName: string) {
     fileName = fileName.replace(/\?v=\d+$/, "");
     const safePath = ensureSafePath(THEMES_DIR, fileName);
-    if (!safePath) return Promise.reject(`Unsafe path ${fileName}`);
+    if (!safePath) return Promise.reject(`Güvenli olmayan yol ${fileName}`);
     return readFile(safePath, "utf-8");
 }
 
@@ -74,13 +74,13 @@ ipcMain.handle(IpcEvents.OPEN_EXTERNAL, (_, url) => {
     try {
         var { protocol } = new URL(url);
     } catch {
-        throw "Malformed URL";
+        throw "Hatalı biçimlendirilmiş URL";
     }
     if (!ALLOWED_PROTOCOLS.includes(protocol))
-        throw "Disallowed protocol.";
+        throw "İzin verilmeyen protokol.";
 
     shell.openExternal(url)
-        .catch(err => console.error("[Vencord] Failed to open external link", url, err));
+        .catch(err => console.error("[forscord] Failed to open external link", url, err));
 });
 
 
@@ -146,7 +146,7 @@ ipcMain.on(IpcEvents.GET_MONACO_THEME, e => {
 });
 
 ipcMain.handle(IpcEvents.OPEN_MONACO_EDITOR, async () => {
-    const title = "Vencord QuickCSS Editor";
+    const title = "forscord QuickCSS Düzenleyici";
     const existingWindow = BrowserWindow.getAllWindows().find(w => w.title === title);
     if (existingWindow && !existingWindow.isDestroyed()) {
         existingWindow.focus();

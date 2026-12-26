@@ -92,7 +92,7 @@ function DearrowButton({ component }: { component: Component<Props>; }) {
     if (!embed?.dearrow) return null;
 
     return (
-        <Tooltip text={embed.dearrow.enabled ? "This embed has been dearrowed, click to restore" : "Click to dearrow"}>
+        <Tooltip text={embed.dearrow.enabled ? "Bu gömme Dearrow ile düzenlendi, geri yüklemek için tıklayın" : "Dearrow uygulamak için tıklayın"}>
             {({ onMouseEnter, onMouseLeave }) => (
                 <button
                     onMouseEnter={onMouseEnter}
@@ -119,7 +119,7 @@ function DearrowButton({ component }: { component: Component<Props>; }) {
                         width="24px"
                         height="24px"
                         viewBox="0 0 36 36"
-                        aria-label="Toggle Dearrow"
+                        aria-label="Dearrow'u aç/kapat"
                         className="vc-dearrow-icon"
                     >
                         <path
@@ -144,24 +144,27 @@ function DearrowButton({ component }: { component: Component<Props>; }) {
 
 const settings = definePluginSettings({
     hideButton: {
-        description: "Hides the Dearrow button from YouTube embeds",
+        description: "YouTube gömmelerinden Dearrow düğmesini gizler",
         type: OptionType.BOOLEAN,
+        displayName: "Düğmeyi Gizle",
         default: false,
         restartNeeded: true
     },
     replaceElements: {
-        description: "Choose which elements of the embed will be replaced",
+        description: "Gömmenin hangi öğelerinin değiştirileceğini seçin",
         type: OptionType.SELECT,
+        displayName: "Değiştirilecek Öğeler",
         restartNeeded: true,
         options: [
-            { label: "Everything (Titles & Thumbnails)", value: ReplaceElements.ReplaceAllElements, default: true },
-            { label: "Titles", value: ReplaceElements.ReplaceTitlesOnly },
-            { label: "Thumbnails", value: ReplaceElements.ReplaceThumbnailsOnly },
+            { label: "Her şey (Başlıklar ve Küçük Resimler)", value: ReplaceElements.ReplaceAllElements, default: true },
+            { label: "Başlıklar", value: ReplaceElements.ReplaceTitlesOnly },
+            { label: "Küçük Resimler", value: ReplaceElements.ReplaceThumbnailsOnly },
         ],
     },
     dearrowByDefault: {
-        description: "Dearrow videos automatically",
+        description: "Videolara Dearrow'u otomatik uygula",
         type: OptionType.BOOLEAN,
+        displayName: "Varsayılan Olarak Dearrow",
         default: true,
         restartNeeded: false
     }
@@ -169,7 +172,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "Dearrow",
-    description: "Makes YouTube embed titles and thumbnails less sensationalist, powered by Dearrow",
+    description: "YouTube gömmelerinin başlıklarını ve küçük resimlerini Dearrow desteğiyle daha az abartılı hâle getirir",
     tags: ["Media", "Utility"],
     authors: [Devs.Ven],
     settings,

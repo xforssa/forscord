@@ -43,12 +43,14 @@ const { ModalStack, DraftManager } = proxyLazyWebpack(() => {
 const settings = definePluginSettings({
     attemptToPreventCrashes: {
         type: OptionType.BOOLEAN,
-        description: "Whether to attempt to prevent Discord crashes.",
+        displayName: "Çökmeleri Önlemeyi Dene",
+        description: "Discord çökmelerinin önlenmeye çalışılıp çalışılmayacağı.",
         default: true
     },
     attemptToNavigateToHome: {
         type: OptionType.BOOLEAN,
-        description: "Whether to attempt to navigate to the home when preventing Discord crashes.",
+        displayName: "Ana Sayfaya Gitmeyi Dene",
+        description: "Discord çökmeleri önlenirken ana sayfaya gitmeye çalışılıp çalışılmayacağı.",
         default: false
     }
 });
@@ -59,7 +61,7 @@ let shouldAttemptRecover = true;
 
 export default definePlugin({
     name: "CrashHandler",
-    description: "Utility plugin for handling and possibly recovering from crashes without a restart",
+    description: "Çökmeleri yönetmek ve mümkünse yeniden başlatmadan kurtarmak için yardımcı eklenti",
     authors: [Devs.Nuckyz],
     tags: ["Utility", "Developers"],
     enabledByDefault: true,
@@ -99,8 +101,8 @@ export default definePlugin({
                     try {
                         showNotification({
                             color: "#eed202",
-                            title: "Discord has crashed!",
-                            body: "Awn :( Discord has crashed two times rapidly, not attempting to recover.",
+                            title: "Discord çöktü!",
+                            body: "Eyvah :( Discord art arda iki kez çöktü, kurtarma denenmiyor.",
                             noPersist: true
                         });
                     } catch { }
@@ -116,7 +118,7 @@ export default definePlugin({
             try {
                 if (!hasCrashedOnce) {
                     hasCrashedOnce = true;
-                    maybePromptToUpdate("Uh oh, Discord has just crashed... but good news, there is a Vencord update available that might fix this issue! Would you like to update now?", true);
+                    maybePromptToUpdate("Eyvah, Discord az önce çöktü... ama iyi haber: bu sorunu çözebilecek bir forscord güncellemesi mevcut! Şimdi güncellemek ister misiniz?", true);
                 }
             } catch { }
 
@@ -134,8 +136,8 @@ export default definePlugin({
         try {
             showNotification({
                 color: "#eed202",
-                title: "Discord has crashed!",
-                body: "Attempting to recover...",
+                title: "Discord çöktü!",
+                body: "Kurtarma deneniyor...",
                 noPersist: true
             });
         } catch { }

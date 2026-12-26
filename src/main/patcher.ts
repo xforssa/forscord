@@ -24,7 +24,7 @@ import { RendererSettings } from "./settings";
 import { patchTrayMenu } from "./trayMenu";
 import { IS_VANILLA } from "./utils/constants";
 
-console.log("[Vencord] Starting up...");
+console.log("[forscord] Starting up...");
 
 // Our injector file at app/index.js
 const injectorPath = require.main!.filename;
@@ -58,7 +58,7 @@ if (!IS_VANILLA) {
                 const { submenu } = template[0];
                 if (Array.isArray(submenu)) {
                     submenu.push({
-                        label: "Quit (Hidden)",
+                        label: "Çık (Gizli)",
                         visible: false,
                         acceleratorWorksWhenHidden: true,
                         accelerator: "Control+Q",
@@ -134,14 +134,14 @@ if (!IS_VANILLA) {
         s.set("DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING", true);
     });
 
-    process.env.DATA_DIR = join(app.getPath("userData"), "..", "Vencord");
+    process.env.DATA_DIR = join(app.getPath("userData"), "..", "forscord");
 
     if (settings.disableBackgroundOptimization !== false) {
         app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
     }
 } else {
-    console.log("[Vencord] Running in vanilla mode. Not loading Vencord");
+    console.log("[forscord] Running in vanilla mode. Not loading forscord");
 }
 
-console.log("[Vencord] Loading original Discord app.asar");
+console.log("[forscord] Loading original Discord app.asar");
 require(require.main!.filename);

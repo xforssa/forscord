@@ -1,3 +1,3 @@
-# NotificationVolume
+# Bildirim Ses Düzeyi
 
-Set a separate volume for notifications and in-app sounds (e.g. messages, call sound, mute/unmute) helping your ears stay healthy for many years to come.
+Bildirimler ve uygulama içi sesler (örn. mesajlar, arama sesi, sessize alma/sesi açma) için ayrı bir ses düzeyi ayarlayın; kulaklarınızın uzun yıllar sağlıklı kalmasına yardımcı olun.

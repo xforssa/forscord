@@ -52,7 +52,7 @@ function ContributorModal({ user, modalProps }: { user: User; modalProps: Render
             .sort((a, b) => Number(a.required ?? false) - Number(b.required ?? false));
     }, [user.id, user.username]);
 
-    const ContributedHyperLink = <Link href="https://vencord.dev/source">contributed</Link>;
+    const ContributedHyperLink = <Link href="https://vencord.dev/source">katkıda bulundu</Link>;
 
     return (
         <Modal
@@ -86,12 +86,12 @@ function ContributorModal({ user, modalProps }: { user: User; modalProps: Render
                 plugins.length
                     ? (
                         <Paragraph>
-                            This person has {ContributedHyperLink} to {pluralise(plugins.length, "plugin")}!
+                            Bu kişi {pluralise(plugins.length, "eklentiye", "eklentiye")} {ContributedHyperLink}!
                         </Paragraph>
                     )
                     : (
                         <Paragraph>
-                            This person has not made any plugins. They likely {ContributedHyperLink} to Vencord in other ways!
+                            Bu kişi hiç eklenti yapmamış. Büyük olasılıkla orijinal Vencord projesine başka yollarla {ContributedHyperLink}!
                         </Paragraph>
                     )
             }
@@ -103,7 +103,7 @@ function ContributorModal({ user, modalProps }: { user: User; modalProps: Render
                             key={p.name}
                             plugin={p}
                             disabled={p.required ?? false}
-                            onRestartNeeded={() => showToast({ text: "Restart to apply changes!" })}
+                            onRestartNeeded={() => showToast({ text: "Değişiklikleri uygulamak için yeniden başlatın!" })}
                         />
                     )}
                 </div>

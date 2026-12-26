@@ -41,17 +41,26 @@ export const wordsToTitle = (words: string[]) =>
 const units = ["years", "months", "weeks", "days", "hours", "minutes", "seconds"] as const;
 type Units = typeof units[number];
 
-function getUnitStr(unit: Units, isOne: boolean, short: boolean) {
-    if (short === false) return isOne ? unit.slice(0, -1) : unit;
+// Türkçede sayıdan sonra birim çoğul almaz ("2 saat", "1 saat"), bu yüzden tek/çoğul ayrımı yoktur
+const unitNames: Record<Units, { long: string; short: string; }> = {
+    years: { long: "yıl", short: "y" },
+    months: { long: "ay", short: "ay" },
+    weeks: { long: "hafta", short: "h" },
+    days: { long: "gün", short: "g" },
+    hours: { long: "saat", short: "sa" },
+    minutes: { long: "dakika", short: "dk" },
+    seconds: { long: "saniye", short: "sn" }
+};
 
-    return unit[0];
+function getUnitStr(unit: Units, short: boolean) {
+    return short ? unitNames[unit].short : unitNames[unit].long;
 }
 
 /**
- * Forms time into a human readable string link "1 day, 2 hours, 3 minutes and 4 seconds"
+ * Forms time into a human readable string link "1 gün, 2 saat, 3 dakika ve 4 saniye"
  * @param time The time on the specified unit
  * @param unit The unit the time is on
- * @param short Whether to use short units like "d" instead of "days"
+ * @param short Whether to use short units like "g" instead of "gün"
  */
 export function formatDurationVerbose(time: number, unit: Units, short: boolean = false) {
     const { moment } = require("@webpack/common") as typeof import("@webpack/common");
@@ -85,14 +94,14 @@ export function formatDurationVerbose(time: number, unit: Units, short: boolean 
     while (unitsAmounts.length) {
         const { amount, unit } = unitsAmounts.shift()!;
 
-        if (res.length) res += unitsAmounts.length ? ", " : " and ";
+        if (res.length) res += unitsAmounts.length ? ", " : " ve ";
 
         if (amount > 0 || res.length) {
-            res += `${amount} ${getUnitStr(unit, amount === 1, short)}`;
+            res += `${amount} ${getUnitStr(unit, short)}`;
         }
     }
 
-    return res.length ? res : `0 ${getUnitStr(unit, false, short)}`;
+    return res.length ? res : `0 ${getUnitStr(unit, short)}`;
 }
 
 export function formatDuration(ms: number, human = false) {
@@ -113,12 +122,12 @@ export function formatDuration(ms: number, human = false) {
     const showMinutes = showHours || minutes !== 0 || !human;
 
     const duration = [
-        showHours && `${pad(hours)}${unit("h")}`,
-        showMinutes && `${pad(minutes)}${unit("m")}`,
-        `${pad(seconds)}${unit("s")}`
+        showHours && `${pad(hours)}${unit("sa")}`,
+        showMinutes && `${pad(minutes)}${unit("dk")}`,
+        `${pad(seconds)}${unit("sn")}`
     ].filter(isTruthy).join(human ? " " : ":");
 
-    const prefix = showDays ? `${days}d ` : "";
+    const prefix = showDays ? `${days}g ` : "";
     return prefix + duration;
 }
 
@@ -147,7 +156,7 @@ export function humanFriendlyJoin(elements: any[], mapper: (e: any) => string = 
         if (length - i > 2)
             s += ", ";
         else if (length - i > 1)
-            s += " and ";
+            s += " ve ";
     }
 
     return s;

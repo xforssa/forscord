@@ -73,10 +73,10 @@ function clean(str: string) {
 
 function formatText(str: string, user: string, channel: string, displayName: string, nickname: string) {
     return str
-        .replaceAll("{{USER}}", clean(user) || (user ? "Someone" : ""))
-        .replaceAll("{{CHANNEL}}", clean(channel) || "channel")
-        .replaceAll("{{DISPLAY_NAME}}", clean(displayName) || (displayName ? "Someone" : ""))
-        .replaceAll("{{NICKNAME}}", clean(nickname) || (nickname ? "Someone" : ""));
+        .replaceAll("{{USER}}", clean(user) || (user ? "Birisi" : ""))
+        .replaceAll("{{CHANNEL}}", clean(channel) || "kanal")
+        .replaceAll("{{DISPLAY_NAME}}", clean(displayName) || (displayName ? "Birisi" : ""))
+        .replaceAll("{{NICKNAME}}", clean(nickname) || (nickname ? "Birisi" : ""));
 }
 
 /*
@@ -159,7 +159,7 @@ function playSample(type: string) {
 
 export default definePlugin({
     name: "VcNarrator",
-    description: "Announces when users join, leave, or move voice channels via narrator",
+    description: "Kullanıcılar sesli kanallara katıldığında, ayrıldığında veya taşındığında anlatıcıyla duyurur",
     tags: ["Voice", "Accessibility"],
     authors: [Devs.Ven],
     reporterTestable: ReporterTestable.None,
@@ -240,27 +240,27 @@ export default definePlugin({
 
         let errorComponent: ReactElement<any> | null = null;
         if (!hasVoices) {
-            let error = "No narrator voices found. ";
+            let error = "Anlatıcı sesi bulunamadı. ";
             error += IS_LINUX
                 ? "Install speech-dispatcher or espeak and run Discord with the --enable-speech-dispatcher flag"
                 : "Try installing some in the Narrator settings of your Operating System";
             errorComponent = <ErrorCard>{error}</ErrorCard>;
         } else if (!hasEnglishVoices) {
-            errorComponent = <ErrorCard>You don't have any English voices installed, so the narrator might sound weird</ErrorCard>;
+            errorComponent = <ErrorCard>Yüklü İngilizce sesiniz yok, bu yüzden anlatıcı garip duyulabilir</ErrorCard>;
         }
 
         return (
             <section>
                 <Paragraph>
-                    You can customise the spoken messages below. You can disable specific messages by setting them to nothing
+                    Seslendirilen mesajları aşağıdan özelleştirebilirsiniz. Belirli mesajları boş bırakarak devre dışı bırakabilirsiniz
                 </Paragraph>
                 <Paragraph>
-                    The special placeholders <code>{"{{USER}}"}</code>, <code>{"{{DISPLAY_NAME}}"}</code>, <code>{"{{NICKNAME}}"}</code> and <code>{"{{CHANNEL}}"}</code>{" "}
-                    will be replaced with the user's name (nothing if it's yourself), the user's display name, the user's nickname on current server and the channel's name respectively
+                    Özel yer tutucular <code>{"{{USER}}"}</code>, <code>{"{{DISPLAY_NAME}}"}</code>, <code>{"{{NICKNAME}}"}</code> ve <code>{"{{CHANNEL}}"}</code>{" "}
+                    sırasıyla kullanıcının adı (kendiniz ise boş), kullanıcının görünen adı, kullanıcının geçerli sunucudaki takma adı ve kanalın adıyla değiştirilecektir
                 </Paragraph>
                 {hasEnglishVoices && (
                     <>
-                        <Heading className={classes(Margins.top20, Margins.bottom8)}>Play Example Sounds</Heading>
+                        <Heading className={classes(Margins.top20, Margins.bottom8)}>Örnek Sesleri Çal</Heading>
                         <div
                             style={{
                                 display: "grid",

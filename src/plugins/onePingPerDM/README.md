@@ -1,7 +1,8 @@
-# OnePingPerDM
-If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit
+# DM Başına Tek Bildirim
 
-## Purpose
-- Prevents ping audio spam in DMs
-- Be able to distinguish more than one ping as multiple users
-- Be less annoyed while gaming
+Bir kullanıcı DM'lerde okunmamış mesajları birden çok kez gönderirse yalnızca tek bir sesli bildirim alırsınız. Sınırı sıfırlamak için mesajları okuyun
+
+## Amaç
+- DM'lerde bildirim sesi istilasını önler
+- Birden fazla bildirimi birden fazla kullanıcı olarak ayırt edebilmenizi sağlar
+- Oyun oynarken daha az rahatsız olmanızı sağlar

@@ -22,14 +22,16 @@ import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     noSpotifyAutoPause: {
-        description: "Disable Spotify auto-pause",
+        description: "Spotify otomatik duraklatmasını devre dışı bırak",
         type: OptionType.BOOLEAN,
+        displayName: "Otomatik Duraklatmayı Kapat",
         default: true,
         restartNeeded: true
     },
     keepSpotifyActivityOnIdle: {
-        description: "Keep Spotify activity playing when idling",
+        description: "Boştayken Spotify etkinliğinin oynatılmaya devam etmesini sağla",
         type: OptionType.BOOLEAN,
+        displayName: "Boştayken Etkinliği Koru",
         default: false,
         restartNeeded: true
     }
@@ -37,7 +39,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "SpotifyCrack",
-    description: "Free listen along, no auto-pausing in voice chat, and allows activity to continue playing when idling",
+    description: "Ücretsiz birlikte dinleme, sesli sohbette otomatik duraklatma yok ve boştayken etkinliğin oynatılmaya devam etmesine izin verir",
     tags: ["Media", "Utility", "Activity"],
     authors: [Devs.Cyn, Devs.Nuckyz],
     settings,

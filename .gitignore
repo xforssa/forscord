@@ -25,3 +25,7 @@ ExtensionCache/
 /settings
 
 .env
+installer/obj
+installer/bin
+installer/payload
+installer/out

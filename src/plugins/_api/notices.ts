@@ -23,7 +23,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "NoticesAPI",
-    description: "Fixes notices being automatically dismissed",
+    description: "Duyuruların otomatik olarak kapatılmasını düzeltir",
     authors: [Devs.Ven],
     required: true,
     patches: [

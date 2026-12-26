@@ -28,14 +28,16 @@ let style: HTMLStyleElement;
 const settings = definePluginSettings({
     blurAmount: {
         type: OptionType.NUMBER,
-        description: "Blur Amount (in pixels)",
+        displayName: "Bulanıklık Miktarı",
+        description: "Bulanıklık Miktarı (piksel)",
         default: 10,
         min: 0,
         onChange: setCss
     },
     ignoredChannels: {
         type: OptionType.STRING,
-        description: "List of channel IDs to not blur attachments in, separated by a space or comma",
+        displayName: "Yok Sayılan Kanallar",
+        description: "Eklerin bulanıklaştırılmayacağı kanal kimliklerinin, boşluk veya virgülle ayrılmış listesi",
         default: "",
         multiline: true,
     }
@@ -57,7 +59,7 @@ function setCss() {
 
 export default definePlugin({
     name: "BlurNSFW",
-    description: "Blur attachments in NSFW channels until hovered",
+    description: "NSFW kanallarındaki ekleri üzerine gelinene kadar bulanıklaştır",
     tags: ["Privacy", "Appearance"],
     authors: [Devs.Ven],
     settings,

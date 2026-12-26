@@ -1,62 +1,62 @@
-name: Bug/Crash Report
-description: Create a bug or crash report for Vencord.
+name: Hata / Çökme Bildirimi
+description: forscord için bir hata veya çökme bildirimi oluşturun.
 labels: [bug]
-title: "[Bug] <title>"
+title: "[Hata] <başlık>"
 
 body:
     - type: markdown
       attributes:
           value: |
-              GitHub Issues are for development, not support!
+              Bu forscord'a ait bir hata bildirimidir. Lütfen hatayı **Vencord ekibine değil**, burada bildirin.
 
-              Some plugins may sometimes break, but we have automatic tracking for that. So please **do not report broken plugins**, it is useless.
-              However, if a plugin works fine, but has a bug in its functionality, then you can report that here.
-
-              If you are experiencing any of the following issues, go to our [Discord server](https://discord.gg/D9uwnFnqmd) for support:
-              - Vencord doesn't work or crashes
-              - A plugin worked before but doesn't anymore
-              - You are having issues installing Vencord
-              - You want to ask a question about Vencord or one of its plugins
+              Yalnızca forscord'un kendisinde (arayüz, kurulum sihirbazı, çeviriler, derleme) olan hataları bildirin.
+              Aşağıdaki bilgileri eksiksiz doldurun. Kişisel bilgilerinizi (kullanıcı adı, belirteç, e-posta, dosya yolu) paylaşmayın.
 
     - type: textarea
       id: bug-description
       attributes:
-          label: What happens when the bug or crash occurs?
-          description: Where does this bug or crash occur, when does it occur, etc.
-          placeholder: The bug/crash happens sometimes when I do ..., causing this to not work/the app to crash. I think it happens because of ...
+          label: Hata veya çökme olduğunda ne oluyor?
+          description: Hata nerede ve ne zaman oluşuyor?
+          placeholder: Şunu yaptığımda ... bozuluyor / uygulama çöküyor.
       validations:
           required: true
 
     - type: textarea
       id: expected-behaviour
       attributes:
-          label: What is the expected behaviour?
-          description: Simply detail what the expected behaviour is.
-          placeholder: I expect Vencord/Discord to open the ... page instead of ..., it prevents me from doing ...
+          label: Beklenen davranış nedir?
+          description: Olması gereken davranışı kısaca anlatın.
       validations:
           required: true
 
     - type: textarea
       id: steps-to-take
       attributes:
-          label: How do you recreate this bug or crash?
-          description: Give us a list of steps in order to recreate the bug or crash.
+          label: Hatayı nasıl yeniden oluşturabiliriz?
+          description: Hatayı veya çökmeyi yeniden oluşturmak için adımları sırayla yazın.
           placeholder: |
-              1. Do ...
-              2. Then ...
-              3. Do this ..., ... and then ...
-              4. Observe "the bug" or "the crash"
+              1. ...
+              2. Sonra ...
+              3. ... gözlemleyin
       validations:
           required: true
+
+    - type: input
+      id: version
+      attributes:
+          label: forscord sürümü ve işletim sistemi
+          placeholder: "Örn. 1.15.23, Windows 11"
+      validations:
+          required: false
 
     - type: textarea
       id: crash-log
       attributes:
-          label: Errors
-          description: Open the Developer Console with `Ctrl+Shift+i` / `Cmd+Option+i`. Then look for any red errors (Ignore network errors like Failed to load resource) and paste them between the "```".
+          label: Hata iletileri
+          description: Geliştirici Konsolu'nu `Ctrl+Shift+I` ile açın, kırmızı hataları bulun (ağ hatalarını yok sayın) ve aşağıdaki "```" işaretlerinin arasına yapıştırın.
           value: |
               ```
-              Replace this text with your crash-log.
+              Bu metni hata günlüğünüzle değiştirin.
               ```
       validations:
           required: false
@@ -64,13 +64,12 @@ body:
     - type: checkboxes
       id: agreement-check
       attributes:
-          label: Request Agreement
-          description: We only accept reports for bugs that happen on Discord Stable. Canary and PTB are Development branches and may be unstable
+          label: Onay
           options:
-              - label: I've searched existing issues and this hasn't been reported before
-              - label: I am using Discord Stable or tried on Stable and this bug happens there as well
-              - label: I installed Vencord via an official method (download from vencord.dev or from source), not via something like AUR or Nix packages
-              - label: This is not a support request (as defined above)
-              - label: I understand that if any of the above conditions are not met, this issue will be deleted and I will be banned from creating future issues without further warning
+              - label: Mevcut sorunları aradım ve bu hata daha önce bildirilmemiş
                 required: true
-              - label: I am willing to submit a fix for this myself
+              - label: Bu bir destek talebi değil, forscord'daki bir hata
+                required: true
+              - label: forscord'u resmî kurulum sihirbazıyla veya bu depodaki kaynak koddan derleyerek kurdum
+                required: true
+              - label: Bunu kendim düzeltmeye gönüllüyüm

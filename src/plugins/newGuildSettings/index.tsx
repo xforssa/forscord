@@ -39,43 +39,50 @@ const isOptInEnabledForGuild = findByCodeLazy(".COMMUNITY)||", ".isOptInEnabled(
 
 const settings = definePluginSettings({
     guild: {
-        description: "Mute Guild automatically",
+        description: "Sunucuyu otomatik olarak sessize al",
         type: OptionType.BOOLEAN,
+        displayName: "Sunucuyu Sessize Al",
         default: true
     },
     messages: {
-        description: "Server Notification Settings",
+        description: "Sunucu Bildirim Ayarları",
         type: OptionType.SELECT,
+        displayName: "Mesaj Bildirimleri",
         options: [
-            { label: "All messages", value: 0 },
-            { label: "Only @mentions", value: 1 },
-            { label: "Nothing", value: 2 },
-            { label: "Server default", value: 3, default: true }
+            { label: "Tüm mesajlar", value: 0 },
+            { label: "Yalnızca @bahsetmeler", value: 1 },
+            { label: "Hiçbiri", value: 2 },
+            { label: "Sunucu varsayılanı", value: 3, default: true }
         ],
     },
     everyone: {
-        description: "Suppress @everyone and @here",
+        description: "@everyone ve @here'ı bastır",
         type: OptionType.BOOLEAN,
+        displayName: "@everyone ve @here'ı Bastır",
         default: true
     },
     role: {
-        description: "Suppress All Role @mentions",
+        description: "Tüm rol @bahsetmelerini bastır",
         type: OptionType.BOOLEAN,
+        displayName: "Rol Bahsetmelerini Bastır",
         default: true
     },
     highlights: {
-        description: "Suppress Highlights automatically",
+        description: "Öne çıkanları otomatik olarak bastır",
         type: OptionType.BOOLEAN,
+        displayName: "Öne Çıkanları Bastır",
         default: true
     },
     events: {
-        description: "Mute New Events automatically",
+        description: "Yeni etkinlikleri otomatik olarak sessize al",
         type: OptionType.BOOLEAN,
+        displayName: "Etkinlikleri Sessize Al",
         default: true
     },
     showAllChannels: {
-        description: "Show all channels automatically",
+        description: "Tüm kanalları otomatik olarak göster",
         type: OptionType.BOOLEAN,
+        displayName: "Tüm Kanalları Göster",
         default: true
     }
 });
@@ -86,7 +93,7 @@ const makeContextMenuPatch: (shouldAddIcon: boolean) => NavContextMenuPatchCallb
     const group = findGroupChildrenByChildId("privacy", children);
     group?.push(
         <Menu.MenuItem
-            label="Apply NewGuildSettings"
+            label="Yeni Sunucu Ayarlarını Uygula"
             id="vc-newguildsettings-apply"
             icon={shouldAddIcon ? CogWheel : void 0}
             leadingAccessory={shouldAddIcon ? { type: "icon", icon: CogWheel } : void 0}
@@ -118,7 +125,7 @@ function applyDefaultSettings(guildId: string | null) {
 
 export default definePlugin({
     name: "NewGuildSettings",
-    description: "Automatically mute new servers and change various other settings upon joining",
+    description: "Yeni sunuculara katılınca onları otomatik olarak sessize alır ve çeşitli diğer ayarları değiştirir",
     tags: ["Servers", "Customisation"],
     searchTerms: ["MuteNewGuild", "mute", "server"],
     authors: [Devs.Glitch, Devs.Nuckyz, Devs.carince, Devs.Mopi, Devs.GabiRP],

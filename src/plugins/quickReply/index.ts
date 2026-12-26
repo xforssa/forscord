@@ -38,20 +38,22 @@ const enum MentionOptions {
 const settings = definePluginSettings({
     shouldMention: {
         type: OptionType.SELECT,
-        description: "Ping reply by default",
+        displayName: "Varsayılan Olarak Etiketle",
+        description: "Yanıtlarda varsayılan olarak etiketle",
         options: [
             {
-                label: "Follow NoReplyMention plugin (if enabled)",
+                label: "Yanıt Bahsetmesi Yok eklentisini izle (etkinse)",
                 value: MentionOptions.NO_REPLY_MENTION_PLUGIN,
                 default: true
             },
-            { label: "Enabled", value: MentionOptions.ENABLED },
-            { label: "Disabled", value: MentionOptions.DISABLED },
+            { label: "Etkin", value: MentionOptions.ENABLED },
+            { label: "Devre dışı", value: MentionOptions.DISABLED },
         ]
     },
     ignoreBlockedAndIgnored: {
         type: OptionType.BOOLEAN,
-        description: "Ignore messages by blocked/ignored users when navigating",
+        displayName: "Engellenenleri ve Yok Sayılanları Atla",
+        description: "Gezinirken engellenen/yok sayılan kullanıcıların mesajlarını yok say",
         default: true
     }
 });
@@ -59,7 +61,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "QuickReply",
     authors: [Devs.fawn, Devs.Ven, Devs.pylix],
-    description: "Reply to (ctrl + up/down) and edit (ctrl + shift + up/down) messages via keybinds",
+    description: "Mesajları kısayol tuşlarıyla yanıtlayın (Ctrl + yukarı/aşağı) ve düzenleyin (Ctrl + Shift + yukarı/aşağı)",
     tags: ["Chat", "Shortcuts"],
     settings,
 

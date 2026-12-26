@@ -1,0 +1,375 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-only
+  forscord Kurulum Sihirbazı
+  Copyright (c) 2026 forscord contributors
+  Vencord Installer'ın (Copyright (c) 2023 Vendicated and Vencord contributors, GPL-3.0) çalışma yönteminden
+  esinlenilmiştir. Ayrıntılar için NOTICE.txt dosyasına bakın.
+-->
+<Window x:Class="forscord.Setup.Ui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="forscord Kurulum Sihirbazı"
+        Icon="pack://application:,,,/Assets/forscord.ico"
+        Width="940" Height="650"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI Variable Text, Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="Grayscale">
+
+    <Window.Resources>
+        <!-- Discord sürümü kartı -->
+        <Style x:Key="CardCheck" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="card" CornerRadius="14" Background="{StaticResource Surface}" BorderBrush="{StaticResource Border}"
+                                BorderThickness="1.5" Padding="18,14" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="box" Width="24" Height="24" CornerRadius="8" BorderThickness="1.5"
+                                        BorderBrush="{StaticResource Border}" Background="#150F1B" VerticalAlignment="Center">
+                                    <Path x:Name="tick" Data="M6,12.5 L10.5,17 L18,8" Stroke="#1A0F20" StrokeThickness="2.4"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="16,0,10,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Small}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Border Grid.Column="2" CornerRadius="8" Background="#2D2139" Padding="11,5" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="12.5" FontWeight="SemiBold" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="card" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                <Setter TargetName="card" Property="Background" Value="#2A1D35" />
+                                <Setter TargetName="box" Property="Background" Value="{StaticResource AccentGradient}" />
+                                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                <Setter TargetName="tick" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="card" Property="Background" Value="{StaticResource SurfaceHover}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PageGrid" TargetType="Grid">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Setter Property="RenderTransform">
+                <Setter.Value><TranslateTransform X="0" /></Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="Shell" Margin="22">
+        <Border x:Name="Frame" CornerRadius="18" Background="{StaticResource BgDeep}" BorderBrush="{StaticResource Border}" BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="32" ShadowDepth="5" Direction="270" Opacity="0.65" Color="Black" />
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="270" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Sol panel -->
+                <Border Grid.Column="0" CornerRadius="17,0,0,17">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0.85,1">
+                            <GradientStop Color="#33203F" Offset="0" />
+                            <GradientStop Color="#1B1222" Offset="0.5" />
+                            <GradientStop Color="#130E18" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid Margin="30,44,26,28">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0">
+                            <Grid Width="92" Height="92" HorizontalAlignment="Left">
+                                <Image x:Name="SideLogo" Source="pack://application:,,,/Assets/logo.png" Width="92" Height="92"
+                                       RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Image.Effect>
+                                        <DropShadowEffect x:Name="LogoGlow" Color="#C778DA" BlurRadius="30" ShadowDepth="0" Opacity="0.35" />
+                                    </Image.Effect>
+                                </Image>
+                            </Grid>
+                            <TextBlock Text="forscord" FontSize="30" FontWeight="SemiBold" Margin="0,22,0,0" />
+                            <TextBlock Text="Kurulum Sihirbazı" Foreground="{StaticResource TextDim}" FontSize="14" Margin="0,2,0,0" />
+                        </StackPanel>
+                        <StackPanel x:Name="StepsPanel" Grid.Row="1" Margin="0,38,0,0" VerticalAlignment="Top" />
+                        <StackPanel Grid.Row="2">
+                            <TextBlock x:Name="SideVersion" Text="" Style="{StaticResource Small}" />
+                            <TextBlock Text="Vencord tabanlıdır · GPL-3.0" Style="{StaticResource Small}" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Sağ taraf -->
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="84" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Başlık çubuğu -->
+                    <Grid x:Name="TitleBar" Grid.Row="0" Background="Transparent">
+                        <TextBlock Text="forscord Kurulum Sihirbazı" Foreground="{StaticResource TextMute}" FontSize="12.5"
+                                   VerticalAlignment="Center" Margin="34,0,0,0" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,5,12,0">
+                            <Button x:Name="BtnMin" Style="{StaticResource WindowButton}" ToolTip="Küçült" AutomationProperties.Name="Küçült">
+                                <Path Data="M0,0 L11,0" Stroke="{StaticResource TextDim}" StrokeThickness="1.4" />
+                            </Button>
+                            <Button x:Name="BtnClose" Style="{StaticResource CloseButton}" ToolTip="Kapat" AutomationProperties.Name="Kapat">
+                                <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{StaticResource TextDim}" StrokeThickness="1.4" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Sayfalar -->
+                    <Grid x:Name="Pages" Grid.Row="1" Margin="42,4,42,0" ClipToBounds="False">
+
+                        <!-- Hoş geldiniz -->
+                        <Grid x:Name="PageWelcome" Style="{StaticResource PageGrid}">
+                            <StackPanel VerticalAlignment="Top" Margin="0,18,0,0">
+                                <TextBlock Text="Kuruluma Hoş Geldiniz" Style="{StaticResource H1}" />
+                                <TextBlock Style="{StaticResource Lead}" Margin="0,14,0,0"
+                                           Text="forscord, Discord için hafif ve Türkçe arayüzlü bir istemci modudur. Bu sihirbaz, forscord'u Discord'unuza birkaç adımda kuracak." />
+                                <StackPanel Margin="0,26,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <Path Data="M2,8 L6.5,12.5 L15,3.5" Stroke="{StaticResource Accent}" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" />
+                                        <TextBlock Text="Tamamen Türkçe arayüz ve eklenti açıklamaları" Foreground="{StaticResource TextMain}" FontSize="14" Margin="14,0,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <Path Data="M2,8 L6.5,12.5 L15,3.5" Stroke="{StaticResource Accent}" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" />
+                                        <TextBlock Text="Discord Stable, Canary ve PTB desteği" Foreground="{StaticResource TextMain}" FontSize="14" Margin="14,0,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <Path Data="M2,8 L6.5,12.5 L15,3.5" Stroke="{StaticResource Accent}" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" />
+                                        <TextBlock Text="Özgün Discord dosyalarınız yedeklenir, istediğiniz an geri alınır" Foreground="{StaticResource TextMain}" FontSize="14" Margin="14,0,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <ToggleButton x:Name="LicenseToggle" Style="{StaticResource LinkToggle}" Content="Lisans ve atıf bilgisi" Margin="0,18,0,0" HorizontalAlignment="Left" />
+                                <Border x:Name="LicenseBox" Visibility="Collapsed" CornerRadius="12" Background="#150F1B" BorderBrush="{StaticResource Border}" BorderThickness="1" Margin="0,12,0,0" Padding="16,12">
+                                    <ScrollViewer MaxHeight="118" VerticalScrollBarVisibility="Auto">
+                                        <TextBlock x:Name="LicenseText" FontSize="12.5" Foreground="{StaticResource TextDim}" LineHeight="19" />
+                                    </ScrollViewer>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Kurulum konumu -->
+                        <Grid x:Name="PageLocation" Style="{StaticResource PageGrid}">
+                            <StackPanel VerticalAlignment="Top" Margin="0,18,0,0">
+                                <TextBlock Text="Kurulum Konumunu Seçin" Style="{StaticResource H1}" />
+                                <TextBlock Style="{StaticResource Lead}" Margin="0,14,0,0"
+                                           Text="forscord dosyaları bu klasöre kopyalanır. Önerilen konumu değiştirmeniz gerekmez." />
+                                <Grid Margin="0,28,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="PathBox" Style="{StaticResource FsTextBox}" AutomationProperties.Name="Kurulum konumu" />
+                                    <Button x:Name="BtnBrowse" Grid.Column="1" Style="{StaticResource GhostButton}" Content="Gözat..." Margin="12,0,0,0" />
+                                </Grid>
+                                <TextBlock x:Name="PathError" Foreground="{StaticResource Danger}" FontSize="13" Margin="2,10,0,0" Visibility="Collapsed" />
+                                <StackPanel Margin="2,22,0,0">
+                                    <TextBlock x:Name="SpaceText" Style="{StaticResource Small}" />
+                                    <TextBlock Style="{StaticResource Small}" Margin="0,6,0,0"
+                                               Text="Ayarlarınız, temalarınız ve eklenti verileriniz her zaman %APPDATA%\forscord klasöründe tutulur." />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Discord sürümü -->
+                        <Grid x:Name="PageVersion" Style="{StaticResource PageGrid}">
+                            <StackPanel VerticalAlignment="Top" Margin="0,18,0,0">
+                                <TextBlock x:Name="VersionTitle" Text="Discord Sürümünü Seçin" Style="{StaticResource H1}" />
+                                <TextBlock x:Name="VersionLead" Style="{StaticResource Lead}" Margin="0,14,0,0"
+                                           Text="forscord'u kurmak istediğiniz Discord sürümlerini işaretleyin." />
+                                <ItemsControl x:Name="VersionList" Margin="0,22,0,0" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Style="{StaticResource CardCheck}" IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding Enabled}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock x:Name="VersionNote" Style="{StaticResource Small}" Margin="2,2,0,0" />
+                                <TextBlock x:Name="VersionError" Foreground="{StaticResource Danger}" FontSize="13" Margin="2,8,0,0" Visibility="Collapsed" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Mevcut kurulum: Güncelle / Onar / Kaldır -->
+                        <Grid x:Name="PageManage" Style="{StaticResource PageGrid}">
+                            <StackPanel VerticalAlignment="Top" Margin="0,18,0,0">
+                                <TextBlock Text="forscord Zaten Kurulu" Style="{StaticResource H1}" />
+                                <TextBlock x:Name="ManageLead" Style="{StaticResource Lead}" Margin="0,14,0,0" />
+                                <Grid Margin="0,30,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="CardUpdate" Grid.Column="0" Style="{StaticResource ActionCard}">
+                                        <StackPanel>
+                                            <Path Data="M3,12 A9,9 0 0 1 12,3 A9.75,9.75 0 0 1 18.74,5.74 L21,8 M21,3 V8 H16 M21,12 A9,9 0 0 1 12,21 A9.75,9.75 0 0 1 5.26,18.26 L3,16 M8,16 H3 V21"
+                                                  Stroke="{StaticResource Accent}" StrokeThickness="1.9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="26" Height="26" Stretch="Uniform" HorizontalAlignment="Left" />
+                                            <TextBlock Text="Güncelle" FontSize="17" FontWeight="SemiBold" Margin="0,16,0,0" />
+                                            <TextBlock Text="forscord dosyalarını bu sihirbazdaki sürümle yeniler." Style="{StaticResource Small}" Margin="0,6,0,0" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="CardRepair" Grid.Column="2" Style="{StaticResource ActionCard}">
+                                        <StackPanel>
+                                            <Path Data="M14.7,6.3 A1,1 0 0 0 14.7,7.7 L16.3,9.3 A1,1 0 0 0 17.7,9.3 L21.47,5.53 A6,6 0 0 1 13.53,13.47 L6.62,20.38 A2.12,2.12 0 0 1 3.62,17.38 L10.53,10.47 A6,6 0 0 1 18.47,2.53 L14.71,6.29 Z"
+                                                  Stroke="{StaticResource Accent}" StrokeThickness="1.9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="26" Height="26" Stretch="Uniform" HorizontalAlignment="Left" />
+                                            <TextBlock Text="Onar" FontSize="17" FontWeight="SemiBold" Margin="0,16,0,0" />
+                                            <TextBlock Text="Discord güncellemesinden sonra bozulan kurulumu düzeltir." Style="{StaticResource Small}" Margin="0,6,0,0" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="CardRemove" Grid.Column="4" Style="{StaticResource ActionCard}">
+                                        <StackPanel>
+                                            <Path Data="M3,6 H21 M8,6 V4 A2,2 0 0 1 10,2 H14 A2,2 0 0 1 16,4 V6 M19,6 L18,20 A2,2 0 0 1 16,22 H8 A2,2 0 0 1 6,20 L5,6 M10,11 V17 M14,11 V17"
+                                                  Stroke="{StaticResource Danger}" StrokeThickness="1.9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="26" Height="26" Stretch="Uniform" HorizontalAlignment="Left" />
+                                            <TextBlock Text="Kaldır" FontSize="17" FontWeight="SemiBold" Margin="0,16,0,0" />
+                                            <TextBlock Text="forscord'u kaldırır, özgün Discord dosyalarını geri yükler." Style="{StaticResource Small}" Margin="0,6,0,0" />
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Kaldırma onayı -->
+                        <Grid x:Name="PageUninstall" Style="{StaticResource PageGrid}">
+                            <StackPanel VerticalAlignment="Top" Margin="0,18,0,0">
+                                <TextBlock Text="forscord Kaldırılsın mı?" Style="{StaticResource H1}" />
+                                <TextBlock Style="{StaticResource Lead}" Margin="0,14,0,0"
+                                           Text="Özgün Discord dosyalarınız yedeklerinden geri yüklenecek ve forscord dosyaları silinecek. Discord çalışıyorsa kapatılır." />
+                                <Border CornerRadius="14" Background="{StaticResource Surface}" BorderBrush="{StaticResource Border}" BorderThickness="1" Padding="20,18" Margin="0,28,0,0">
+                                    <StackPanel>
+                                        <CheckBox x:Name="ChkDeleteSettings" Style="{StaticResource FsCheckBox}" Content="Ayarlarımı, temalarımı ve eklenti verilerimi de sil" />
+                                        <TextBlock Style="{StaticResource Small}" Margin="34,8,0,0"
+                                                   Text="İşaretlemezseniz ayarlarınız saklanır; forscord'u daha sonra yeniden kurduğunuzda aynen kullanılabilir." />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- İlerleme -->
+                        <Grid x:Name="PageProgress" Style="{StaticResource PageGrid}">
+                            <StackPanel VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image x:Name="ProgressLogo" Source="pack://application:,,,/Assets/logo.png" Width="64" Height="64" RenderOptions.BitmapScalingMode="HighQuality"
+                                           RenderTransformOrigin="0.5,0.5">
+                                        <Image.RenderTransform><ScaleTransform x:Name="LogoPulse" ScaleX="1" ScaleY="1" /></Image.RenderTransform>
+                                    </Image>
+                                    <StackPanel Margin="20,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="ProgressTitle" Text="Dosyalar Hazırlanıyor..." FontSize="26" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="ProgressDetail" Style="{StaticResource Lead}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <TextBlock x:Name="PercentText" Text="%0" FontSize="68" FontWeight="Light" Margin="0,30,0,0" Foreground="{StaticResource TextMain}" />
+                                <Grid x:Name="BarTrack" Height="12" Margin="0,12,0,0">
+                                    <Border Background="#251B2F" CornerRadius="6" />
+                                    <Border x:Name="BarFill" CornerRadius="6" Background="{StaticResource AccentGradient}" HorizontalAlignment="Left" Width="0" ClipToBounds="True">
+                                        <Border x:Name="Shimmer" Width="110" HorizontalAlignment="Left" CornerRadius="6">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#00FFFFFF" Offset="0" />
+                                                    <GradientStop Color="#55FFFFFF" Offset="0.5" />
+                                                    <GradientStop Color="#00FFFFFF" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <Border.RenderTransform><TranslateTransform x:Name="ShimmerShift" X="-110" /></Border.RenderTransform>
+                                        </Border>
+                                    </Border>
+                                </Grid>
+                                <TextBlock Style="{StaticResource Small}" Margin="0,18,0,0"
+                                           Text="Lütfen bekleyin. İşlem birkaç saniye sürer; bu pencereyi kapatmayın." />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Tamamlandı -->
+                        <Grid x:Name="PageDone" Style="{StaticResource PageGrid}">
+                            <StackPanel VerticalAlignment="Top" Margin="0,22,0,0">
+                                <Grid Width="76" Height="76" HorizontalAlignment="Left" RenderTransformOrigin="0.5,0.5">
+                                    <Grid.RenderTransform><ScaleTransform x:Name="DoneBadgeScale" ScaleX="1" ScaleY="1" /></Grid.RenderTransform>
+                                    <Ellipse Fill="#1C3A2B" Stroke="{StaticResource Success}" StrokeThickness="2" />
+                                    <Path Data="M24,39 L34,49 L53,28" Stroke="{StaticResource Success}" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                </Grid>
+                                <TextBlock x:Name="DoneTitle" Text="Kurulum Başarıyla Tamamlandı" Style="{StaticResource H1}" Margin="0,20,0,0" />
+                                <TextBlock x:Name="DoneLead" Style="{StaticResource Lead}" Margin="0,12,0,0" />
+                                <ItemsControl x:Name="DoneLines" Margin="0,16,0,0" Focusable="False" />
+                                <CheckBox x:Name="ChkLaunch" Style="{StaticResource FsCheckBox}" Content="Discord'u Başlat" IsChecked="True" Margin="0,22,0,0" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Hata -->
+                        <Grid x:Name="PageError" Style="{StaticResource PageGrid}">
+                            <StackPanel VerticalAlignment="Top" Margin="0,22,0,0">
+                                <Grid Width="76" Height="76" HorizontalAlignment="Left">
+                                    <Ellipse Fill="#3A1C25" Stroke="{StaticResource Danger}" StrokeThickness="2" />
+                                    <Path Data="M38,22 V42 M38,51 V52" Stroke="{StaticResource Danger}" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                </Grid>
+                                <TextBlock Text="Bir Sorun Oluştu" Style="{StaticResource H1}" Margin="0,20,0,0" />
+                                <TextBlock x:Name="ErrorMessage" Style="{StaticResource Lead}" Margin="0,12,0,0" />
+                                <Border x:Name="ErrorDetailBox" CornerRadius="10" Background="#150F1B" BorderBrush="{StaticResource Border}" BorderThickness="1" Padding="14,10" Margin="0,16,0,0">
+                                    <TextBox x:Name="ErrorDetail" IsReadOnly="True" Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextMute}" FontSize="12" TextWrapping="Wrap" MaxHeight="90" VerticalScrollBarVisibility="Auto" />
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Alt düğme çubuğu -->
+                    <Grid Grid.Row="2" Margin="42,0,42,0">
+                        <Button x:Name="BtnCancel" Style="{StaticResource GhostButton}" Content="İptal" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button x:Name="BtnBack" Style="{StaticResource GhostButton}" Content="Geri" Margin="0,0,12,0" />
+                            <Button x:Name="BtnAlt" Style="{StaticResource GhostButton}" Content="Yönetici Olarak Yeniden Başlat" Margin="0,0,12,0" Visibility="Collapsed" />
+                            <Button x:Name="BtnNext" Style="{StaticResource PrimaryButton}" Content="İleri" IsDefault="True" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- İletişim kutusu (onay) -->
+                <Border x:Name="Overlay" Grid.ColumnSpan="2" CornerRadius="17" Background="#CC0B0710" Visibility="Collapsed">
+                    <Border CornerRadius="16" Background="{StaticResource BgPanel}" BorderBrush="{StaticResource Border}" BorderThickness="1"
+                            Width="440" Padding="28,26" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="30" ShadowDepth="4" Opacity="0.6" Color="Black" />
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock x:Name="DialogTitle" FontSize="20" FontWeight="SemiBold" />
+                            <TextBlock x:Name="DialogText" Style="{StaticResource Lead}" Margin="0,10,0,24" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="DialogNo" Style="{StaticResource GhostButton}" />
+                                <Button x:Name="DialogYes" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

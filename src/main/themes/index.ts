@@ -2,6 +2,10 @@
  * BetterDiscord addon meta parser
  * Copyright 2023 BetterDiscord contributors
  * Copyright 2023 Vendicated and Vencord contributors
+ * Copyright 2026 forscord contributors
+ *
+ * Değiştirildi / Modified (2026-12-26): varsayılan yazar ve açıklama metinleri Türkçeleştirildi.
+ * Changed by forscord contributors to translate the default author and description strings.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,8 +39,8 @@ function makeHeader(fileName: string, opts: Partial<UserThemeHeader> = {}): User
     return {
         fileName,
         name: opts.name ?? fileName.replace(/\.css$/i, ""),
-        author: opts.author ?? "Unknown Author",
-        description: opts.description ?? "A Discord Theme.",
+        author: opts.author ?? "Bilinmeyen Yazar",
+        description: opts.description ?? "Bir Discord Teması.",
         version: opts.version,
         license: opts.license,
         source: opts.source,

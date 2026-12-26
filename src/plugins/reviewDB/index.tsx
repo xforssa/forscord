@@ -47,7 +47,7 @@ const guildPopoutPatch: NavContextMenuPatchCallback = (children, { guild }: { gu
     if (!guild) return;
     children.push(
         <Menu.MenuItem
-            label="View Reviews"
+            label="Yorumları Görüntüle"
             id="vc-rdb-server-reviews"
             icon={OpenExternalIcon}
             leadingAccessory={{ type: "icon", icon: OpenExternalIcon }}
@@ -60,7 +60,7 @@ const userContextPatch: NavContextMenuPatchCallback = (children, { user }: { use
     if (!user) return;
     children.push(
         <Menu.MenuItem
-            label="View Reviews"
+            label="Yorumları Görüntüle"
             id="vc-rdb-user-reviews"
             icon={OpenExternalIcon}
             leadingAccessory={{ type: "icon", icon: OpenExternalIcon }}
@@ -71,7 +71,7 @@ const userContextPatch: NavContextMenuPatchCallback = (children, { user }: { use
 
 export default definePlugin({
     name: "ReviewDB",
-    description: "Review other users (Adds a new settings to profiles)",
+    description: "Diğer kullanıcılara yorum yapın (profillere yeni bir ayar ekler)",
     tags: ["Friends", "Servers"],
     authors: [Devs.mantikafasi, Devs.Ven],
 
@@ -133,15 +133,15 @@ export default definePlugin({
                     if (lastReviewId && lastReviewId < user.lastReviewID) {
                         s.lastReviewId = user.lastReviewID;
                         if (user.lastReviewID !== 0)
-                            showToast({ text: "You have new reviews on your profile!" });
+                            showToast({ text: "Profilinizde yeni yorumlar var!" });
                     }
                 }
 
                 const { notification } = user;
                 if (notification) {
                     const props = notification.type === NotificationType.Ban ? {
-                        cancelText: "Appeal",
-                        confirmText: "Ok",
+                        cancelText: "İtiraz Et",
+                        confirmText: "Tamam",
                         onCancel: async () =>
                             VencordNative.native.openExternal(
                                 "https://reviewdb.mantikafasi.dev/api/redirect?"
@@ -188,7 +188,7 @@ export default definePlugin({
                             onClick={() => !reviewData?.hasOptedOut && openReviewsModal(user.id, user.username, ReviewType.User)}
                         >
                             <div className={classes(ProfileCardOverlayClasses.overlay, ProfileCardContainerClasses.innerContainer, ProfileCardClasses.card)}>
-                                <Paragraph size={isSideBar ? "sm" : "xs"} weight="medium">User Reviews</Paragraph>
+                                <Paragraph size={isSideBar ? "sm" : "xs"} weight="medium">Kullanıcı Yorumları</Paragraph>
                                 {!!reviewData?.reviewCount
                                     ? (
                                         <div className={ProfileCardContainerClasses.icons}>
@@ -218,7 +218,7 @@ export default definePlugin({
                                                 })}
                                         </div>
                                     )
-                                    : <Paragraph size={isSideBar ? "sm" : "xs"}>{reviewData?.hasOptedOut ? "User opted out" : "No reviews yet"}</Paragraph>
+                                    : <Paragraph size={isSideBar ? "sm" : "xs"}>{reviewData?.hasOptedOut ? "Kullanıcı yorum almayı kapattı" : "Henüz yorum yok"}</Paragraph>
                                 }
                             </div>
                         </Clickable>

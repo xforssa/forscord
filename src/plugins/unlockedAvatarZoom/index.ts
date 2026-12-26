@@ -11,7 +11,8 @@ import definePlugin, { makeRange, OptionType } from "@utils/types";
 const settings = definePluginSettings({
     zoomMultiplier: {
         type: OptionType.SLIDER,
-        description: "Zoom multiplier",
+        displayName: "Yakınlaştırma Çarpanı",
+        description: "Yakınlaştırma çarpanı",
         markers: makeRange(2, 16),
         default: 4,
     },
@@ -19,7 +20,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "UnlockedAvatarZoom",
-    description: "Allows you to zoom in further in the image crop tool when changing your avatar",
+    description: "Avatarınızı değiştirirken görsel kırpma aracında daha fazla yakınlaştırmanıza izin verir",
     tags: ["Media", "Utility"],
     authors: [Devs.nakoyasha],
     settings,

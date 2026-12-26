@@ -66,7 +66,8 @@ let hasHardwareAV1Encoder = false;
 const settings = definePluginSettings({
     betterCodecs: {
         type: OptionType.BOOLEAN,
-        description: "MAY CAUSE ISSUES! Enable the AV1 codec, preferred over H264 when your device can encode it in hardware. Should improve quality but may lead to issues like infinitely loading streams.",
+        displayName: "Daha İyi Codec'ler",
+        description: "SORUN ÇIKARABİLİR! AV1 codec'ini etkinleştirir; cihazınız donanımla kodlayabiliyorsa H264'e tercih edilir. Kaliteyi artırması beklenir ancak sonsuza kadar yüklenen yayınlar gibi sorunlara yol açabilir.",
         default: false,
         restartNeeded: true
     }
@@ -75,7 +76,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "WebScreenShareFixes",
     authors: [Devs.Kaitlyn, Devs.ThaUnknown],
-    description: "Removes 2500kbps bitrate cap on chromium and vesktop clients, enables stereo stream audio with a higher bitrate, raises the start bitrate of streams, uses hardware H264 encoding, fixes CPU usage growing endlessly while screensharing and prevents local audio playback during thumbnail generation.",
+    description: "Chromium ve Vesktop istemcilerindeki 2500 kbps bit hızı sınırını kaldırır, daha yüksek bit hızıyla stereo yayın sesini etkinleştirir, yayınların başlangıç bit hızını yükseltir, donanım H264 kodlaması kullanır, ekran paylaşımı sırasında CPU kullanımının sürekli artmasını düzeltir ve küçük resim oluşturulurken yerel ses oynatımını engeller.",
     tags: ["Voice"],
     enabledByDefault: true,
     settings,

@@ -73,30 +73,34 @@ function Button(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
     );
 }
 
+const typeNames: Record<string, string> = { Song: "Şarkı", Artist: "Sanatçı", Album: "Albüm" };
+
 function CopyContextMenu({ name, type, path }: { type: string; name: string; path: string; }) {
+    const typeName = typeNames[type] ?? type;
+
     return (
         <Menu.Menu
             navId="vc-spotify-menu"
             onClose={ContextMenuApi.closeContextMenu}
-            aria-label={`Spotify ${type} Menu`}
+            aria-label={`Spotify ${typeName} Menüsü`}
         >
             <Menu.MenuItem
                 id="vc-spotify-copy-name"
-                label={`Copy ${type} Name`}
+                label={`${typeName} Adını Kopyala`}
                 action={() => copyWithToast(name)}
                 icon={CopyIcon}
                 leadingAccessory={{ type: "icon", icon: CopyIcon }}
             />
             <Menu.MenuItem
                 id="vc-spotify-copy-link"
-                label={`Copy ${type} Link`}
+                label={`${typeName} Bağlantısını Kopyala`}
                 action={() => copyWithToast("https://open.spotify.com" + path)}
                 icon={LinkIcon}
                 leadingAccessory={{ type: "icon", icon: LinkIcon }}
             />
             <Menu.MenuItem
                 id="vc-spotify-open"
-                label={`Open ${type} in Spotify`}
+                label={`Spotify'da Aç (${typeName})`}
                 action={() => SpotifyStore.openExternal(path)}
                 icon={OpenExternalIcon}
                 leadingAccessory={{ type: "icon", icon: OpenExternalIcon }}
@@ -193,7 +197,7 @@ function SpotifySeekBar() {
                 size="xs"
                 weight="medium"
                 className={cl("progress-time") + " " + cl("time-left")}
-                aria-label="Progress"
+                aria-label="İlerleme"
             >
                 {formatDuration(position)}
             </Span>
@@ -209,7 +213,7 @@ function SpotifySeekBar() {
                 size="xs"
                 weight="medium"
                 className={cl("progress-time") + " " + cl("time-right")}
-                aria-label="Total Duration"
+                aria-label="Toplam Süre"
             >
                 {formatDuration(duration)}
             </Span>
@@ -225,12 +229,12 @@ function AlbumContextMenu({ track }: { track: Track; }) {
         <Menu.Menu
             navId="spotify-album-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-            aria-label="Spotify Album Menu"
+            aria-label="Spotify Albüm Menüsü"
         >
             <Menu.MenuItem
                 key="open-album"
                 id="open-album"
-                label="Open Album"
+                label="Albümü Aç"
                 action={() => SpotifyStore.openExternal(`/album/${track.album.id}`)}
                 icon={OpenExternalIcon}
                 leadingAccessory={{ type: "icon", icon: OpenExternalIcon }}
@@ -238,7 +242,7 @@ function AlbumContextMenu({ track }: { track: Track; }) {
             <Menu.MenuItem
                 key="view-cover"
                 id="view-cover"
-                label="View Album Cover"
+                label="Albüm Kapağını Görüntüle"
                 // trolley
                 action={() => openImageModal(track.album.image)}
                 icon={ImageIcon}
@@ -247,7 +251,7 @@ function AlbumContextMenu({ track }: { track: Track; }) {
             <Menu.MenuControlItem
                 id="spotify-volume"
                 key="spotify-volume"
-                label="Volume"
+                label="Ses Düzeyi"
                 control={(props, ref) => (
                     <Menu.MenuSliderControl
                         {...props}
@@ -285,7 +289,7 @@ function Info({ track }: { track: Track; }) {
                 <img
                     id={cl("album-image")}
                     src={img.url}
-                    alt="Album Image"
+                    alt="Albüm Görseli"
                     onClick={() => setCoverExpanded(!coverExpanded)}
                     onContextMenu={e => {
                         ContextMenuApi.openContextMenu(e, () => <AlbumContextMenu track={track} />);
@@ -317,7 +321,7 @@ function Info({ track }: { track: Track; }) {
                 </Paragraph>
                 {track.artists.some(a => a.name) && (
                     <Paragraph className={cl(["ellipoverflow", "secondary-song-info"])}>
-                        <span className={cl("song-info-prefix")}>by&nbsp;</span>
+                        <span className={cl("song-info-prefix")}>Sanatçı:&nbsp;</span>
                         {track.artists.map((a, i) => (
                             <React.Fragment key={a.name}>
                                 <span
@@ -335,7 +339,7 @@ function Info({ track }: { track: Track; }) {
                 )}
                 {track.album.name && (
                     <Paragraph className={cl(["ellipoverflow", "secondary-song-info"])}>
-                        <span className={cl("song-info-prefix")}>on&nbsp;</span>
+                        <span className={cl("song-info-prefix")}>Albüm:&nbsp;</span>
                         <span
                             id={cl("album-title")}
                             className={cl("album")}

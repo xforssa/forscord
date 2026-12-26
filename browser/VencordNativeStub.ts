@@ -30,6 +30,8 @@ import { getStylusWebStoreUrl } from "@utils/web";
 import { EXTENSION_BASE_URL, metaReady, RENDERER_CSS_URL } from "@utils/web-metadata";
 import monacoHtmlLocal from "file://monacoWin.html?minify";
 
+import gitRemote from "~git-remote";
+
 // listeners for ipc.on
 const cssListeners = new Set<(css: string) => void>();
 const NOOP = () => { };
@@ -52,7 +54,7 @@ window.VencordNative = {
         getThemeData: (fileName: string) => DataStore.get(fileName, themeStore),
         getSystemValues: async () => ({}),
 
-        openFolder: async () => Promise.reject("themes:openFolder is not supported on web"),
+        openFolder: async () => Promise.reject("themes:openFolder web üzerinde desteklenmiyor"),
     },
 
     native: {
@@ -73,7 +75,7 @@ window.VencordNative = {
     },
 
     updater: {
-        getRepo: async () => ({ ok: true, value: "https://github.com/Vendicated/Vencord" }),
+        getRepo: async () => ({ ok: true, value: gitRemote ? `https://github.com/${gitRemote}` : "" }),
         getUpdates: async () => ({ ok: true, value: [] }),
         fetchUpdate: async () => ({ ok: true, value: false }),
         applyUpdate: async () => ({ ok: true, value: true }),
@@ -92,7 +94,7 @@ window.VencordNative = {
         openFile: NOOP_ASYNC,
         async openEditor() {
             if (IS_USERSCRIPT) {
-                const shouldOpenWebStore = confirm("QuickCSS is not supported on the Userscript. You can instead use the Stylus extension.\n\nDo you want to open the Stylus web store page?");
+                const shouldOpenWebStore = confirm("QuickCSS, Userscript sürümünde desteklenmiyor. Bunun yerine Stylus eklentisini kullanabilirsiniz. Stylus web mağazası sayfasını açmak ister misiniz?");
                 if (shouldOpenWebStore) {
                     window.open(getStylusWebStoreUrl(), "_blank");
                 }
@@ -105,7 +107,7 @@ window.VencordNative = {
 
             win = open("about:blank", "VencordQuickCss", features)!;
             if (!win) {
-                alert("Failed to open QuickCSS popup. Make sure to allow popups!");
+                alert("QuickCSS açılır penceresi açılamadı. Açılır pencerelere izin verdiğinizden emin olun!");
                 return;
             }
 
@@ -135,7 +137,7 @@ window.VencordNative = {
             }
         },
         set: async (s: Settings) => localStorage.setItem("VencordSettings", JSON.stringify(s)),
-        openFolder: async () => Promise.reject("settings:openFolder is not supported on web"),
+        openFolder: async () => Promise.reject("settings:openFolder web üzerinde desteklenmiyor"),
     },
 
     pluginHelpers: {} as any,

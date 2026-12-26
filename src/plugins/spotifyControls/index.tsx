@@ -27,19 +27,22 @@ import { Player } from "./PlayerComponent";
 
 export const settings = definePluginSettings({
     hoverControls: {
-        description: "Show controls on hover",
+        description: "Üzerine gelindiğinde denetimleri göster",
         type: OptionType.BOOLEAN,
+        displayName: "Üzerine Gelince Denetimler",
         default: false,
         onChange: v => toggleHoverControls(v)
     },
     useSpotifyUris: {
         type: OptionType.BOOLEAN,
-        description: "Open Spotify URIs instead of Spotify URLs. Will only work if you have Spotify installed and might not work on all platforms",
+        displayName: "Spotify URI'lerini Kullan",
+        description: "Spotify URL'leri yerine Spotify URI'lerini aç. Yalnızca Spotify yüklüyse çalışır ve tüm platformlarda çalışmayabilir",
         default: false
     },
     previousButtonRestartsTrack: {
         type: OptionType.BOOLEAN,
-        description: "Restart currently playing track when pressing the previous button if playtime is >3s",
+        displayName: "Önceki Düğmesi Parçayı Başa Sarar",
+        description: "Çalma süresi 3 sn'den uzunsa önceki düğmesine basıldığında çalan parçayı baştan başlat",
         default: true
     }
 });
@@ -50,7 +53,7 @@ function toggleHoverControls(value: boolean) {
 
 export default definePlugin({
     name: "SpotifyControls",
-    description: "Adds a Spotify player above the account panel",
+    description: "Hesap panelinin üstüne bir Spotify oynatıcısı ekler",
     tags: ["Media", "Activity"],
     authors: [Devs.Ven, Devs.afn, Devs.KraXen72, Devs.Av32000, Devs.nin0dev],
     settings,
@@ -102,8 +105,8 @@ export default definePlugin({
                 <ErrorBoundary
                     fallback={() => (
                         <div className="vc-spotify-fallback">
-                            <p>Failed to render Spotify Modal :(</p>
-                            <p >Check the console for errors</p>
+                            <p>Spotify penceresi oluşturulamadı :(</p>
+                            <p >Hatalar için konsola bakın</p>
                         </div>
                     )}
                 >

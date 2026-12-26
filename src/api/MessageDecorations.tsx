@@ -62,7 +62,7 @@ export function __addDecorationsToMessage(props: MessageDecorationProps): JSX.El
     const decorations = Array.from(
         decorationsFactories.entries(),
         ([key, Decoration]) => (
-            <ErrorBoundary noop message={`Failed to render ${key} Message Decoration`} key={key}>
+            <ErrorBoundary noop message={`${key} mesaj süslemesi oluşturulamadı`} key={key}>
                 <Decoration {...props} />
             </ErrorBoundary>
         )

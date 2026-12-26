@@ -9,7 +9,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "StickerPaste",
-    description: "Makes picking a sticker in the sticker picker insert it into the chatbox instead of instantly sending",
+    description: "Çıkartma seçicide bir çıkartma seçmenin, onu anında göndermek yerine sohbet kutusuna eklemesini sağlar",
     tags: ["Emotes", "Chat"],
     authors: [Devs.ImBanana],
 

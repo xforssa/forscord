@@ -1,0 +1,146 @@
+forscord - Bildirimler ve Atıflar (NOTICE)
+Son güncelleme: 2026-12-26
+
+================================================================================
+1. forscord nedir?
+================================================================================
+
+forscord; Vencord (https://github.com/Vendicated/Vencord) projesini temel alan,
+Türkçe arayüzlü, BAĞIMSIZ bir Discord istemci modudur ve ona ait Windows kurulum
+sihirbazıdır (forscord-Setup.exe).
+
+- forscord, Vencord'un resmî bir sürümü veya ürünü DEĞİLDİR.
+- forscord, Vencord ekibi, Vendicated veya Vencord katkıda bulunanları tarafından
+  geliştirilmez, desteklenmez veya onaylanmaz. forscord'un Vencord kodunu
+  değiştirme ve dağıtma hakkı, Vencord'un yayımlandığı GPL lisansından gelir.
+- forscord, Discord Inc. ile bağlantılı değildir. "Discord", Discord Inc.'in ticari
+  markasıdır ve yalnızca açıklayıcı olması için anılmıştır.
+- Hata ve önerileri Vencord ekibine değil, forscord'un kendi proje sayfasına
+  iletin.
+
+================================================================================
+2. Lisans
+================================================================================
+
+Bu program özgür yazılımdır; Free Software Foundation tarafından yayımlanan GNU
+Genel Kamu Lisansı'nın (GPL) 3. sürümü veya (tercihinize bağlı olarak) daha sonraki
+herhangi bir sürümünün koşulları altında yeniden dağıtabilir ve/veya
+değiştirebilirsiniz.
+
+Bu program yararlı olması umuduyla dağıtılmaktadır, ancak HİÇBİR GARANTİ
+VERİLMEMEKTEDİR; ticari olarak satılabilirlik veya belirli bir amaca uygunluk için
+zımni garanti dahil. Ayrıntılar için GNU Genel Kamu Lisansı'na bakın. Lisansın
+tam metni bu depodaki LICENSE dosyasındadır; lisans metni, GPL'in izin verdiği
+şekilde DEĞİŞTİRİLMEDEN aynen korunmuştur. Bu program ile birlikte GNU Genel Kamu
+Lisansı'nın bir kopyasını almış olmalısınız; almadıysanız
+<https://www.gnu.org/licenses/> adresine bakın.
+
+Bileşene göre lisans:
+
+  Bileşen                                         Lisans
+  ----------------------------------------------  -------------------------------
+  forscord uygulaması (src/, scripts/, browser/)  GPL-3.0-or-later
+  Vencord'dan gelen kodun tamamı                  GPL-3.0-or-later
+  Kurulum sihirbazı (installer/)                  GPL-3.0-only (bkz. bölüm 3.2)
+  packages/discord-types                          LGPL-3.0-or-later
+  src/api/DataStore (idb-keyval'dan)              Apache-2.0 (dosyadaki bildirim)
+  src/main/themes/index.ts                        Apache-2.0 (dosyadaki bildirim)
+  src/main/utils/crxToZip.ts                      MPL-2.0 (dosyadaki bildirim)
+
+Her kaynak dosyanın başındaki telif ve SPDX bildirimleri geçerlidir ve
+korunmuştur. forscord'a özgü yeni dosyalar "Copyright (c) 2026 forscord
+contributors" bildirimini taşır.
+
+forscord-Setup.exe, GPL-3.0-or-later kodunu (forscord uygulaması dosyalarını
+paket olarak içerir) ve GPL-3.0-only kodunu (sihirbazın kendisi) tek bir
+dosyada birleştirir; bu iki lisansın ortak koşulu GPL-3.0'dır. Bu nedenle
+forscord-Setup.exe bir bütün olarak GNU GPL 3. sürüm koşullarıyla dağıtılır.
+
+================================================================================
+3. Orijinal telif hakları (KORUNMUŞTUR)
+================================================================================
+
+3.1 Vencord
+    Copyright (c) 2022-2026 Vendicated and contributors
+    Lisans: GPL-3.0-or-later
+    Kaynak: https://github.com/Vendicated/Vencord
+    forscord'un temel aldığı sürüm: Vencord 1.15.23
+    (commit 39263b01c71bc93d0c31dab5df4d28dfc99f29aa, 2026-12-24)
+
+    Vencord'un git geçmişi (tüm katkıda bulunanların yazar bilgisi) bu depoda
+    değiştirilmeden korunmuştur. Bazı dosyalar başlıklarında ayrıca şu telif
+    sahiplerini anar ve bu bildirimler aynen korunmuştur: Sofia Lima, OpenAsar,
+    rini, Rob Wu, Jake Archibald (idb-keyval), BetterDiscord katkıda bulunanları.
+
+3.2 Vencord Installer
+    Copyright (c) 2023 Vendicated and Vencord contributors
+    Lisans: GPL-3.0
+    Kaynak: https://github.com/Vencord/Installer
+
+    forscord kurulum sihirbazı (installer/ klasörü), Vencord Installer'ın
+    çalışma yönteminden (Discord kurulumunu bulma, app.asar'ı yedekleyip yerine
+    küçük bir yükleyici asar yazma) esinlenmiştir ve C# ile YENİDEN YAZILMIŞTIR;
+    Go kaynak kodu kopyalanmamıştır. Yine de türev bir çalışma sayılabileceği ve
+    orijinal yazar "yalnızca 3. sürüm" belirttiği için, sihirbazın kaynak
+    dosyaları ihtiyatlı biçimde GPL-3.0-only (SPDX: GPL-3.0-only) olarak
+    lisanslanmıştır.
+
+3.3 Üçüncü taraf bileşenler
+    Derleme çıktılarına dahil edilen üçüncü taraf kütüphanelerin lisans
+    bildirimleri, derleme sırasında dist/*.LEGAL.txt dosyalarına yazılır.
+    Bağımlılıkların tam listesi ve sürümleri pnpm-lock.yaml dosyasındadır.
+    Bunların her biri kendi lisansı altındadır.
+
+================================================================================
+4. forscord'un yaptığı değişiklikler (GPL-3.0 madde 5(a))
+================================================================================
+
+forscord, yukarıda belirtilen Vencord 1.15.23 sürümünden çatallanmış ve
+2026-12-26 tarihinde değiştirilmiştir. Bu çalışma, orijinal Vencord'un değiştirilmiş
+bir sürümüdür. Başlıca değişiklikler (tarihli ve ayrıntılı liste için bkz.
+CHANGELOG.md):
+
+  - 2026-12-26  Proje forscord olarak yeniden adlandırıldı ve markalandı.
+  - 2026-12-26  Ayarlar, bildirimler, uyarılar, hata iletileri, eklenti adları,
+                eklenti açıklamaları ve ayar başlıkları Türkçeleştirildi;
+                eklenti README dosyaları Türkçeye çevrildi.
+  - 2026-12-26  Güncelleyici varsayılan olarak kapatıldı; "Kaynak Kodu" bağlantıları
+                forscord deposuna yönlendirilecek şekilde yapılandırıldı.
+  - 2026-12-26  Windows kurulum sihirbazı (installer/) eklendi.
+  - 2026-12-26  Hakkında bölümü ve lisans bildirimleri eklendi; .github klasörü
+                forscord'a göre düzenlendi.
+
+Dosya düzeyindeki ayrıntılar git geçmişinde ve "git diff 39263b01" çıktısındadır.
+Eklentilerin dahili adları, ayar anahtarları ve program arayüzü adları (örn.
+window.Vencord, VencordNative, VENCORD_* ortam değişkenleri) uyumluluk için
+bilerek değiştirilmemiştir.
+
+================================================================================
+5. Karşılık gelen kaynak kodu (GPL-3.0 madde 6)
+================================================================================
+
+forscord-Setup.exe ve diğer derlenmiş çıktıların karşılık gelen tam kaynak kodu
+(uygulama kaynakları, kurulum sihirbazı ve derleme betikleri) forscord'un
+herkese açık kaynak kod deposunda bulunur. Deponun adresi, sihirbazın
+lisans/bildirim ekranında ve kaynak kodundaki README.md dosyasında belirtilir.
+Sihirbazı kendiniz derlemek için bkz. installer/README.md.
+
+forscord'un bir sürümünü bu kaynak kodu sunmadan dağıtmak GPL'e aykırıdır;
+sürüm paketleri bu bildirimle birlikte dağıtılmalıdır.
+
+================================================================================
+6. Logo
+================================================================================
+
+forscord logosu proje sahibi tarafından sağlanmıştır ve yalnızca yeniden
+boyutlandırılmıştır. Logo dosyaları (installer/Assets/ ve browser/icon.png),
+aksi açıkça belirtilmedikçe bu projenin geri kalanıyla aynı lisansla sunulur.
+
+================================================================================
+7. Dış hizmetler
+================================================================================
+
+Bulut ayar eşitleme, rozetler, eklenti listesi ve bazı destek özellikleri henüz
+orijinal Vencord projesinin hizmetlerini ve adreslerini (ör. vencord.dev) kullanabilir.
+Bu hizmetler Vencord ekibine aittir; forscord bunları işletmez. İsteğe bağlı
+özelliklerdir ve ilgili ayarlar kapatılarak kullanılmayabilir.

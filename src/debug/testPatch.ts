@@ -20,7 +20,7 @@ export function findPatchTarget(find: Patch["find"]) {
         return {
             ok: false as const,
             matchCount: ids.length,
-            error: "Expected exactly one 'find' matches, found " + ids.length
+            error: "Tam olarak bir 'find' eşleşmesi bekleniyordu, bulunan: " + ids.length
         };
     }
 
@@ -51,7 +51,7 @@ export function previewPatchReplacement(
 
 function checkPatchReplacement(source: string, patchedSource: string) {
     if (source === patchedSource) {
-        return "Had no effect";
+        return "Etkisi olmadı";
     }
 
     try {
@@ -65,7 +65,7 @@ export function testPatchReplacements(source: string, replacements: PatchReplace
     let patchedSource = source;
 
     for (const [index, replacement] of replacements.entries()) {
-        const label = `Replacement ${index + 1} failed: `;
+        const label = `Değiştirme ${index + 1} başarısız oldu: `;
         try {
             const { patchedSource: nextSource } = previewPatchReplacement(patchedSource, replacement, plugin);
             const error = checkPatchReplacement(patchedSource, nextSource);
@@ -83,12 +83,12 @@ export function testPatchReplacements(source: string, replacements: PatchReplace
 
 export function testPatch({ find, replacement, plugin }: Pick<Patch, "find" | "replacement"> & Partial<Pick<Patch, "plugin">>) {
     if (!find || (typeof find !== "string" && !(find instanceof RegExp))) {
-        return { ok: false as const, error: "Expected a string or RegExp in 'find'" };
+        return { ok: false as const, error: "'find' içinde bir dizgi veya RegExp bekleniyordu" };
     }
 
     const replacements = Array.isArray(replacement) ? replacement : [replacement];
     if (!replacement || replacements.length === 0) {
-        return { ok: false as const, error: "No replacements to test" };
+        return { ok: false as const, error: "Test edilecek değiştirme yok" };
     }
 
     const result = findPatchTarget(find);

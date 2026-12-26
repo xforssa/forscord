@@ -1,0 +1,67 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-only
+  forscord Kurulum Sihirbazı
+  Copyright (c) 2026 forscord contributors
+  Vencord Installer'ın (Copyright (c) 2023 Vendicated and Vencord contributors, GPL-3.0) çalışma yönteminden
+  esinlenilmiştir. Ayrıntılar için NOTICE.txt dosyasına bakın.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    forscord Kurulum Sihirbazi (forscord-Setup.exe)
+
+    WPF, .NET Framework 4.8 hedefi: Windows 10/11'de ek calisma zamani gerektirmez, tek exe uretir.
+    Derleme icin installer\build-installer.ps1 betigini kullanin (SDK, ICO ve yuk paketini kendisi hazirlar).
+  -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>forscord-Setup</AssemblyName>
+    <RootNamespace>forscord.Setup</RootNamespace>
+    <StartupObject>forscord.Setup.Program</StartupObject>
+    <ApplicationIcon>Assets\forscord.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>false</GenerateBindingRedirectsOutputType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <PayloadZip Condition="'$(PayloadZip)' == ''">$(MSBuildProjectDirectory)\payload\payload.zip</PayloadZip>
+
+    <!-- Surum bilgisi: build-installer.ps1, package.json surumunu -p:Version=... ile gecirir -->
+    <Version Condition="'$(Version)' == ''">1.0.0</Version>
+    <FileVersion>$(Version).0</FileVersion>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>forscord</Product>
+    <AssemblyTitle>forscord Kurulum Sihirbazı</AssemblyTitle>
+    <Description>forscord Kurulum Sihirbazı</Description>
+    <Company>forscord</Company>
+    <Copyright>Copyright (c) 2026 forscord contributors. GPL-3.0-only. Vencord Installer: Copyright (c) 2023 Vendicated and Vencord contributors.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\forscord.ico" />
+    <EmbeddedResource Include="Assets\forscord.ico" LogicalName="forscord.ico" />
+    <EmbeddedResource Include="..\NOTICE.txt" LogicalName="NOTICE.txt" />
+    <EmbeddedResource Include="$(PayloadZip)" LogicalName="payload.zip" Condition="Exists('$(PayloadZip)')" />
+  </ItemGroup>
+
+</Project>

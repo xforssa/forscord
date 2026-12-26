@@ -57,27 +57,27 @@ const UserPopoutWrapper = LazyComponent(() => UserPopoutModule.UserPopoutWrapper
 const HiddenChannelLogo = "/assets/433e3ec4319a9d11b0cbe39342614982.svg";
 
 const ChannelTypeNames: Partial<Record<ChannelType, string>> = {
-    [ChannelType.GUILD_TEXT]: "Text",
-    [ChannelType.GUILD_ANNOUNCEMENT]: "Announcement",
+    [ChannelType.GUILD_TEXT]: "Metin",
+    [ChannelType.GUILD_ANNOUNCEMENT]: "Duyuru",
     [ChannelType.GUILD_FORUM]: "Forum",
-    [ChannelType.GUILD_MEDIA]: "Media",
-    [ChannelType.GUILD_VOICE]: "Voice",
-    [ChannelType.GUILD_STAGE_VOICE]: "Stage"
+    [ChannelType.GUILD_MEDIA]: "Medya",
+    [ChannelType.GUILD_VOICE]: "Ses",
+    [ChannelType.GUILD_STAGE_VOICE]: "Sahne"
 };
 
 const ForumLayoutNames: Record<ForumLayout, string> = {
-    [ForumLayout.DEFAULT]: "Not set",
-    [ForumLayout.LIST]: "List",
-    [ForumLayout.GRID]: "Gallery"
+    [ForumLayout.DEFAULT]: "Ayarlanmamış",
+    [ForumLayout.LIST]: "Liste",
+    [ForumLayout.GRID]: "Galeri"
 };
 
 const ForumSortOrderNames: Record<ForumSortOrder, string> = {
-    0: "Latest activity",
-    1: "Creation date"
+    0: "Son etkinlik",
+    1: "Oluşturulma tarihi"
 };
 
 const VideoQualityModeNames: Record<VideoQualityMode, string> = {
-    [VideoQualityMode.AUTO]: "Auto",
+    [VideoQualityMode.AUTO]: "Otomatik",
     [VideoQualityMode.FULL]: "720p"
 };
 
@@ -94,7 +94,7 @@ function hasThreads(channel: Channel) {
 
 function formatSlowmode(seconds: number | undefined) {
     if (!seconds) {
-        return "Off";
+        return "Kapalı";
     }
 
     return formatDurationVerbose(seconds, "seconds");
@@ -102,12 +102,12 @@ function formatSlowmode(seconds: number | undefined) {
 
 function getCategoryName(channel: Channel) {
     if (channel.parent_id == null) {
-        return "None";
+        return "Yok";
     }
 
     const category = ChannelStore.getChannel(channel.parent_id);
     if (category == null || category.hasFlag(ChannelFlags.OBFUSCATED)) {
-        return "Hidden Category Name";
+        return "Gizli Kategori Adı";
     }
 
     return category.name;
@@ -129,12 +129,12 @@ function DateWithTooltip({ date }: { date: Date; }) {
 
 function getChannelDetails(channel: Channel) {
     const details: ChannelDetail[] = [];
-    const threadName = channel.isForumLikeChannel() ? "post" : "thread";
+    const threadName = channel.isForumLikeChannel() ? "gönderi" : "alt konu";
 
-    details.push({ label: "Category", value: getCategoryName(channel) });
+    details.push({ label: "Kategori", value: getCategoryName(channel) });
 
     const createdAt = new Date(SnowflakeUtils.extractTimestamp(channel.id));
-    details.push({ label: "Created", value: <DateWithTooltip date={createdAt} /> });
+    details.push({ label: "Oluşturulma", value: <DateWithTooltip date={createdAt} /> });
 
     // Discord only guarantees the id, type, position and parent of obfuscated channels, other settings may be fake or missing
     if (channel.hasFlag(ChannelFlags.OBFUSCATED)) {
@@ -143,45 +143,45 @@ function getChannelDetails(channel: Channel) {
 
     // Announcement channels don't support slowmode
     if (channel.type !== ChannelType.GUILD_ANNOUNCEMENT) {
-        const slowmodeLabel = channel.isForumLikeChannel() ? "Post slowmode" : "Slowmode";
+        const slowmodeLabel = channel.isForumLikeChannel() ? "Gönderi yavaş modu" : "Yavaş mod";
         details.push({ label: slowmodeLabel, value: formatSlowmode(channel.rateLimitPerUser) });
     }
 
     if (channel.isForumLikeChannel()) {
-        details.push({ label: "Slowmode in posts", value: formatSlowmode(channel.defaultThreadRateLimitPerUser) });
+        details.push({ label: "Gönderilerde yavaş mod", value: formatSlowmode(channel.defaultThreadRateLimitPerUser) });
     }
 
     if (hasThreads(channel)) {
         // Discord falls back to 3 days when the channel doesn't set it
         const autoArchiveMinutes = channel.defaultAutoArchiveDuration ?? 4320;
         details.push({
-            label: `Hides inactive ${threadName}s after`,
+            label: `Etkin olmayan ${threadName} gizlenme süresi`,
             value: formatDurationVerbose(autoArchiveMinutes, "minutes")
         });
     }
 
     if (channel.isForumChannel()) {
-        details.push({ label: "Default layout", value: ForumLayoutNames[channel.getDefaultLayout()] });
+        details.push({ label: "Varsayılan düzen", value: ForumLayoutNames[channel.getDefaultLayout()] });
     }
 
     if (channel.isForumLikeChannel()) {
-        details.push({ label: "Default sort order", value: ForumSortOrderNames[channel.getDefaultSortOrder()] });
+        details.push({ label: "Varsayılan sıralama", value: ForumSortOrderNames[channel.getDefaultSortOrder()] });
     }
 
     if (channel.isGuildVocal()) {
         // Stage channels are capped at 64 kbps regardless of the stored bitrate
         const bitrate = channel.isGuildStageVoice() ? Math.min(channel.bitrate, 64000) : channel.bitrate;
-        details.push({ label: "Bitrate", value: `${Math.round(bitrate / 1000)} kbps` });
+        details.push({ label: "Bit hızı", value: `${Math.round(bitrate / 1000)} kbps` });
 
-        const userLimit = channel.userLimit > 0 ? `${channel.userLimit} users` : "Unlimited";
-        details.push({ label: "User limit", value: userLimit });
+        const userLimit = channel.userLimit > 0 ? `${channel.userLimit} kullanıcı` : "Sınırsız";
+        details.push({ label: "Kullanıcı sınırı", value: userLimit });
 
         const videoQualityMode = channel.videoQualityMode ?? VideoQualityMode.AUTO;
-        details.push({ label: "Video quality", value: VideoQualityModeNames[videoQualityMode] });
+        details.push({ label: "Video kalitesi", value: VideoQualityModeNames[videoQualityMode] });
 
         // Stage channels don't have a region setting, and null means automatic
         if (channel.isGuildVoice() && channel.rtcRegion !== undefined) {
-            details.push({ label: "Region", value: channel.rtcRegion ?? "Automatic" });
+            details.push({ label: "Bölge", value: channel.rtcRegion ?? "Otomatik" });
         }
     }
 
@@ -192,7 +192,7 @@ function getChannelTags(channel: Channel) {
     const tags: string[] = [];
 
     if (channel.nsfw) {
-        tags.push("Age-restricted");
+        tags.push("Yaş sınırlı");
     }
 
     if (channel.hasFlag(ChannelFlags.IS_SPOILER_CHANNEL)) {
@@ -200,27 +200,27 @@ function getChannelTags(channel: Channel) {
     }
 
     if (channel.hasFlag(ChannelFlags.REQUIRE_TAG)) {
-        tags.push("Posts require a tag");
+        tags.push("Gönderiler etiket gerektirir");
     }
 
     return tags;
 }
 
 function ChannelHeader({ channel, isHidden }: { channel: Channel; isHidden: boolean; }) {
-    const typeName = (ChannelTypeNames[channel.type] ?? "Unknown").toLowerCase();
+    const typeName = (ChannelTypeNames[channel.type] ?? "Bilinmeyen").toLocaleLowerCase("tr");
     const isObfuscated = channel.hasFlag(ChannelFlags.OBFUSCATED);
     const tags = getChannelTags(channel);
 
-    let title = `${isHidden ? "Hidden" : "Locked"} ${typeName} channel`;
-    let description = "You don't have access, so Discord hides its name and contents.";
+    let title = `${isHidden ? "Gizli" : "Kilitli"} ${typeName} kanalı`;
+    let description = "Erişiminiz olmadığı için Discord bu kanalın adını ve içeriğini gizliyor.";
 
     if (!isObfuscated) {
         title = channel.name;
         description = isHidden
-            ? `You don't have access to this ${typeName} channel.`
-            : `You don't have permission to connect to this ${typeName} channel.`;
+            ? `Bu ${typeName} kanalına erişiminiz yok.`
+            : `Bu ${typeName} kanalına bağlanma izniniz yok.`;
     } else if (!isHidden) {
-        description = "You don't have permission to connect to this channel.";
+        description = "Bu kanala bağlanma izniniz yok.";
     }
 
     return (
@@ -258,7 +258,7 @@ function ConnectedUser({ userId, guildId }: { userId: string; guildId: string; }
 
     const rowRef = useRef<HTMLElement>(null);
 
-    const name = nick ?? user?.globalName ?? user?.username ?? "Unknown user";
+    const name = nick ?? user?.globalName ?? user?.username ?? "Bilinmeyen kullanıcı";
     const avatarUrl = user?.getAvatarURL(guildId, 40);
 
     return (
@@ -284,11 +284,11 @@ function ConnectedUsers({ channel }: { channel: Channel; }) {
     return (
         <section className={cl("section")}>
             <Heading tag="h2" size="md" weight="semibold" className={cl("section-title")}>
-                Connected{userIds.length > 0 && ` - ${userIds.length}`}
+                Bağlı{userIds.length > 0 && ` - ${userIds.length}`}
             </Heading>
 
             {userIds.length === 0
-                ? <Paragraph size="sm" className={cl("empty")}>Nobody is connected right now.</Paragraph>
+                ? <Paragraph size="sm" className={cl("empty")}>Şu anda kimse bağlı değil.</Paragraph>
                 : (
                     <div className={cl("users")}>
                         {userIds.map(userId => <ConnectedUser key={userId} userId={userId} guildId={channel.guild_id} />)}
@@ -304,7 +304,7 @@ function ChannelDetails({ channel }: { channel: Channel; }) {
 
     return (
         <section className={cl("section")}>
-            <Heading tag="h2" size="md" weight="semibold" className={cl("section-title")}>Details</Heading>
+            <Heading tag="h2" size="md" weight="semibold" className={cl("section-title")}>Ayrıntılar</Heading>
 
             <dl className={cl("details")}>
                 {details.map(({ label, value }) => (

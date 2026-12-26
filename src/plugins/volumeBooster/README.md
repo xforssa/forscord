@@ -1,8 +1,8 @@
-# Volume Booster
+# Ses Yükseltici
 
-Allows you to boost the volume over 200% on desktop and over 100% on other clients.
+Masaüstünde sesi %200'ün, diğer istemcilerde %100'ün üzerine çıkarmanızı sağlar.
 
-Works on users, bots, and streams!
+Kullanıcılarda, botlarda ve yayınlarda çalışır!
 
 ![the volume being moved up to 270% on vesktop](https://github.com/user-attachments/assets/793e012e-c069-4fa4-a3d5-61c2f55edd3e)
 

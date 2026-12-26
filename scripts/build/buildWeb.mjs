@@ -24,7 +24,10 @@ import { readFileSync } from "fs";
 import { appendFile, mkdir, readdir, readFile, rm, writeFile } from "fs/promises";
 import { join, relative } from "path";
 
-import { BUILD_TIMESTAMP, buildOrWatchAll, commonOpts, commonRendererPlugins, globPlugins, IS_ANTI_CRASH_TEST, IS_DEV, IS_REPORTER, IS_STANDALONE, stringifyValues, VERSION } from "./common.mjs";
+import { BUILD_TIMESTAMP, buildOrWatchAll, commonOpts, commonRendererPlugins, getGitRemote, globPlugins, IS_ANTI_CRASH_TEST, IS_DEV, IS_REPORTER, IS_STANDALONE, stringifyValues, VERSION } from "./common.mjs";
+
+// forscord deposu ("sahip/depo"); bilinmiyorsa boş: ilgili bağlantılar eklenmez, adres uydurulmaz
+const REPO = await getGitRemote();
 
 /**
  * @type {import("esbuild").BuildOptions}
@@ -82,7 +85,11 @@ const buildConfigs = [
         },
         outfile: "dist/Vencord.user.js",
         banner: {
-            js: readFileSync("browser/userscript.meta.js", "utf-8").replace("%version%", `${VERSION}.${new Date().getTime()}`)
+            js: readFileSync("browser/userscript.meta.js", "utf-8")
+                .replace("%version%", `${VERSION}.${new Date().getTime()}`)
+                .replace("// %repo_lines%\n", REPO
+                    ? `// @homepageURL     https://github.com/${REPO}\n// @supportURL      https://github.com/${REPO}/issues\n`
+                    : "")
         },
         footer: {
             // UserScripts get wrapped in an iife, so define Vencord prop on window that returns our local
@@ -134,6 +141,8 @@ async function buildExtension(target, archive, files) {
             if (f.startsWith("manifest")) {
                 const json = JSON.parse(content.toString("utf-8"));
                 json.version = VERSION;
+                if (REPO) json.homepage_url = `https://github.com/${REPO}`;
+                else delete json.homepage_url;
                 content = Buffer.from(new TextEncoder().encode(JSON.stringify(json)));
             }
 

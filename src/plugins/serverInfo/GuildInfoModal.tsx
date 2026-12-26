@@ -119,25 +119,25 @@ function GuildInfoModal({ guild, modalProps }: GuildProps & { modalProps: Render
                         className={cl("tab", { selected: currentTab === Tabs.ServerInfo })}
                         id={Tabs.ServerInfo}
                     >
-                        Server Info
+                        Sunucu Bilgisi
                     </TabBar.Item>
                     <TabBar.Item
                         className={cl("tab", { selected: currentTab === Tabs.Friends })}
                         id={Tabs.Friends}
                     >
-                        Friends{friendCount !== undefined ? ` (${friendCount})` : ""}
+                        Arkadaşlar{friendCount !== undefined ? ` (${friendCount})` : ""}
                     </TabBar.Item>
                     <TabBar.Item
                         className={cl("tab", { selected: currentTab === Tabs.BlockedUsers })}
                         id={Tabs.BlockedUsers}
                     >
-                        Blocked Users{blockedCount !== undefined ? ` (${blockedCount})` : ""}
+                        Engellenen Kullanıcılar{blockedCount !== undefined ? ` (${blockedCount})` : ""}
                     </TabBar.Item>
                     <TabBar.Item
                         className={cl("tab", { selected: currentTab === Tabs.IgnoredUsers })}
                         id={Tabs.IgnoredUsers}
                     >
-                        Ignored Users{ignoredCount !== undefined ? ` (${ignoredCount})` : ""}
+                        Yok Sayılan Kullanıcılar{ignoredCount !== undefined ? ` (${ignoredCount})` : ""}
                     </TabBar.Item>
                 </TabBar>
             }
@@ -192,15 +192,15 @@ function ServerInfoTab({ guild }: GuildProps) {
     });
 
     const Fields = {
-        "Server Owner": owner ? Owner(guild.id, owner) : "Loading...",
-        "Created At": renderTimestamp(SnowflakeUtils.extractTimestamp(guild.id)),
-        "Joined At": guild.joinedAt ? renderTimestamp(guild.joinedAt.getTime()) : "-", // Not available in lurked guild
-        "Vanity Link": guild.vanityURLCode ? (<a>{`discord.gg/${guild.vanityURLCode}`}</a>) : "-", // Making the anchor href valid would cause Discord to reload
-        "Preferred Locale": guild.preferredLocale || "-",
-        "Verification Level": ["None", "Low", "Medium", "High", "Highest"][guild.verificationLevel] || "?",
-        "Server Boosts": `${guild.premiumSubscriberCount ?? 0} (Level ${guild.premiumTier ?? 0})`,
-        "Channels": GuildChannelStore.getChannels(guild.id)?.count - 1 || "?", // - null category
-        "Roles": GuildRoleStore.getSortedRoles(guild.id).length - 1, // - @everyone
+        "Sunucu Sahibi": owner ? Owner(guild.id, owner) : "Yükleniyor...",
+        "Oluşturulma": renderTimestamp(SnowflakeUtils.extractTimestamp(guild.id)),
+        "Katılma": guild.joinedAt ? renderTimestamp(guild.joinedAt.getTime()) : "-", // Not available in lurked guild
+        "Özel Bağlantı": guild.vanityURLCode ? (<a>{`discord.gg/${guild.vanityURLCode}`}</a>) : "-", // Making the anchor href valid would cause Discord to reload
+        "Tercih Edilen Dil": guild.preferredLocale || "-",
+        "Doğrulama Düzeyi": ["Yok", "Düşük", "Orta", "Yüksek", "En yüksek"][guild.verificationLevel] || "?",
+        "Sunucu Takviyeleri": `${guild.premiumSubscriberCount ?? 0} (Seviye ${guild.premiumTier ?? 0})`,
+        "Kanallar": GuildChannelStore.getChannels(guild.id)?.count - 1 || "?", // - null category
+        "Roller": GuildRoleStore.getSortedRoles(guild.id).length - 1, // - @everyone
     };
 
     return (

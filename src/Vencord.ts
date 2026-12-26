@@ -59,9 +59,9 @@ async function syncSettings() {
     ) {
         // show a notification letting them know and tell them how to fix it
         showNotification({
-            title: "Cloud Integrations",
-            body: "We've noticed you have cloud integrations enabled in another client! Due to limitations, you will " +
-                "need to re-authenticate to continue using them. Click here to go to the settings page to do so!",
+            title: "Bulut Entegrasyonları",
+            body: "Başka bir istemcide bulut entegrasyonlarını etkinleştirdiğinizi fark ettik! Kısıtlamalar nedeniyle bunları kullanmaya devam etmek için " +
+                "yeniden kimlik doğrulaması yapmanız gerekecek. Bunun için ayarlar sayfasına gitmek üzere buraya tıklayın!",
             color: "var(--yellow-360)",
             onClick: () => SettingsRouter.openUserSettings("vencord_cloud_panel"),
             noPersist: true
@@ -82,8 +82,8 @@ async function syncSettings() {
             // there was an error to notify the user, but besides that we only want to show one notification instead of all
             // of the possible ones it has (such as when your settings are newer).
             showNotification({
-                title: "Cloud Settings",
-                body: "Your settings have been updated! Click here to restart to fully apply changes!",
+                title: "Bulut Ayarları",
+                body: "Ayarlarınız güncellendi! Değişiklikleri tamamen uygulamak için yeniden başlatmak üzere buraya tıklayın!",
                 color: "var(--green-360)",
                 onClick: relaunch
             });
@@ -126,8 +126,8 @@ async function runUpdateCheck() {
             await update();
             if (Settings.autoUpdateNotification) {
                 notify({
-                    title: "Vencord has been updated!",
-                    body: "Click here to restart",
+                    title: "forscord güncellendi!",
+                    body: "Yeniden başlatmak için buraya tıklayın",
                     onClick: relaunch
                 });
             }
@@ -135,8 +135,8 @@ async function runUpdateCheck() {
         }
 
         notify({
-            title: "A Vencord update is available!",
-            body: "Click here to view the update",
+            title: "Bir forscord güncellemesi mevcut!",
+            body: "Güncellemeyi görüntülemek için buraya tıklayın",
             onClick: () => openSettingsTabModal(UpdaterTab!)
         });
     } catch (err) {
@@ -166,7 +166,7 @@ async function init() {
                 "Webpack has finished initialising, but some patches haven't been applied yet.",
                 "This might be expected since some Modules are lazy loaded, but please verify",
                 "that all plugins are working as intended.",
-                "You are seeing this warning because this is a Development build of Vencord.",
+                "You are seeing this warning because this is a Development build of forscord.",
                 "\nThe following patches have not been applied:",
                 "\n\n" + pendingPatches.map(p => `${p.plugin}: ${p.find}`).join("\n")
             );

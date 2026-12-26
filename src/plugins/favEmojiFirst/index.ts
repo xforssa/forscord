@@ -36,7 +36,7 @@ interface EmojiAutocompleteState {
 export default definePlugin({
     name: "FavoriteEmojiFirst",
     authors: [Devs.Aria, Devs.Ven],
-    description: "Puts your favorite emoji first in the emoji autocomplete.",
+    description: "Favori emojinizi emoji otomatik tamamlamada ilk sıraya koyar.",
     tags: ["Emotes", "Customisation"],
     patches: [
         {

@@ -82,7 +82,7 @@ function VencordPopoverButtons({ Component, message }: PopoverProps) {
     const elements = Array.from(MessagePopoverButtonMap.entries())
         .filter(([key]) => messagePopoverButtons[key]?.enabled !== false)
         .map(([key, { render }]) => (
-            <ErrorBoundary key={key} noop message={`Failed to render message popover button ${key}`}>
+            <ErrorBoundary key={key} noop message={`${key} mesaj açılır menü düğmesi oluşturulamadı`}>
                 <PopoverButton Component={Component} message={message} render={render} />
             </ErrorBoundary>
         ));

@@ -127,32 +127,36 @@ function ReactionUsers({ message, users }: { message: Message, users: User[]; })
 
 const settings = definePluginSettings({
     clickableAvatars: {
-        description: "While this is enabled, clicking a reacting user's avatar will open their profile instead of adding the reaction",
+        description: "Bu etkinken, tepki veren bir kullanıcının avatarına tıklamak tepki eklemek yerine profilini açar",
         type: OptionType.BOOLEAN,
+        displayName: "Tıklanabilir Avatarlar",
         default: true,
         restartNeeded: true
     },
     reactionLimit: {
-        description: "Only show for messages with at most this many reactions",
+        description: "Yalnızca en fazla bu kadar tepkisi olan mesajlarda göster",
         type: OptionType.SLIDER,
+        displayName: "Tepki Sınırı",
         markers: makeRange(1, 10),
         default: 8
     },
     reactorLimit: {
-        description: "Only show for reactions with at most this many users who reacted (0 to always show)",
+        description: "Yalnızca en fazla bu kadar kullanıcının tepki verdiği tepkilerde göster (her zaman göstermek için 0)",
         type: OptionType.NUMBER,
+        displayName: "Tepki Veren Sınırı",
         default: 0
     },
     disableReadOnlyChannels: {
-        description: "Disable showing for messages sent in channels that you cannot send messages, such as announcement channels",
+        description: "Duyuru kanalları gibi mesaj gönderemediğiniz kanallardaki mesajlar için göstermeyi devre dışı bırak",
         type: OptionType.BOOLEAN,
+        displayName: "Salt Okunur Kanalları Devre Dışı Bırak",
         default: false
     },
 });
 
 export default definePlugin({
     name: "WhoReacted",
-    description: "Renders the avatars of users who reacted to a message",
+    description: "Bir mesaja tepki veren kullanıcıların avatarlarını gösterir",
     tags: ["Reactions", "Chat", "Appearance"],
     authors: [Devs.Ven, Devs.KannaDev, Devs.newwares, Devs.paige, Devs.BioTomateDE],
     settings,

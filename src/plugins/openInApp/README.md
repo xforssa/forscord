@@ -1,8 +1,8 @@
-# OpenInApp
+# Uygulamada Aç
 
-Open links in their respective apps instead of your browser
+Bağlantıları tarayıcınız yerine kendi uygulamalarında açar
 
-## Currently supports:
+## Şu anda desteklenenler:
 
 - Spotify
 - Steam

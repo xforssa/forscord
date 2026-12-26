@@ -58,15 +58,15 @@ function CreateDecorationModal(props: RenderModalProps) {
     return <Modal
         {...props}
         size="lg"
-        title="Create Decoration"
+        title="Dekorasyon Oluştur"
         actions={[
             {
-                text: "Cancel",
+                text: "İptal",
                 variant: "secondary",
                 onClick: props.onClose
             },
             {
-                text: "Submit for Review",
+                text: "İncelemeye Gönder",
                 variant: "primary",
                 onClick: () => {
                     setSubmitting(true);
@@ -80,37 +80,37 @@ function CreateDecorationModal(props: RenderModalProps) {
         <div className={cl("create-decoration-modal-content", DecorationModalClasses.modal)}>
             <ErrorBoundary>
                 <Card variant="warning">
-                    Make sure your decoration does not violate <Link
+                    Göndermeden önce dekorasyonunuzun <Link
                         href="https://github.com/decor-discord/.github/blob/main/GUIDELINES.md"
                     >
-                        the guidelines
-                    </Link> before submitting it.
+                        yönergeleri
+                    </Link> ihlal etmediğinden emin olun.
                 </Card>
                 <div className={cl("create-decoration-modal-form-preview-container")}>
                     <div className={cl("create-decoration-modal-form")}>
                         {error !== null && <Paragraph size="xs" style={{ color: "var(--text-danger, var(--text-default))" }}>{error.message}</Paragraph>}
                         <section>
-                            <Heading className={Margins.bottom8}>File</Heading>
+                            <Heading className={Margins.bottom8}>Dosya</Heading>
                             <FileUpload
                                 filename={file?.name}
-                                placeholder="Choose a file"
-                                buttonText="Browse"
-                                filters={[{ name: "Decoration file", extensions: ["png", "apng"] }]}
+                                placeholder="Bir dosya seçin"
+                                buttonText="Gözat"
+                                filters={[{ name: "Dekorasyon dosyası", extensions: ["png", "apng"] }]}
                                 onFileSelect={setFile}
                             />
                             <Paragraph className={Margins.top8}>
-                                File should be APNG or PNG.
+                                Dosya APNG veya PNG olmalıdır.
                             </Paragraph>
                         </section>
                         <section>
-                            <Heading className={Margins.bottom8}>Name</Heading>
+                            <Heading className={Margins.bottom8}>Ad</Heading>
                             <TextInput
                                 placeholder="Companion Cube"
                                 value={name}
                                 onChange={setName}
                             />
                             <Paragraph className={Margins.top8}>
-                                This name will be used when referring to this decoration.
+                                Bu ad, bu dekorasyondan söz edilirken kullanılacaktır.
                             </Paragraph>
                         </section>
                     </div>
@@ -122,7 +122,7 @@ function CreateDecorationModal(props: RenderModalProps) {
                     </div>
                 </div>
                 <Card variant="info" defaultPadding className={Margins.bottom8}>
-                    To receive updates on your decoration's review, join <Link
+                    Dekorasyonunuzun incelemesiyle ilgili güncellemeleri almak için <Link
                         href={`https://discord.gg/${INVITE_KEY}`}
                         onClick={async e => {
                             e.preventDefault();
@@ -139,8 +139,8 @@ function CreateDecorationModal(props: RenderModalProps) {
                             }
                         }}
                     >
-                        Decor's Discord server
-                    </Link> and allow direct messages.
+                        Decor'un Discord sunucusuna
+                    </Link> katılın ve doğrudan mesajlara izin verin.
                 </Card>
             </ErrorBoundary>
         </div>

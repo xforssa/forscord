@@ -2,10 +2,9 @@
     "manifest_version": 3,
     "minimum_chrome_version": "111",
 
-    "name": "Vencord Web",
-    "description": "The cutest Discord mod now in your browser",
-    "author": "Vendicated",
-    "homepage_url": "https://github.com/Vendicated/Vencord",
+    "name": "forscord Web",
+    "description": "forscord: tarayıcınızdaki Discord istemci modu",
+    "author": "forscord katkıda bulunanları (Vencord: Vendicated ve katkıda bulunanlar)",
     "icons": {
         "128": "icon.png"
     },
@@ -54,28 +53,28 @@
 
     "commands": {
         "TOGGLE_MUTE": {
-            "description": "Toggle Mute — Toggle your microphone's transmission on and off."
+            "description": "Sessize Almayı Aç/Kapat — Mikrofon iletiminizi açıp kapatır."
         },
         "TOGGLE_DEAFEN": {
-            "description": "Toggle Deafen — Toggle your speaker's playback on and off. Also disables your microphone while deafened."
+            "description": "Sağırlaştırmayı Aç/Kapat — Hoparlör çıkışınızı açıp kapatır. Sağırlaştırılmışken mikrofonunuzu da devre dışı bırakır."
         },
         "TOGGLE_VOICE_MODE": {
-            "description": "Toggle VAD — Toggle to switch between Push-to-talk and Voice Activity mode."
+            "description": "VAD'yi Aç/Kapat — Bas-konuş ile Ses Etkinliği modu arasında geçiş yapar."
         },
         "TOGGLE_STREAMER_MODE": {
-            "description": "Toggle Streamer Mode — Toggle to enable/disable Streamer Mode."
+            "description": "Yayıncı Modunu Aç/Kapat — Yayıncı Modunu etkinleştirir/devre dışı bırakır."
         },
         "TOGGLE_GO_LIVE_STREAMING": {
-            "description": "Toggle Screen Share — Toggle to start/stop streaming in your current voice channel. Streams can only be started with this keybind if Discord recognises the game you are currently playing."
+            "description": "Ekran Paylaşımını Aç/Kapat — Geçerli sesli kanalınızda yayını başlatır/durdurur. Yayınlar bu kısayolla yalnızca Discord şu anda oynadığınız oyunu tanıyorsa başlatılabilir."
         },
         "NAVIGATE_BACK": {
-            "description": "Navigate Back — Might conflict with your browsers native keybinds"
+            "description": "Geri Git — Tarayıcınızın yerel kısayollarıyla çakışabilir"
         },
         "NAVIGATE_FORWARD": {
-            "description": "Navigate Forward — Might conflict with your browsers native keybinds"
+            "description": "İleri Git — Tarayıcınızın yerel kısayollarıyla çakışabilir"
         },
         "SAVE_CLIP": {
-            "description": "Save Clip — Clips the last 30 seconds to 2 minutes of your stream, depending on your settings."
+            "description": "Klibi Kaydet — Ayarlarınıza bağlı olarak yayınınızın son 30 saniyesini ile 2 dakikasını klip olarak kaydeder."
         }
     }
 }

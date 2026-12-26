@@ -11,13 +11,14 @@ import type { Channel, Emoji } from "@vencord/discord-types";
 
 const settings = definePluginSettings({
     shownEmojis: {
-        description: "The types of emojis to show in the autocomplete menu.",
+        description: "Otomatik tamamlama menüsünde gösterilecek emoji türleri.",
         type: OptionType.SELECT,
+        displayName: "Gösterilecek Emojiler",
         default: "onlyUnicode",
         options: [
-            { label: "Only unicode emojis", value: "onlyUnicode" },
-            { label: "Unicode emojis and server emojis from current server", value: "currentServer" },
-            { label: "Unicode emojis and all server emojis (Discord default)", value: "all" }
+            { label: "Yalnızca Unicode emojiler", value: "onlyUnicode" },
+            { label: "Unicode emojiler ve geçerli sunucunun emojileri", value: "currentServer" },
+            { label: "Unicode emojiler ve tüm sunucu emojileri (Discord varsayılanı)", value: "all" }
         ]
     }
 });
@@ -25,7 +26,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "NoServerEmojis",
     authors: [Devs.UlyssesZhan],
-    description: "Do not show server emojis in the autocomplete menu.",
+    description: "Otomatik tamamlama menüsünde sunucu emojilerini gösterme.",
     tags: ["Emotes", "Servers"],
     settings,
 

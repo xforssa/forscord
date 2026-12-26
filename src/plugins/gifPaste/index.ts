@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "GifPaste",
-    description: "Makes picking a gif in the gif picker insert a link into the chatbox instead of instantly sending it",
+    description: "GIF seçicide bir GIF seçmenin, onu anında göndermek yerine sohbet kutusuna bağlantı eklemesini sağlar",
     tags: ["Media", "Chat"],
     authors: [Devs.Ven],
 

@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "NoUnblockToJump",
-    description: "Allows you to jump to messages of blocked or ignored users and likely spammers without unblocking them",
+    description: "Engellenen veya yok sayılan kullanıcıların ve olası spam gönderenlerin mesajlarına, engellerini kaldırmadan atlamanızı sağlar",
     tags: ["Utility"],
     authors: [Devs.Rini],
     patches: [

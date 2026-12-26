@@ -1,11 +1,12 @@
-## Describe your Changes
+## Değişikliklerinizi açıklayın
 
-## Screenshots <!-- Remove this section if not applicable -->
+## Ekran görüntüleri <!-- Uygulanabilir değilse bu bölümü silin -->
 
-## AI usage <!-- Remove this section if not applicable -->
+## Yapay zekâ kullanımı <!-- Uygulanabilir değilse bu bölümü silin -->
 
-<!-- If you used AI, read https://github.com/Vendicated/Vencord/blob/main/CONTRIBUTING.md#ai-policy. You must disclose all AI use and ensure compliance with the policy. -->
+<!-- Yapay zekâ kullandıysanız CONTRIBUTING.md içindeki "Yapay zekâ politikası" bölümünü okuyun. Her türlü yapay zekâ kullanımını belirtmeli ve politikaya uyduğundan emin olmalısınız. -->
 
-## Checklist before submitting
-<!-- To check a checkbox, replace the space between the brackets with an x: [x] -->
-- [ ] I have read the [contribution rules](https://github.com/Vendicated/Vencord/blob/main/CONTRIBUTING.md) and made sure this pull request follows them.
+## Göndermeden önce kontrol listesi
+<!-- Bir kutuyu işaretlemek için köşeli parantezlerin arasındaki boşluğu x ile değiştirin: [x] -->
+- [ ] [Katkı kurallarını](../CONTRIBUTING.md) okudum ve bu çekme isteğinin bunlara uyduğundan emin oldum.
+- [ ] Değişiklikler GPL-3.0-or-later lisansıyla uyumludur; yeni dosyaların başında telif ve SPDX başlığı vardır, mevcut telif bildirimleri korunmuştur.

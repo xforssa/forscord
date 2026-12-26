@@ -52,21 +52,23 @@ const enum ChannelFilter {
 
 export const settings = definePluginSettings({
     channelFilter: {
-        description: "Which hidden channels to show. Other hidden channels only show their name and topic if Discord didn't hide them, but in voice channels you can still see who's connected.",
+        description: "Hangi gizli kanalların gösterileceği. Diğer gizli kanallar, Discord gizlemediyse yalnızca adını ve konusunu gösterir; ancak sesli kanallarda kimlerin bağlı olduğunu yine de görebilirsiniz.",
         type: OptionType.SELECT,
+        displayName: "Kanal Filtresi",
         options: [
-            { label: "All hidden channels", value: ChannelFilter.All, default: true },
-            { label: "Only voice and stage channels", value: ChannelFilter.VoiceChannels },
-            { label: "Only voice and stage channels with users connected", value: ChannelFilter.VoiceChannelsWithUsers },
+            { label: "Tüm gizli kanallar", value: ChannelFilter.All, default: true },
+            { label: "Yalnızca ses ve sahne kanalları", value: ChannelFilter.VoiceChannels },
+            { label: "Yalnızca kullanıcıların bağlı olduğu ses ve sahne kanalları", value: ChannelFilter.VoiceChannelsWithUsers },
         ],
         restartNeeded: true
     },
     showMode: {
-        description: "The mode used to display hidden channels.",
+        description: "Gizli kanalları göstermek için kullanılan mod.",
         type: OptionType.SELECT,
+        displayName: "Gösterim Modu",
         options: [
-            { label: "Plain style with Lock Icon instead", value: ShowMode.LockIcon, default: true },
-            { label: "Muted style with hidden eye icon on the right", value: ShowMode.HiddenIconWithMutedStyle },
+            { label: "Bunun yerine kilit simgeli sade stil", value: ShowMode.LockIcon, default: true },
+            { label: "Sağda gizli göz simgesi bulunan sönük stil", value: ShowMode.HiddenIconWithMutedStyle },
         ],
         restartNeeded: true
     }
@@ -118,7 +120,7 @@ function matchesChannelFilter(channel: Channel) {
 
 export default definePlugin({
     name: "ShowHiddenChannels",
-    description: "Shows hidden channels. Discord heavily limited this functionality. More info in the plugin settings.",
+    description: "Gizli kanalları gösterir. Discord bu işlevi büyük ölçüde kısıtladı. Daha fazla bilgi için eklenti ayarlarına bakın.",
     tags: ["Servers", "Utility"],
     authors: [Devs.BigDuck, Devs.AverageReactEnjoyer, Devs.D3SOX, Devs.Ven, Devs.Nuckyz, Devs.Nickyux, Devs.Rini],
     settings,
@@ -127,13 +129,12 @@ export default definePlugin({
         return (
             <Card variant="danger">
                 <Flex flexDirection="column" gap="0.5em">
-                    <Heading tag="h3">Limited Functionality</Heading>
+                    <Heading tag="h3">Sınırlı İşlevsellik</Heading>
                     <Paragraph>
-                        Discord patched most of this plugin's functionality (<Link href="https://docs.discord.com/developers/change-log#channel-obfuscation-for-users-and-bots">read their announcement</Link>).
-                        Hidden channels now show up as "No Access" instead, and seeing things like the name, topic, or people with access is no longer possible.
+                        Discord, bu eklentinin işlevlerinin çoğunu yamaladı (<Link href="https://docs.discord.com/developers/change-log#channel-obfuscation-for-users-and-bots">duyurularını okuyun</Link>). Gizli kanallar artık bunun yerine "Erişim Yok" olarak görünüyor; ad, konu veya erişimi olan kişiler gibi bilgileri görmek artık mümkün değil.
                     </Paragraph>
                     <Paragraph>
-                        There is nothing we can do to fix this. However, you can still know that channels exist and see who's connected to private voice channels.
+                        Bunu düzeltmek için yapabileceğimiz bir şey yok. Ancak kanalların var olduğunu bilmeye ve özel sesli kanallara kimlerin bağlı olduğunu görmeye devam edebilirsiniz.
                     </Paragraph>
                 </Flex>
             </Card>
@@ -486,7 +487,7 @@ export default definePlugin({
     ), { noop: true }),
 
     HiddenChannelIcon: ErrorBoundary.wrap(() => (
-        <Tooltip text="Hidden Channel">
+        <Tooltip text="Gizli Kanal">
             {({ onMouseLeave, onMouseEnter }) => (
                 <svg
                     onMouseLeave={onMouseLeave}

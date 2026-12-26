@@ -82,54 +82,63 @@ function filterTreeWithTargetNode(children: any, predicate: (node: any) => boole
 export const settings = definePluginSettings({
     sidebar: {
         type: OptionType.BOOLEAN,
-        description: "Display servers from folder on dedicated sidebar",
+        displayName: "Kenar Çubuğu",
+        description: "Klasördeki sunucuları ayrı bir kenar çubuğunda göster",
         restartNeeded: true,
         default: true
     },
     sidebarAnim: {
         type: OptionType.BOOLEAN,
-        description: "Animate opening the folder sidebar",
+        displayName: "Kenar Çubuğu Animasyonu",
+        description: "Klasör kenar çubuğunun açılışını canlandır",
         default: true
     },
     closeAllFolders: {
         type: OptionType.BOOLEAN,
-        description: "Close all folders when selecting a server not in a folder",
+        displayName: "Tüm Klasörleri Kapat",
+        description: "Klasörde olmayan bir sunucu seçildiğinde tüm klasörleri kapat",
         default: false
     },
     closeAllHomeButton: {
         type: OptionType.BOOLEAN,
-        description: "Close all folders when clicking on the home button",
+        displayName: "Ana Sayfa Düğmesi Tüm Klasörleri Kapatsın",
+        description: "Ana sayfa düğmesine tıklandığında tüm klasörleri kapat",
         restartNeeded: true,
         default: false
     },
     closeOthers: {
         type: OptionType.BOOLEAN,
-        description: "Close other folders when opening a folder",
+        displayName: "Diğer Klasörleri Kapat",
+        description: "Bir klasör açıldığında diğer klasörleri kapat",
         default: false
     },
     closeServerFolder: {
         type: OptionType.BOOLEAN,
-        description: "Close folder when selecting a server in that folder",
+        displayName: "Sunucu Seçilince Klasörü Kapat",
+        description: "O klasördeki bir sunucu seçildiğinde klasörü kapat",
         default: false,
     },
     forceOpen: {
         type: OptionType.BOOLEAN,
-        description: "Force a folder to open when switching to a server of that folder",
+        displayName: "Klasörü Zorla Aç",
+        description: "O klasöre ait bir sunucuya geçerken klasörün açılmasını zorla",
         default: false
     },
     keepIcons: {
         type: OptionType.BOOLEAN,
-        description: "Keep showing guild icons in the primary guild bar folder when it's open in the BetterFolders sidebar",
+        displayName: "Simgeleri Koru",
+        description: "Klasör, Daha İyi Klasörler kenar çubuğunda açıkken sunucu simgelerini ana sunucu çubuğundaki klasörde göstermeye devam et",
         restartNeeded: true,
         default: false
     },
     showFolderIcon: {
         type: OptionType.SELECT,
-        description: "Show the folder icon above the folder guilds in the BetterFolders sidebar",
+        displayName: "Klasör Simgesini Göster",
+        description: "Daha İyi Klasörler kenar çubuğunda klasör simgesini klasördeki sunucuların üstünde göster",
         options: [
-            { label: "Never", value: FolderIconDisplay.Never },
-            { label: "Always", value: FolderIconDisplay.Always, default: true },
-            { label: "When more than one folder is expanded", value: FolderIconDisplay.MoreThanOneFolderExpanded }
+            { label: "Asla", value: FolderIconDisplay.Never },
+            { label: "Her zaman", value: FolderIconDisplay.Always, default: true },
+            { label: "Birden fazla klasör genişletildiğinde", value: FolderIconDisplay.MoreThanOneFolderExpanded }
         ],
         restartNeeded: true
     }
@@ -141,7 +150,7 @@ const GRID_STYLE_NAME = "vc-betterFolders-sidebar-grid";
 
 export default definePlugin({
     name: "BetterFolders",
-    description: "Shows server folders on dedicated sidebar and adds folder related improvements",
+    description: "Sunucu klasörlerini ayrı bir kenar çubuğunda gösterir ve klasörlerle ilgili iyileştirmeler ekler",
     authors: [Devs.juby, Devs.AutumnVN, Devs.Nuckyz],
     tags: ["Organisation", "Servers", "Appearance"],
     settings,

@@ -33,8 +33,9 @@ const HeaderBarIcon = findComponentByCodeLazy(".HEADER_BAR_BADGE_BOTTOM,", 'posi
 export const settings = definePluginSettings({
     showPluginMenu: {
         type: OptionType.BOOLEAN,
+        displayName: "Eklenti Menüsünü Göster",
         default: true,
-        description: "Show the plugins menu in the toolbox",
+        description: "Eklentiler menüsünü araç kutusunda göster",
     }
 });
 
@@ -68,7 +69,7 @@ function VencordPopoutButton() {
                     ref={buttonRef}
                     className="vc-toolbox-btn"
                     onClick={() => setShow(v => !v)}
-                    tooltip={isShown ? null : "Vencord Toolbox"}
+                    tooltip={isShown ? null : "forscord Araç Kutusu"}
                     icon={() => <Icon isShown={isShown} />}
                     selected={isShown}
                 />
@@ -79,7 +80,7 @@ function VencordPopoutButton() {
 
 export default definePlugin({
     name: "VencordToolbox",
-    description: "Adds a button to the titlebar that houses Vencord quick actions",
+    description: "Başlık çubuğuna forscord hızlı eylemlerini barındıran bir düğme ekler",
     tags: ["Utility", "Developers"],
     authors: [Devs.Ven, Devs.AutumnVN],
 

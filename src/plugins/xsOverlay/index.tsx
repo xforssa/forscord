@@ -94,7 +94,8 @@ const notificationsShouldNotify = findByCodeLazy(".SUPPRESS_NOTIFICATIONS))retur
 const settings = definePluginSettings({
     webSocketPort: {
         type: OptionType.NUMBER,
-        description: "Websocket port",
+        displayName: "WebSocket Bağlantı Noktası",
+        description: "WebSocket bağlantı noktası",
         default: 42070,
         min: 1,
         max: 65535,
@@ -104,73 +105,83 @@ const settings = definePluginSettings({
     },
     preferUDP: {
         type: OptionType.BOOLEAN,
-        displayName: "Prefer UDP",
-        description: "Enable if you use an older build of XSOverlay unable to connect through websockets. This setting is ignored on web.",
+        displayName: "UDP'yi Tercih Et",
+        description: "WebSocket üzerinden bağlanamayan eski bir XSOverlay sürümü kullanıyorsanız etkinleştirin. Bu ayar web'de yok sayılır.",
         default: false,
         disabled: () => IS_WEB
     },
     botNotifications: {
         type: OptionType.BOOLEAN,
-        description: "Allow bot notifications",
+        displayName: "Bot Bildirimleri",
+        description: "Bot bildirimlerine izin ver",
         default: false
     },
     serverNotifications: {
         type: OptionType.BOOLEAN,
-        description: "Allow server notifications",
+        displayName: "Sunucu Bildirimleri",
+        description: "Sunucu bildirimlerine izin ver",
         default: true
     },
     dmNotifications: {
         type: OptionType.BOOLEAN,
-        displayName: "DM Notifications",
-        description: "Allow Direct Message notifications",
+        displayName: "DM Bildirimleri",
+        description: "Doğrudan mesaj bildirimlerine izin ver",
         default: true
     },
     groupDmNotifications: {
         type: OptionType.BOOLEAN,
-        displayName: "Group DM Notifications",
-        description: "Allow Group DM notifications",
+        displayName: "Grup DM Bildirimleri",
+        description: "Grup DM bildirimlerine izin ver",
         default: true
     },
     callNotifications: {
         type: OptionType.BOOLEAN,
-        description: "Allow call notifications",
+        displayName: "Arama Bildirimleri",
+        description: "Arama bildirimlerine izin ver",
         default: true
     },
     pingColor: {
         type: OptionType.STRING,
-        description: "User mention color",
+        displayName: "Bahsetme Rengi",
+        description: "Kullanıcı bahsetme rengi",
         default: "#7289da"
     },
     channelPingColor: {
         type: OptionType.STRING,
-        description: "Channel mention color",
+        displayName: "Kanal Bahsetme Rengi",
+        description: "Kanal bahsetme rengi",
         default: "#8a2be2"
     },
     soundPath: {
         type: OptionType.STRING,
-        description: "Notification sound (default/warning/error)",
+        displayName: "Bildirim Sesi",
+        description: "Bildirim sesi (default/warning/error)",
         default: "default"
     },
     timeout: {
         type: OptionType.NUMBER,
-        description: "Notification duration (secs)",
+        displayName: "Bildirim Süresi",
+        description: "Bildirim süresi (sn)",
         default: 3,
         min: 0
     },
     lengthBasedTimeout: {
         type: OptionType.BOOLEAN,
-        description: "Extend duration with message length",
+        displayName: "Uzunluğa Göre Süre",
+        description: "Süreyi mesaj uzunluğuna göre uzat",
         default: true
     },
     opacity: {
         type: OptionType.SLIDER,
-        description: "Notif opacity",
+        displayName: "Saydamlık",
+        description: "Bildirim saydamlığı",
         default: 1,
         markers: makeRange(0, 1, 0.1)
     },
     volume: {
         type: OptionType.SLIDER,
-        description: "Volume",
+        displayName: "Ses Düzeyi",
+        description: "Ses düzeyi",
         default: 0.2,
         markers: makeRange(0, 1, 0.1)
     },
@@ -192,7 +203,7 @@ const Native = VencordNative.pluginHelpers.XSOverlay as PluginNative<typeof impo
 
 export default definePlugin({
     name: "XSOverlay",
-    description: "Forwards discord notifications to XSOverlay, for easy viewing in VR",
+    description: "Discord bildirimlerini VR'da kolayca görüntülemek için XSOverlay'e iletir",
     tags: ["Notifications"],
     authors: [Devs.Nyako],
     searchTerms: ["vr", "notify"],
@@ -203,7 +214,7 @@ export default definePlugin({
         CALL_UPDATE({ call }: { call: Call; }) {
             if (call?.ringing?.includes(UserStore.getCurrentUser().id) && settings.store.callNotifications) {
                 const channel = ChannelStore.getChannel(call.channel_id);
-                sendOtherNotif("Incoming call", `${channel.name} is calling you...`);
+                sendOtherNotif("Gelen arama", `${channel.name} is calling you...`);
             }
         },
         MESSAGE_CREATE({ message, optimistic }: { message: Message; optimistic: boolean; }) {
@@ -312,8 +323,8 @@ export default definePlugin({
 
     settingsAboutComponent: () => (
         <>
-            <Button onClick={() => sendOtherNotif("This is a test notification! explode", "Hello from Vendor!")}>
-                Send test notification
+            <Button onClick={() => sendOtherNotif("Bu bir test bildirimidir!", "forscord'dan merhaba!")}>
+                Test bildirimi gönder
             </Button>
         </>
     )
@@ -344,7 +355,7 @@ function sendMsgNotif(titleString: string, content: string, message: Message) {
                 content: content,
                 useBase64Icon: true,
                 icon: result,
-                sourceApp: "Vencord"
+                sourceApp: "forscord"
             };
 
             sendToOverlay(msgData);
@@ -363,7 +374,7 @@ function sendOtherNotif(content: string, titleString: string) {
         content: content,
         useBase64Icon: false,
         icon: "default",
-        sourceApp: "Vencord"
+        sourceApp: "forscord"
     };
     sendToOverlay(msgData);
 }
@@ -374,7 +385,7 @@ async function sendToOverlay(notif: NotificationObject) {
         return;
     }
     const apiObject: ApiObject = {
-        sender: "Vencord",
+        sender: "forscord",
         target: "xsoverlay",
         command: "SendNotification",
         jsonData: JSON.stringify(notif),

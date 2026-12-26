@@ -29,11 +29,12 @@ const enum DisplayStyle {
 
 const settings = definePluginSettings({
     displayStyle: {
-        description: "How to display the timeout duration",
+        description: "Zaman aşımı süresinin nasıl gösterileceği",
         type: OptionType.SELECT,
+        displayName: "Gösterim Stili",
         options: [
-            { label: "In the Tooltip", value: DisplayStyle.Tooltip },
-            { label: "Next to the timeout icon", value: DisplayStyle.Inline, default: true },
+            { label: "İpucunda", value: DisplayStyle.Tooltip },
+            { label: "Zaman aşımı simgesinin yanında", value: DisplayStyle.Inline, default: true },
         ],
     }
 });
@@ -68,7 +69,7 @@ function renderTimeout(message: Message, inline: boolean) {
 
 export default definePlugin({
     name: "ShowTimeoutDuration",
-    description: "Shows how much longer a user's timeout will last, either in the timeout icon tooltip or next to it",
+    description: "Bir kullanıcının zaman aşımının ne kadar süreceğini, zaman aşımı simgesinin ipucunda veya yanında gösterir",
     tags: ["Servers", "Utility"],
     authors: [Devs.Ven, Devs.Sqaaakoi],
 
@@ -94,7 +95,7 @@ export default definePlugin({
             <div className="vc-std-wrapper">
                 <TooltipContainer text={text}>{children}</TooltipContainer>
                 <Paragraph size="md" style={{ color: "var(--status-danger, var(--text-default))" }}>
-                    {renderTimeout(message, true)} timeout remaining
+                    {renderTimeout(message, true)} zaman aşımı kaldı
                 </Paragraph>
             </div>
         );

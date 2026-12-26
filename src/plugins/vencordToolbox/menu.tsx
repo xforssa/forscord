@@ -8,6 +8,7 @@ import { openNotificationLogModal } from "@api/Notifications/notificationLog";
 import { isPluginEnabled, isSettingDisabled, isSettingHidden, plugins } from "@api/PluginManager";
 import { Settings, useSettings } from "@api/Settings";
 import { openPluginModal, openSettingsTabModal, PluginsTab, ThemesTab } from "@components/settings";
+import { getPluginDisplayName, getPluginSearchNames } from "@utils/pluginNames";
 import { useAwaiter } from "@utils/react";
 import { wordsFromCamel, wordsToTitle } from "@utils/text";
 import { OptionType, Plugin } from "@utils/types";
@@ -27,7 +28,7 @@ function buildPluginMenu() {
     return (
         <Menu.MenuItem
             id="plugins"
-            label="Plugins"
+            label="Eklentiler"
             action={() => openSettingsTabModal(PluginsTab)}
         >
             {pluginEntries}
@@ -40,10 +41,10 @@ export function buildPluginMenuEntries(includeEmpty = false) {
 
     const [search, setSearch] = useState("");
 
-    const lowerSearch = search.toLowerCase();
+    const lowerSearch = search.toLocaleLowerCase("tr");
 
     const sortedPlugins = useMemo(() =>
-        Object.values(plugins).sort((a, b) => a.name.localeCompare(b.name)),
+        Object.values(plugins).sort((a, b) => getPluginDisplayName(a.name).localeCompare(getPluginDisplayName(b.name), "tr")),
         []
     );
 
@@ -53,8 +54,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                 if (!isPluginEnabled(p.name)) return false;
                 if (p.name.endsWith("API")) return false;
 
-                const name = p.name.toLowerCase();
-                return name.includes(lowerSearch);
+                return getPluginSearchNames(p.name).some(name => name.includes(lowerSearch));
             }),
         [lowerSearch]
     );
@@ -91,7 +91,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                         const baseProps = {
                             id: `${p.name}-${key}`,
                             key: key,
-                            label: wordsToTitle(wordsFromCamel(key)),
+                            label: ("displayName" in option && option.displayName) || wordsToTitle(wordsFromCamel(key)),
                             disabled: isSettingDisabled(p.settings, option)
                         };
 
@@ -103,7 +103,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                                         checked={s[key]}
                                         action={() => {
                                             s[key] = !s[key];
-                                            if (option.restartNeeded) showToast({ text: "Restart to apply the change" });
+                                            if (option.restartNeeded) showToast({ text: "Değişikliği uygulamak için yeniden başlatın" });
                                         }}
                                     />
                                 );
@@ -120,7 +120,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                                                 checked={s[key] === opt.value}
                                                 action={() => {
                                                     s[key] = opt.value;
-                                                    if (option.restartNeeded) showToast({ text: "Restart to apply the change" });
+                                                    if (option.restartNeeded) showToast({ text: "Değişikliği uygulamak için yeniden başlatın" });
                                                 }}
                                             />
                                         ))}
@@ -158,12 +158,12 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                         <Menu.MenuItem
                             id={`${p.name}-menu`}
                             key={p.name}
-                            label={p.name}
+                            label={getPluginDisplayName(p.name)}
                             action={() => openPluginModal(p)}
                         >
                             {hasVisibleOptions && (
                                 <>
-                                    <Menu.MenuGroup label={p.name}>
+                                    <Menu.MenuGroup label={getPluginDisplayName(p.name)}>
                                         {options}
                                     </Menu.MenuGroup>
 
@@ -171,7 +171,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
 
                                     <Menu.MenuItem
                                         id={`${p.name}-open`}
-                                        label={"Open Settings"}
+                                        label={"Ayarları Aç"}
                                         action={() => openPluginModal(p)}
                                     />
                                 </>
@@ -188,7 +188,7 @@ export function buildThemeMenu() {
     return (
         <Menu.MenuItem
             id="themes"
-            label="Themes"
+            label="Temalar"
             action={() => openSettingsTabModal(ThemesTab)}
         >
             {buildThemeMenuEntries()}
@@ -205,19 +205,19 @@ export function buildThemeMenuEntries() {
             <Menu.MenuCheckboxItem
                 id="toggle-quickcss"
                 checked={useQuickCss}
-                label={"Enable QuickCSS"}
+                label={"QuickCSS'i Etkinleştir"}
                 action={() => {
                     Settings.useQuickCss = !useQuickCss;
                 }}
             />
             <Menu.MenuItem
                 id="edit-quickcss"
-                label="Edit QuickCSS"
+                label="QuickCSS'i Düzenle"
                 action={() => VencordNative.quickCss.openEditor()}
             />
             <Menu.MenuItem
                 id="manage-themes"
-                label="Manage Themes"
+                label="Temaları Yönet"
                 action={() => openSettingsTabModal(ThemesTab)}
             />
             {!!themes?.length && (
@@ -302,7 +302,7 @@ export function renderPopout(onClose: () => void) {
         >
             <Menu.MenuItem
                 id="notifications"
-                label="Open Notification Log"
+                label="Bildirim Günlüğünü Aç"
                 action={openNotificationLogModal}
             />
 

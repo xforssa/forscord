@@ -37,61 +37,72 @@ export const settings = definePluginSettings({
     },
     volume: {
         type: OptionType.SLIDER,
-        description: "Narrator Volume",
+        displayName: "Ses Düzeyi",
+        description: "Anlatıcı Ses Düzeyi",
         default: 1,
         markers: [0, 0.25, 0.5, 0.75, 1],
         stickToMarkers: false
     },
     rate: {
         type: OptionType.SLIDER,
-        description: "Narrator Speed",
+        displayName: "Hız",
+        description: "Anlatıcı Hızı",
         default: 1,
         markers: [0.1, 0.5, 1, 2, 5, 10],
         stickToMarkers: false
     },
     sayOwnName: {
-        description: "Say own name",
+        description: "Kendi adını söyle",
         type: OptionType.BOOLEAN,
+        displayName: "Kendi Adını Söyle",
         default: false
     },
     latinOnly: {
-        description: "Strip non latin characters from names before saying them",
+        description: "İsimleri söylemeden önce Latin olmayan karakterleri çıkar",
         type: OptionType.BOOLEAN,
+        displayName: "Yalnızca Latin Karakterler",
         default: false
     },
     joinMessage: {
         type: OptionType.STRING,
-        description: "Join Message",
-        default: "{{USER}} joined"
+        displayName: "Katılma Mesajı",
+        description: "Katılma Mesajı",
+        default: "{{USER}} katıldı"
     },
     leaveMessage: {
         type: OptionType.STRING,
-        description: "Leave Message",
-        default: "{{USER}} left"
+        displayName: "Ayrılma Mesajı",
+        description: "Ayrılma Mesajı",
+        default: "{{USER}} ayrıldı"
     },
     moveMessage: {
         type: OptionType.STRING,
-        description: "Move Message",
-        default: "{{USER}} moved to {{CHANNEL}}"
+        displayName: "Taşınma Mesajı",
+        description: "Taşınma Mesajı",
+        default: "{{USER}}, {{CHANNEL}} kanalına geçti"
     },
     muteMessage: {
         type: OptionType.STRING,
-        description: "Mute Message (only self for now)",
-        default: "{{USER}} muted"
+        displayName: "Sessize Alma Mesajı",
+        description: "Sessize Alma Mesajı (şimdilik yalnızca kendiniz)",
+        default: "{{USER}} sessize alındı"
     },
     unmuteMessage: {
         type: OptionType.STRING,
-        description: "Unmute Message (only self for now)",
-        default: "{{USER}} unmuted"
+        displayName: "Sesi Açma Mesajı",
+        description: "Sesi Açma Mesajı (şimdilik yalnızca kendiniz)",
+        default: "{{USER}} sessizden çıkarıldı"
     },
     deafenMessage: {
         type: OptionType.STRING,
-        description: "Deafen Message (only self for now)",
-        default: "{{USER}} deafened"
+        displayName: "Sağırlaştırma Mesajı",
+        description: "Sağırlaştırma Mesajı (şimdilik yalnızca kendiniz)",
+        default: "{{USER}} sağırlaştırıldı"
     },
     undeafenMessage: {
         type: OptionType.STRING,
-        description: "Undeafen Message (only self for now)",
-        default: "{{USER}} undeafened"
+        displayName: "Sağırlaştırmayı Kaldırma Mesajı",
+        description: "Sağırlaştırmayı Kaldırma Mesajı (şimdilik yalnızca kendiniz)",
+        default: "{{USER}} sağırlaştırması kaldırıldı"
     }
 });

@@ -1,5 +1,5 @@
-# UnlockedAvatarZoom
+# Avatar Yakınlaştırma Kilidi
 
-Allows you to zoom in further in the image crop tool when changing your avatar
+Avatarınızı değiştirirken görsel kırpma aracında daha fazla yakınlaştırmanızı sağlar
 
 ![](https://raw.githubusercontent.com/Vencord/plugin-assets/main/UnlockedAvatarZoom/demo.avif)

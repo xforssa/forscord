@@ -22,8 +22,9 @@ import definePlugin, { makeRange, OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     multiplier: {
-        description: "Volume Multiplier",
+        description: "Ses Düzeyi Çarpanı",
         type: OptionType.SLIDER,
+        displayName: "Ses Düzeyi Çarpanı",
         markers: makeRange(1, 5, 0.5),
         default: 2,
         stickToMarkers: true,
@@ -50,7 +51,7 @@ interface StreamData {
 export default definePlugin({
     name: "VolumeBooster",
     authors: [Devs.Nuckyz, Devs.sadan],
-    description: "Allows you to set the user and stream volume above the default maximum",
+    description: "Kullanıcı ve yayın ses düzeyini varsayılan üst sınırın üzerine çıkarmanıza izin verir",
     tags: ["Voice", "Utility"],
     settings,
 

@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { gitHash } from "@shared/vencordUserAgent";
+import { gitHash, gitRemote } from "@shared/vencordUserAgent";
 import { app, BaseWindow, BrowserWindow, dialog, Menu, MenuItemConstructorOptions, shell } from "electron";
 import aboutHtml from "file://about.html?minify";
 
@@ -41,7 +41,10 @@ function openAboutWindow() {
 
     const aboutParams = aboutHtml
         .replaceAll("{{VERSION}}", VERSION)
-        .replaceAll("{{GIT_HASH}}", gitHash); // change to gitHashShort if/when its added
+        .replaceAll("{{GIT_HASH}}", gitHash) // change to gitHashShort if/when its added
+        .replaceAll("{{SOURCE_ITEM}}", gitRemote
+            ? `<li><a href="https://github.com/${gitRemote}" target="_blank">forscord kaynak kodu</a></li>`
+            : "");
     const base64Html = Buffer.from(aboutParams).toString("base64");
     aboutWindow.loadURL(`data:text/html;base64,${base64Html}`);
     aboutWindow.on("closed", () => {
@@ -61,14 +64,14 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
         { type: "separator" },
         {
             id: "vencord",
-            label: "Vencord",
+            label: "forscord",
             submenu: [
                 {
-                    label: "About Vencord",
+                    label: "forscord Hakkında",
                     click: () => openAboutWindow()
                 },
                 {
-                    label: "Update Vencord",
+                    label: "forscord'u Güncelle",
                     visible: !IS_UPDATER_DISABLED,
                     async click(_item, window) {
                         if (isUpdating) return;
@@ -77,19 +80,19 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                         try {
                             const updateAvailable = await updater.fetchUpdate();
                             if (!updateAvailable) {
-                                return notify(window, "No Update Available", "You are already using the latest version of Vencord.");
+                                return notify(window, "Güncelleme Yok", "forscord'un en son sürümünü zaten kullanıyorsunuz.");
                             }
 
                             const result = await updater.applyUpdate();
                             if (!result) {
-                                return notify(window, "Update Failed", "Failed to apply the update for Vencord.");
+                                return notify(window, "Güncelleme Başarısız", "forscord güncellemesi uygulanamadı.");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching Vencord to apply the update.");
+                            await notify(window, "Güncelleme Başarılı", "Güncellemeyi uygulamak için forscord şimdi yeniden başlatılıyor.");
                             app.relaunch();
                             app.exit();
                         } catch (e) {
-                            notify(window, "Update Error", `An error occurred while updating Vencord.\n\n${String(e)}`);
+                            notify(window, "Güncelleme Hatası", `forscord güncellenirken bir hata oluştu.\n\n${String(e)}`);
                         } finally {
                             isUpdating = false;
                         }
@@ -97,11 +100,11 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                 },
                 { type: "separator" },
                 {
-                    label: "Open Settings Folder",
+                    label: "Ayarlar Klasörünü Aç",
                     click: () => shell.openPath(SETTINGS_DIR)
                 },
                 {
-                    label: "Open Themes Folder",
+                    label: "Temalar Klasörünü Aç",
                     click: () => shell.openPath(THEMES_DIR)
                 }
             ]

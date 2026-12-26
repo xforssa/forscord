@@ -1,11 +1,11 @@
-# Super Reaction Tweaks
+# Süper Tepki Ayarları
 
-This plugin applies configurable various tweaks to super reactions.
+Bu eklenti, süper tepkilere yapılandırılabilir çeşitli ince ayarlar uygular.
 
 ![Screenshot](https://user-images.githubusercontent.com/22851444/281598795-58f07116-9f95-4f64-940b-23a5499f2302.png)
 
-## Features:
+## Özellikler:
 
-**Super React By Default** -  The reaction picker will default to super reactions instead of normal reactions.
+**Varsayılan Olarak Süper Tepki** -  Tepki seçici, normal tepkiler yerine varsayılan olarak süper tepkileri kullanır.
 
-**Super Reaction Play Limit** - Allows you to decide how many super reaction animations can play at once, including removing the limit entirely.
+**Süper Tepki Oynatma Sınırı** - Aynı anda kaç süper tepki animasyonunun oynatılabileceğine karar vermenizi, sınırı tamamen kaldırmanızı da sağlar.

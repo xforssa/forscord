@@ -33,39 +33,44 @@ function calculateNameColorForUser(id?: string) {
 
 const settings = definePluginSettings({
     lightness: {
-        description: "Lightness, in %. Change if the colors are too light or too dark",
+        description: "Parlaklık, % olarak. Renkler çok açık veya çok koyuysa değiştirin",
         type: OptionType.NUMBER,
+        displayName: "Parlaklık",
         default: 70,
         min: 0,
         max: 100
     },
     saturation: {
-        description: "Saturation, in %. Change if the colors are too vibrant or dull",
+        description: "Doygunluk, % olarak. Renkler çok canlı veya çok soluksa değiştirin",
         type: OptionType.NUMBER,
+        displayName: "Doygunluk",
         default: 100,
         min: 0,
         max: 100
     },
     seed: {
-        description: "Changing this will shuffle everyone's username color to a new color",
+        description: "Bunu değiştirmek herkesin kullanıcı adı rengini yeni bir renkle değiştirir",
         type: OptionType.STRING,
+        displayName: "Tohum",
         default: "",
     },
     memberListColors: {
-        description: "Replace role colors in the member list",
+        description: "Üye listesindeki rol renklerini değiştir",
         restartNeeded: true,
         type: OptionType.BOOLEAN,
+        displayName: "Üye Listesi Renkleri",
         default: true
     },
     applyColorOnlyToUsersWithoutColor: {
-        description: "Apply colors only to users who don't have a predefined color",
+        description: "Renkleri yalnızca önceden tanımlı rengi olmayan kullanıcılara uygula",
         restartNeeded: false,
         type: OptionType.BOOLEAN,
+        displayName: "Yalnızca Renksiz Kullanıcılara Uygula",
         default: false
     },
     applyColorOnlyInDms: {
-        displayName: "Apply Color Only In DMs",
-        description: "Apply colors only in direct messages; do not apply colors in servers.",
+        displayName: "Yalnızca DM'lerde Uygula",
+        description: "Renkleri yalnızca doğrudan mesajlarda uygula; sunucularda uygulama.",
         restartNeeded: false,
         type: OptionType.BOOLEAN,
         default: false
@@ -74,7 +79,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "IrcColors",
-    description: "Makes username colors in chat unique, like in IRC clients",
+    description: "IRC istemcilerinde olduğu gibi sohbetteki kullanıcı adı renklerini benzersiz yapar",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Grzesiek11, Devs.jamesbt365],
     settings,

@@ -1,12 +1,12 @@
-# Fix Images Quality
+# Görsel Kalitesini Düzelt
 
-Improves quality of images by loading them at their original resolution
+Görselleri özgün çözünürlüklerinde yükleyerek kalitelerini iyileştirir
 
-### The default behaviour is the following
+### Varsayılan davranış şöyledir
 
-- In chat, optimised but full resolution images will be loaded.
-- In the image modal, the original image will be loaded.
+- Sohbette, optimize edilmiş ancak tam çözünürlüklü görseller yüklenir.
+- Görsel penceresinde özgün görsel yüklenir.
 
-You can also enable original image in chat via the plugin settings, but this may cause performance issues!
+Sohbette de özgün görseli eklenti ayarlarından etkinleştirebilirsiniz; ancak bu performans sorunlarına yol açabilir!
 
-This plugin does not change how others see your images!
+Bu eklenti, başkalarının görsellerinizi nasıl gördüğünü değiştirmez!
